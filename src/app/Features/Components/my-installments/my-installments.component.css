@@ -1,0 +1,430 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Tajawal", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 393px;
+  max-width: 100%;
+  height: 852px;
+  background: #fbfbfb;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  /* overflow: hidden; */
+}
+
+.header {
+  background: white;
+  padding: 48px 24px 24px;
+  border-bottom: 1px solid #efefef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 1px solid #efefef;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: #db3939;
+  border-radius: 50%;
+}
+
+.title {
+  flex: 1;
+  text-align: flex-start;
+  color: #0f434b;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 16px;
+}
+
+.back-button {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 1px solid #efefef;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 4px rgba(219, 219, 219, 0.25);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: #f8f9fa;
+  transform: translateX(-2px);
+}
+
+.content {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.Frame213::-webkit-scrollbar {
+  display: none;
+}
+.tab-selector {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  padding: 8px;
+  gap: 8px;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px 8px;
+  border-radius: 100px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab.active {
+  background: #24abc0;
+  color: white;
+}
+
+.tab.inactive {
+  background: white;
+  color: #0f434b;
+  border: 1px solid #efefef;
+}
+
+.installments-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.select-all {
+  background: white;
+  border: 1px solid #efefef;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.select-all-text {
+  color: #0f434b;
+  font-size: 16px;
+  font-weight: 500;
+  align-items: flex-start;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #24abc0;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.checkbox.checked {
+  background: #00a9c3;
+  border-color: #00a9c3;
+}
+
+.checkbox.unchecked {
+  background: white;
+}
+
+.installment-card {
+  background: white;
+  border: 1px solid #efefef;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.installment-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.installment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  color: #0f434b;
+  font-size: 16px;
+  font-family: Tajawal;
+  font-weight: 500;
+  word-wrap: break-word;
+}
+
+.product-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-name {
+  /* width: 78px; */
+  color: #0f434b;
+  font-size: 15px;
+  font-family: Tajawal;
+  font-weight: 400;
+  word-wrap: break-word;
+}
+
+.product-image {
+  width: 39px;
+  height: 42px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #666;
+}
+
+.divider {
+  height: 1px;
+  background: #efefef;
+}
+
+.installment-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.pay-button,
+.finished-button {
+  background: #24abc0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.pay-button:hover {
+  background: #1a9bb3;
+  transform: translateY(-1px);
+}
+
+.finished-button {
+  background: rgba(146, 167, 170, 0.2);
+  cursor: not-allowed;
+  color: var(--Text-Color-2, #697b7e);
+}
+
+.due-date {
+  color: #131111;
+  font-size: 16px;
+  font-family: Tajawal;
+  font-weight: 500;
+  word-wrap: break-word;
+}
+
+.due-urgent {
+  color: #db3939;
+}
+
+.due-warning {
+  color: #e7a645;
+}
+
+.due-normal {
+  color: #697b7e;
+}
+
+.main-pay-button {
+  background: #24abc0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.5;
+  font-family: inherit;
+}
+
+.main-pay-button.active {
+  opacity: 1;
+}
+
+.main-pay-button:hover.active {
+  background: #1a9bb3;
+  transform: translateY(-2px);
+}
+
+.bottom-spacer {
+  height: 77px;
+}
+
+.check-icon {
+  width: 10px;
+  height: 10px;
+  fill: white;
+}
+
+@media (max-width: 400px) {
+  .container {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  body {
+    padding: 0;
+  }
+}
+
+.custom-checkbox {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #24abc0;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.custom-checkbox:checked {
+  background-color: #24abc0;
+  border-color: #24abc0;
+}
+
+.custom-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.transaction-container {
+  display: flex;
+  padding: 16px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--Border-COlor, #efefef);
+  background: var(--Background-2, #fff);
+  justify-content: space-around;
+  margin-bottom: 24px;
+  transition: 0.5s;
+}
+.transaction-container.selected {
+  border: 1px solid var(--CTA-Color, #24abc0);
+}
+
+.transaction-container h2 {
+  color: var(--Text-Color-1, #0f434b);
+  font-family: Tajawal;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.transaction-container p {
+  color: var(--Text-Color-1, #0f434b);
+  font-family: Tajawal;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  direction: ltr;
+}
+
+.logo img {
+  width: 100%;
+  max-width: 50px;
+}
+
+.early-payment {
+  display: flex;
+  padding: 16px 0;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+  border-radius: 8px;
+  background: var(--CTA-Color, #24abc0);
+  width: 100%;
+  display: block;
+  border: none;
+  color: var(--Text-Color-3, #fff);
+  text-align: center;
+  font-family: Tajawal;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  cursor: pointer;
+}
+
+.early-payment:disabled {
+  background: var(--CTA-Color, #24abc050);
+  cursor: not-allowed;
+}
+
+.logo .deposit-logo {
+  max-width: 40px;
+}

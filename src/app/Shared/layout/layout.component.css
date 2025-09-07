@@ -1,0 +1,15 @@
+.layout-wrapper {
+  background-color: #f3f6fb; /* اللون الرمادي */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  /* padding-top: 20px; */
+}
+
+.mobile-container {
+  max-width: 430px;
+  width: 100%;
+  border-radius: 16px;
+  padding: 0 10px;
+}

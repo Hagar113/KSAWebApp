@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <body>
+    <div class="Registration">
+      <div class="Frame211">
+        <div class="Frame362">
+          <div class="Frame363">
+            <div class="Frame306 header-actions">
+              <div class="title">طلب تقسيط</div>
+
+              <button
+                class="download-btn"
+                type="button"
+                (click)="onDownloadApp()"
+              >
+                <img src="icons/download.svg" />
+
+                <span>حمل التطبيق</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="Frame302">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="Frame213">
+          <div class="Frame215">
+            <div class="field-group">
+              <div class="field-label">رقم الهوية</div>
+              <div class="input-container">
+                <div class="input-field">
+                  <input
+                    type="text"
+                    class="input-text"
+                    placeholder="ادخل رقم الهوية"
+                    formControlName="nationalId"
+                  />
+                </div>
+              </div>
+              <div
+                class="erorr"
+                *ngIf="
+                  nationalId?.invalid &&
+                  (nationalId?.dirty || nationalId?.touched)
+                "
+              >
+                تأكد من إدخال رقم هوية صحيح
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">رقم الجوال</div>
+              <div class="input-container">
+                <div
+                  data-layer="Frame 212"
+                  class="Frame212"
+                  style="
+                    height: 58px;
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    padding-top: 8px;
+                    padding-bottom: 8px;
+                    background: white;
+                    overflow: hidden;
+                    border-radius: 8px;
+                    outline: 1px #efefef solid;
+                    outline-offset: -1px;
+                    justify-content: flex-start;
+                    align-items: center;
+                    gap: 8px;
+                    display: inline-flex;
+                  "
+                >
+                  <div data-svg-wrapper data-layer="image 3" class="Image3">
+                    <img src="images/Saudi.svg" />
+                  </div>
+                  <div
+                    data-layer="+966"
+                    class="f966"
+                    style="
+                      color: #3c3c3c;
+                      font-size: 14px;
+                      font-family: Tajawal;
+                      font-weight: 500;
+                      word-wrap: break-word;
+                    "
+                  >
+                    +966
+                  </div>
+                </div>
+                <div class="input-field">
+                  <input
+                    type="text"
+                    class="input-text"
+                    placeholder="ادخل رقم الجوال"
+                    formControlName="phone"
+                  />
+                </div>
+              </div>
+              <div
+                class="erorr"
+                *ngIf="phone?.invalid && (phone?.dirty || phone?.touched)"
+              >
+                تأكد من إدخال رقم جوال صحيح
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">تاريخ الميلاد</div>
+              <div class="input-container">
+                <div class="input-field">
+                  <input
+                    type="date"
+                    class="input-text"
+                    formControlName="birthdate"
+                  />
+                </div>
+              </div>
+              <div
+                class="erorr"
+                *ngIf="birthdate?.errors?.['ageInvalid'] && birthdate?.touched"
+              >
+                يجب أن يتراوح العمر بين 21 و60 عامًا بالضبط
+              </div>
+            </div>
+
+            <div class="field-group" *ngIf="!source">
+              <div class="field-label">المبلغ المطلوب</div>
+              <div class="input-container">
+                <div class="input-field">
+                  <input
+                    type="text"
+                    class="input-text"
+                    placeholder="أدخل المبلغ المطلوب"
+                    formControlName="amount"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="terms-text">
+                <span class="terms-normal">بمتابعتك، أنت توافق على سياسة </span>
+                <span class="terms-link" (click)="goToTerms()"
+                  >الشروط و الاحكام.</span
+                >
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="form.invalid"
+              class="custom-submit-button"
+            >
+              <div class="submit-button-text">متابعة</div>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Overlay -->
+    <div *ngIf="showPopup" class="popup-overlay"></div>
+    <div *ngIf="showPopup" class="popup-container">
+      <div class="popup-bar"></div>
+
+      <div class="popup-content">
+        <ng-container>
+          <div class="popup-container">
+            <div class="popup-content">
+              <div
+                class="popup-bar"
+                style="
+                  width: 66px;
+                  height: 5px;
+                  margin: 0 auto 16px;
+                  background: #697b7e;
+                  border-radius: 100px;
+                "
+              ></div>
+              <div class="icon-wrapper">
+                <div class="Group1000005256">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="123"
+                    height="122"
+                    viewBox="0 0 123 122"
+                    fill="none"
+                  >
+                    <path
+                      d="M61.5 0C27.95 0 0.5 27.45 0.5 61C0.5 94.55 27.95 122 61.5 122C95.05 122 122.5 94.55 122.5 61C122.5 27.45 95.05 0 61.5 0ZM61.5 113.286C32.7429 113.286 9.21429 89.7571 9.21429 61C9.21429 32.2429 32.7429 8.71429 61.5 8.71429C90.2571 8.71429 113.786 32.2429 113.786 61C113.786 89.7571 90.2571 113.286 61.5 113.286Z"
+                      fill="#C40000"
+                    />
+                    <path
+                      d="M86.3353 36.1643C84.5925 34.4215 81.9782 34.4215 80.2353 36.1643L61.4996 54.9L43.1996 36.6C41.4568 34.8572 38.8425 34.8572 37.0996 36.6C35.3568 38.3429 35.3568 40.9572 37.0996 42.7L55.3996 61L37.0996 79.3C35.3568 81.0429 35.3568 83.6572 37.0996 85.4C38.8425 87.1429 41.4568 87.1429 43.1996 85.4L61.4996 67.1L79.7996 85.4C81.5425 87.1429 84.1568 87.1429 85.8996 85.4C87.6425 83.6572 87.6425 81.0429 85.8996 79.3L67.5996 61L85.8996 42.7C87.6425 40.9572 87.6425 37.9072 86.3353 36.1643Z"
+                      fill="#C40000"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="popup-text">
+                <h3>خطأ</h3>
+                <p>{{ errorMessage }}</p>
+              </div>
+
+              <button
+                class="popup-button"
+                type="button"
+                (click)="showPopup = false"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </body>
+</html>

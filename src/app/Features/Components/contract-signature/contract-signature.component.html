@@ -1,0 +1,64 @@
+<div class="main-container">
+  <div class="content-wrapper">
+    <div class="header">
+      <h1 class="main-title">تم الطلب بنجاح، برجاء إمضاء العقد</h1>
+    </div>
+
+    <div class="document-overlay">
+      <div class="document-icon">
+        <img src="images/signs.svg" />
+      </div>
+    </div>
+
+    <div class="buttons-container">
+      <button class="btn btn-reject" (click)="handleReject()">لا</button>
+      <button class="btn btn-accept" (click)="handleAccept()">نعم</button>
+    </div>
+  </div>
+</div>
+
+<div
+  class="popup-backdrop"
+  [class.show]="showNafathPopup || showSuccessPopup"
+  (click)="closePopup()"
+></div>
+
+<div class="popup-container" [class.show]="showNafathPopup">
+  <div class="popup-bar"></div>
+  <div class="popup-content">
+    <h3 class="popup-title">رمز نفاذ للتحقق</h3>
+    <p class="popup-desc">الرجاء فتح تطبيق نفاذ وتأكيد الطلب بالرقم أدناه</p>
+    <div class="popup-code-box">
+      <span>70</span>
+    </div>
+    <p class="popup-desc">الرجاء فتح تطبيق نفاذ</p>
+    <p class="timer-text">{{ nafathTimer }}</p>
+    <button class="action-button" (click)="resendReceipt()">
+      <span class="button-text">الذهاب الي تطبيق نفاذ</span>
+    </button>
+    <button class="return-button" (click)="resendReceipt()">
+      <span class="button-return">اعادة الارسال</span>
+    </button>
+  </div>
+</div>
+
+<div class="success-modal" [class.show]="showSuccessPopup">
+  <div class="handle-bar"></div>
+  <div class="content-wrapper">
+    <div class="illustration-container">
+      <div class="paperwork-bg">
+        <div class="paperwork-icon">
+          <img src="images/Signature.svg" />
+        </div>
+      </div>
+    </div>
+    <div class="header">
+      <div class="text-container">
+        <div class="main-text">برجاء امضاء سند الامر</div>
+      </div>
+    </div>
+  </div>
+  <button class="action-button" (click)="resendReceipt()">
+    <span class="button-text">إعادة إرسال السند</span>
+  </button>
+</div>

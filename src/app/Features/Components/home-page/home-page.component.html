@@ -1,0 +1,111 @@
+<div class="menu-container">
+  <header class="header">
+    <div class="header-actions">
+      <h1 class="page-title">الرئيسية</h1>
+      <button class="download-btn" type="button" (click)="onDownloadApp()">
+        <img src="icons/download.svg" />
+
+        <span>حمل التطبيق</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- White user with purchase number -->
+        <img src="images/home.svg" (click)="goToPage()" />
+
+    <div
+      *ngIf="userType === 'white' && hasPurchaseNumber"
+      class="purchase-section"
+    >
+      <label class="purchase-label">رقم الشراء</label>
+      <div class="input-container">
+        <input
+          type="text"
+          class="purchase-input"
+          [value]="purchaseNumber"
+          readonly
+        />
+
+        <div class="icon-wrapper" (click)="copyPurchaseNumber()">
+          <img src="icons/scan.svg" />
+        </div>
+      </div>
+    </div>
+
+    <!-- White user without purchase number -->
+
+    <div
+      *ngIf="userType === 'white' && !hasPurchaseNumber"
+      class="main-container"
+    >
+      <div class="outer-frame">
+        <div class="content-frame">
+          <div class="button-container" (click)="sendInstallmentRequest()">
+            <div class="button-text">ارسال طلب</div>
+          </div>
+          <div class="text-frame">
+            <div class="secondary-text">طلب شراء جديد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Gray user warning -->
+
+    <div *ngIf="userType === 'gray'" class="warning-container">
+      <div class="content-frame">
+        <div class="main-content">
+          <button class="complete-button" (click)="completeDocs()">
+            <span class="button-text">استكمال</span>
+          </button>
+
+          <div class="warning-text">
+            برجاء استكمال الاوراق المطلوبة للحصول موافقة طلب الشراء
+          </div>
+
+          <div class="info-icon">
+            <img src="icons/warning.svg" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="services-section">
+      <h2 class="services-title">خدماتى</h2>
+
+      <div
+        *ngIf="userType === 'white' && hasPurchaseNumber"
+        class="service-card"
+        (click)="handleServiceClick('transfer')"
+      >
+        <div class="service-content">
+          <img src="icons/Arrow.svg" />
+
+          <span class="service-text">المشتريات</span>
+        </div>
+      </div>
+
+      <div class="service-card" (click)="handleServiceClick('documents')">
+        <div class="service-content">
+          <img src="icons/installmentVector.svg" />
+
+          <span class="service-text">اقساطي</span>
+        </div>
+      </div>
+
+      <div class="service-card" (click)="handleServiceClick('calculator')">
+        <div class="service-content">
+          <img src="icons/calculator.svg" />
+
+          <span class="service-text">احسب قسطك</span>
+        </div>
+      </div>
+    </div>
+    <!-- Logout -->
+
+    <button class="logout-btn" (click)="handleLogout()">
+      <span class="logout-text">تسجيل خروج</span>
+    </button>
+  </div>
+</div>

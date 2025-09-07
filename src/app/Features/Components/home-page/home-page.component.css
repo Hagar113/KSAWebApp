@@ -1,0 +1,657 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            
+        }
+
+        .menu-container {
+            position: relative;
+            width: 393px;
+            height: 700px;
+            background: #FBFBFB;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 48px 24px 24px;
+            gap: 8px;
+            width: 100%;
+            height: 104px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #EFEFEF;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            height: 32px;
+        }
+
+        .header-title-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .download-btn {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            gap: 10px;
+            width: 140px;
+            height: 32px;
+            background: #24ABC0;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: #1e9ab0;
+            transform: translateY(-1px);
+        }
+
+        .download-btn-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-text {
+            font-family: 'Tajawal';
+            font-weight: 700;
+            font-size: 12px;
+            line-height: 17px;
+            color: #FFFFFF;
+        }
+
+        .download-icon {
+            width: 18px;
+            height: 18px;
+            fill: #FFFFFF;
+        }
+
+        .main-title {
+            font-family: 'Tajawal';
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 29px;
+            text-align: right;
+            color: #0F434B;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 24px 0px;
+            gap: 24px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .hero-card {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #24ABC0 0%, #1e9ab0 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 16px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .hero-text {
+            font-family: 'Tajawal';
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 140%;
+            text-align: right;
+            color: #FFFFFF;
+            max-width: 201px;
+        }
+
+        .hero-btn {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            background: #FFFFFF;
+            box-shadow: 0px 0px 4px rgba(219, 219, 219, 0.25);
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0px 2px 8px rgba(219, 219, 219, 0.4);
+        }
+
+        .hero-btn-text {
+            font-family: 'Tajawal';
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 17px;
+            color: #0F434B;
+        }
+
+        .hero-illustration {
+            position: absolute;
+            left: 21px;
+            top: 48px;
+            width: 78px;
+            height: 73px;
+        }
+
+        .purchase-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .purchase-label {
+            font-family: 'Tajawal';
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 18px;
+            color: #3C3C3C;
+        }
+
+        .purchase-input {
+            width: 100%;
+            height: 51px;
+            background: #FFFFFF;
+            border-radius: 8px;
+            border: none;
+            padding: 16px 20px;
+            font-family: 'Tajawal';
+            font-size: 16px;
+            color: #C1B9B9;
+            text-align: right;
+            position: relative;
+
+        }
+.icon-wrapper {
+   position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+}
+        .copy-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .copy-icon:hover {
+            opacity: 1;
+        }
+
+        .services-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 16px;
+            gap: 16px;
+            width: 100%;
+            background: #FFFFFF;
+            border-radius: 12px;
+        }
+
+        .services-title {
+            font-family: 'Tajawal';
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 22px;
+            text-align: right;
+            color: #3C3C3C;
+            width: 100%;
+        }
+
+        .service-card {
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            gap: 7px;
+            width: 100%;
+            height: 96px;
+            background: rgba(36, 171, 192, 0.2);
+            border: 0.5px solid #D1D5DB;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            background: rgba(36, 171, 192, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .service-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .service-icon-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4px;
+            width: 33px;
+            height: 33px;
+            background: rgba(0, 171, 196, 0.15);
+            border-radius: 20px;
+        }
+
+        .service-icon {
+            width: 23px;
+            height: 23px;
+            fill: #24ABC0;
+        }
+
+        .service-text {
+            font-family: 'Tajawal';
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 19px;
+            text-align: center;
+            color: #0F434B;
+        }
+
+        .logout-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 24px;
+    gap: 4px;
+    width: 100%;
+    height: 51px;
+    background: transparent;
+    cursor: pointer;
+    border: none;       
+    outline: none;      
+}
+
+       
+        .logout-text {
+            font-family: 'Tajawal';
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 19px;
+            color: #DB3939;
+        }
+
+        .input-container {
+            position: relative;
+            width: 100%;
+              gap: 8px; /* مسافة صغيرة بين الكود والأيقونة */
+
+        }
+
+
+        .warning-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 14px;
+  gap: 10px;
+  width: 345px;
+  height: 64px;
+  background: #FFF8E9;
+  border-radius: 12px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.content-frame {
+  width: 315px;
+  height: 47px;
+  position: relative;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  width: 315px;
+  height: 45px;
+  left: 0;
+  top: 0.5px;
+}
+
+.complete-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 21px;
+  gap: 10px;
+  width: 106px;
+  height: 32px;
+  background: #F25D19;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.complete-button:hover {
+  background: #d44a15;
+}
+
+.button-text {
+  font-family: 'Tajawal';
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 150%;
+  color: #FFF;
+}
+
+.warning-text {
+  width: 170px;
+  font-family: 'Tajawal';
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 160%;
+  text-align: right;
+  color: #E68C00;
+}
+
+.info-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.info-circle {
+  fill: #E68C00;
+}
+
+.info-dot {
+  fill: #FFFFFF;
+}
+
+.info-line {
+  fill: #FFFFFF;
+  stroke: #FFFFFF;
+  stroke-width: 1.5px;
+}
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none; /* مخفي في البداية */
+  align-items: flex-end; /* عشان يظهر من تحت زي البوب-اب */
+  justify-content: center;
+  z-index: 1000;
+}
+
+.success-container {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+
+/* الخلفية الشفافة تغطي الشاشة كلها */
+.popup-overlay {
+  position: fixed;         /* يفضل عن absolute */
+  top: 0;
+  left: 0;
+  width: 100vw;            /* عرض الشاشة */
+  height: 100vh;           /* طول الشاشة */
+  background: rgba(0, 0, 0, 0.5); /* شفافية */
+  display: flex;           /* علشان نوسّط الكونتينر */
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;          /* فوق كل العناصر */
+}
+
+/* الكونتينر الأبيض */
+.success-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 400px;
+  width: 90%;              /* responsive */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: popupScale 0.3s ease;
+  text-align: center;
+}
+
+/* أنيميشن بسيط */
+@keyframes popupScale {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* زر الإغلاق */
+.close-icon, .close-button {
+  cursor: pointer;
+}
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: 343px;
+  height: 48px;
+}
+
+.outer-frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 10px;
+  width: 343px;
+  height: 48px;
+  background: rgba(15, 176, 192, 0.2);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.content-frame {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 299px;
+  height: 32px;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 0 21px;
+  gap: 10px;
+  width: 120px;
+  height: 35px;
+  background: #0FB0C0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.button-container:hover {
+  background: #0d9ba8;
+}
+
+.button-text {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 150%;
+  color: #FFFFFF;
+  
+}
+
+.text-frame {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: 99px;
+  height: 23px;
+}
+
+.secondary-text {
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 150%;
+  color: #444444;
+}
+
+
+
+         .header {
+            background: #FFFFFF;
+            border-bottom: 1px solid #EFEFEF;
+            padding: 48px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 8px;
+            justify-content: flex-start;
+            gap: 12px;
+            direction: rtl;        
+
+            flex-direction: row; 
+        }
+
+        .download-btn {
+            background: #24ABC0;
+            border-radius: 100px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            min-width: 160px; 
+    justify-content: center; 
+        }
+
+        .download-icon {
+            width: 18px;
+            height: 18px;
+            background: #FFFFFF;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 16l-6-6h4V4h4v6h4l-6 6zm-6 4h12v2H6v-2z'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+
+        .back-btn {
+            background: #FFFFFF;
+            border: 1px solid #EFEFEF;
+            border-radius: 100px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .back-icon {
+            width: 18px;
+            height: 18px;
+            background: #333333;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12l-4.58 4.59z'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+
+        .page-title {
+            font-weight: 700;
+            font-size: 20px;
+            color: #0F434B;
+            margin-top: 16px;
+            text-align: right;
+            line-height: 1;          
+            margin: 0;        
+                margin-left: 80px; 
+  
+        }
