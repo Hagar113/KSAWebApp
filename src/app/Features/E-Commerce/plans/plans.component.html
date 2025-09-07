@@ -1,0 +1,66 @@
+<div class="plans-container">
+  <div class="header">
+    <div class="header-content">
+      <div class="header-text">
+        <div class="header-title">خطط التقسيط</div>
+        <div class="header-subtitle">اختر خطة التقسيط التي تناسبك</div>
+      </div>
+      <!-- <button class="back-button" onclick="goBack()">
+        <svg class="back-arrow" viewBox="0 0 18 18">
+          <path
+            d="M12.9722 9.59692L7.34717 15.2219C7.18866 15.3804 6.97367 15.4695 6.74951 15.4695C6.52535 15.4695 6.31036 15.3804 6.15185 15.2219C5.99335 15.0634 5.9043 14.8484 5.9043 14.6243C5.9043 14.4001 5.99335 14.1851 6.15185 14.0266L11.1799 8.99997L6.15326 3.97192C6.07478 3.89344 6.01252 3.80026 5.97004 3.69772C5.92757 3.59517 5.9057 3.48526 5.9057 3.37427C5.9057 3.26327 5.92757 3.15336 5.97004 3.05082C6.01252 2.94827 6.07478 2.8551 6.15326 2.77661C6.23175 2.69812 6.32492 2.63587 6.42747 2.59339C6.53001 2.55091 6.63992 2.52905 6.75092 2.52905C6.86191 2.52905 6.97182 2.55091 7.07437 2.59339C7.17691 2.63587 7.27009 2.69812 7.34857 2.77661L12.9736 8.40161C13.0521 8.48009 13.1144 8.57331 13.1569 8.67592C13.1994 8.77853 13.2212 8.88851 13.221 8.99956C13.2209 9.11061 13.1989 9.22054 13.1561 9.32305C13.1134 9.42556 13.0509 9.51863 12.9722 9.59692Z"
+          />
+        </svg>
+      </button> -->
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="product-info">
+      <div class="info-row">
+        <span class="info-value">{{ price }}</span>
+        <span class="info-label">سعر المنتج</span>
+      </div>
+      <div class="info-row">
+        <span class="info-value">{{ amount }}</span>
+        <span class="info-label">الحد الائتماني للتقسيط</span>
+      </div>
+      <div class="info-row" *ngIf="price - amount > 0">
+        <span class="info-value">{{ price - amount }}</span>
+        <span class="info-label">الدفعة المقدمة</span>
+      </div>
+    </div>
+    <div class="plans-section">
+      <div class="plans-title">خطط التقسيط</div>
+
+      <div
+        *ngFor="let plan of plans; let i = index"
+        class="plan-card"
+        [class.selected]="selectedPlanIndex === i"
+        (click)="selectPlan(i)"
+      >
+        <div class="plan-content">
+          <div class="plan-info">
+            <div class="plan-label">القسط الشهري</div>
+            <div class="plan-value">{{ plan.monthlyPaid }}</div>
+          </div>
+          <div class="divider"></div>
+          <div class="plan-info">
+            <div class="plan-label">عدد الأشهر</div>
+            <div class="plan-value plan-months">{{ plan.months }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="continue-section">
+    <button
+      class="continue-button"
+      (click)="continuePlan()"
+      [disabled]="disable"
+    >
+      متابعة
+    </button>
+  </div>
+</div>

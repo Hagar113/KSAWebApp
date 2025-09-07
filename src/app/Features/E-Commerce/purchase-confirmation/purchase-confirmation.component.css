@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Tajawal", sans-serif;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+.mobile-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.mobile-content {
+  height: 100vh;
+  background: white;
+  border-radius: 20px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-spacer {
+  flex: 1;
+}
+
+.center-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  flex: 2;
+  justify-content: center;
+}
+
+.Vector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.success-text {
+  text-align: center;
+  color: #0f434b;
+  font-size: 24px;
+  font-family: "Tajawal", sans-serif;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 10px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bottom-section {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.continue-button {
+  width: 100%;
+  padding: 16px 20px;
+  background: #24abc0;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: "Tajawal", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(36, 171, 192, 0.3);
+}
+
+.continue-button:hover {
+  background: #209fb5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(36, 171, 192, 0.4);
+}
+
+.continue-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .mobile-content {
+    padding: 30px 20px;
+    margin: 10px;
+    height: calc(100vh - 20px);
+  }
+
+  .success-text {
+    font-size: 20px;
+  }
+
+  .Vector svg {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Start Popup Design */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+.popup-container {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  /* max-width: 400px; */
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+  background: #fbfbfb;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.popup-bar {
+  width: 64px;
+  height: 5px;
+  background-color: #697b7e;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.popup-container {
+  position: fixed;
+  bottom: 0;
+  background-color: white;
+  width: 100%; /* أو 80% أو قيمة ثابتة مثل 300px */
+  max-width: 400px;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+.popup-content {
+  text-align: center;
+}
+
+.popup-title {
+  font-family: "Tajawal";
+  font-size: 20px;
+  font-weight: 500;
+  color: #3c3c3c;
+  margin-bottom: 10px;
+}
+
+.popup-desc {
+  font-family: "Tajawal";
+  font-size: 16px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.popup-code-box {
+  width: 100px;
+  height: 87px;
+  background: white;
+  border: 1px solid #24abc0;
+  border-radius: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 16px;
+}
+
+.popup-code-box span {
+  font-size: 36px;
+  color: #24abc0;
+  font-family: "Tajawal";
+}
+
+.popup-button {
+  width: 100%;
+  height: 51px;
+  background: #0fb0c0;
+  color: white;
+  font-size: 16px;
+  font-family: Tajawal;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.popup-text h3 {
+  color: var(--Gray-900, #101828);
+  text-align: center;
+  font-family: Tajawal;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 38px; /* 211.111% */
+}
+
+.popup-text p {
+  color: var(--Text-color-2, #6b7280);
+  text-align: center;
+  font-family: Tajawal;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 160%; /* 32px */
+}
+/* End Popup Design */

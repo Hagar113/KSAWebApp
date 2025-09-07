@@ -1,0 +1,41 @@
+<div class="mobile-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-actions">
+      <button class="back-btn" type="button" (click)="onBack()">
+        <div class="back-icon"></div>
+      </button>
+      <h1 class="page-title">طلب تقسيط</h1>
+      <button class="download-btn" type="button" (click)="onDownloadApp()">
+        <img src="icons/download.svg" />
+
+        <span>حمل التطبيق</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="content-wrapper">
+      <!-- Phone Circle -->
+
+      <img src="images/Phone.svg" />
+
+      <!-- Main Message -->
+      <div class="main-message">سيتم الاتصال بك لتأكيد طلب التمويل</div>
+
+      <!-- Timer Section -->
+      <div class="timer-section">
+        <div class="timer-label">الوقت المتبقى للمكالمة</div>
+        <div class="timer-value">{{ timerValue }}</div>
+      </div>
+
+      <!-- Action Button -->
+      <div class="action-section">
+        <button class="reconnect-btn">
+          <span class="reconnect-text">إعادة الاتصال</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,457 @@
+<div data-layer="Rejected request" class="RejectedRequest">
+  <div data-layer="Frame 398" class="Frame398">
+    <div data-layer="Frame 362" class="Frame362">
+      <div data-layer="Frame 363" class="Frame363">
+        <div data-layer="Frame 306" class="Frame306">
+          <div class="pay" data-layer="دفع القسط">{{ title }}</div>
+        </div>
+      </div>
+      <div
+        data-layer="Frame 304"
+        class="Frame304"
+        (click)="goToMyInstallment()"
+      >
+        <div
+          data-svg-wrapper
+          data-layer="CaretRight"
+          class="Caretright"
+          style="display: flex; justify-content: center; align-items: center"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12.9722 9.59692L7.34717 15.2219C7.18866 15.3804 6.97367 15.4695 6.74951 15.4695C6.52535 15.4695 6.31036 15.3804 6.15185 15.2219C5.99335 15.0634 5.9043 14.8484 5.9043 14.6243C5.9043 14.4001 5.99335 14.1851 6.15185 14.0266L11.1799 8.99997L6.15326 3.97192C6.07478 3.89344 6.01252 3.80026 5.97004 3.69772C5.92757 3.59517 5.9057 3.48526 5.9057 3.37427C5.9057 3.26327 5.92757 3.15336 5.97004 3.05082C6.01252 2.94827 6.07478 2.8551 6.15326 2.77661C6.23175 2.69812 6.32492 2.63587 6.42747 2.59339C6.53001 2.55091 6.63992 2.52905 6.75092 2.52905C6.86191 2.52905 6.97182 2.55091 7.07437 2.59339C7.17691 2.63587 7.27009 2.69812 7.34857 2.77661L12.9736 8.40161C13.0521 8.48009 13.1144 8.57331 13.1569 8.67592C13.1994 8.77853 13.2212 8.88851 13.221 8.99956C13.2209 9.11061 13.1989 9.22054 13.1561 9.32305C13.1134 9.42556 13.0509 9.51863 12.9722 9.59692Z"
+              fill="#333333"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-layer="Frame 326" class="Frame326">
+    <div data-layer="Frame 1984077464" class="Frame1984077464">
+      <div class="Frame333" *ngIf="source">
+        <div class="Frame424"></div>
+
+        <!-- <div class="Frame437">
+          <img
+            [src]="installment.imageUrl"
+            alt="{{ installment.productName }}"
+            style="
+              width: 70px;
+              height: 70px;
+              object-fit: cover;
+              border-radius: 8px;
+            "
+          />
+        </div> -->
+
+        <div class="Frame421">
+          <div class="AirpodsPro">{{ installment.productName }}</div>
+          <div class="prudact">اسم المنتج</div>
+        </div>
+
+        <div class="Frame432">
+          <div class="hh102024">
+            {{ currentDate | date : "dd/MM/yyyy" }}
+          </div>
+          <div class="date">تاريخ الطلب</div>
+        </div>
+
+        <div class="Frame425">
+          <div class="ttt102024">
+            {{ currentDate | date : "shortTime" }}
+          </div>
+          <div class="hhgfs">التوقيت</div>
+        </div>
+
+        <div class="Frame427"></div>
+
+        <div class="Frame422">
+          <div class="Sar">
+            {{ price - couponamount | number : "1.2-2" }} SAR
+          </div>
+          <div class="amount">المبلغ المطلوب</div>
+        </div>
+      </div>
+      <div class="Frame333" *ngIf="installment && !source">
+        <div class="Frame424"></div>
+
+        <!-- <div class="Frame437">
+          <img
+            [src]="installment.imageUrl"
+            alt="{{ installment.productName }}"
+            style="
+              width: 70px;
+              height: 70px;
+              object-fit: cover;
+              border-radius: 8px;
+            "
+          />
+        </div> -->
+
+        <div class="Frame421">
+          <div class="AirpodsPro">{{ installment.productName }}</div>
+          <div class="prudact">اسم المنتج</div>
+        </div>
+
+        <div class="Frame432" *ngIf="depositDetails">
+          <div class="hh102024">
+            {{ installmentDueDate | date : "dd/MM/yyyy" }}
+          </div>
+          <div class="date">تاريخ القسط المستحق</div>
+        </div>
+
+        <div class="Frame425" *ngIf="depositDetails">
+          <div class="ttt102024">
+            {{ installmentDueDate | date : "dd/MM/yyyy" }}
+          </div>
+          <div class="hhgfs">تاريخ القسط المدفوع</div>
+        </div>
+
+        <div class="Frame427"></div>
+
+        <div class="Frame422">
+          <div class="Sar">{{ amount | number : "1.2-2" }} SAR</div>
+          <div class="amount">المبلغ المطلوب</div>
+        </div>
+      </div>
+    </div>
+    <div data-layer="Frame 406" class="Frame406">
+      <div class="mmm" data-layer="اختر كيفية الدفع">اختر كيفية الدفع</div>
+      <div
+        data-layer="Frame 215"
+        class="Frame215"
+        (click)="selectPayment('card')"
+      >
+        <div
+          data-svg-wrapper
+          data-layer="Frame 343"
+          data-property-1="Default"
+          class="Frame343"
+          style="position: relative"
+          (click)="selectPayment('card')"
+        >
+          <svg
+            width="18"
+            height="19"
+            viewBox="0 0 18 19"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect
+              x="0.5"
+              y="1"
+              width="17"
+              height="17"
+              rx="8.5"
+              stroke="#24ABC0"
+            />
+
+            <circle
+              *ngIf="selectedPaymentMethod === 'card'"
+              cx="9"
+              cy="9.5"
+              r="4"
+              fill="#24ABC0"
+            />
+          </svg>
+        </div>
+
+        <div data-layer="Frame 320" class="Frame320">
+          <div data-layer="Frame 321" class="Frame321">
+            <div data-layer="Frame 317" class="Frame317">
+              <div data-layer="123 123 123 1232" class="uuu1231231232">
+                123 123 123 1232
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-svg-wrapper data-layer="image 13" class="Image13">
+          <svg
+            width="40"
+            height="13"
+            viewBox="0 0 40 13"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          >
+            <rect
+              y="0.102051"
+              width="40"
+              height="12.796"
+              fill="url(#pattern0_4660_5874)"
+            />
+            <defs>
+              <pattern
+                id="pattern0_4660_5874"
+                patternContentUnits="objectBoundingBox"
+                width="1"
+                height="1"
+              >
+                <use
+                  xlink:href="#image0_4660_5874"
+                  transform="matrix(0.0084184 0 0 0.0263158 -0.00510408 0)"
+                />
+              </pattern>
+              <image
+                id="image0_4660_5874"
+                width="120"
+                height="38"
+                preserveAspectRatio="none"
+                xlink:href="data:image/png;base64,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"
+              />
+            </defs>
+          </svg>
+        </div>
+        <div data-svg-wrapper data-layer="image 14" class="Image14">
+          <svg
+            width="32"
+            height="13"
+            viewBox="0 0 32 13"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          >
+            <rect
+              y="0.5"
+              width="32"
+              height="12"
+              fill="url(#pattern0_4660_5875)"
+            />
+            <defs>
+              <pattern
+                id="pattern0_4660_5875"
+                patternContentUnits="objectBoundingBox"
+                width="1"
+                height="1"
+              >
+                <use
+                  xlink:href="#image0_4660_5875"
+                  transform="matrix(0.0104167 0 0 0.0277778 0 -0.833333)"
+                />
+              </pattern>
+              <image
+                id="image0_4660_5875"
+                width="96"
+                height="96"
+                preserveAspectRatio="none"
+                xlink:href="data:image/png;base64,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"
+              />
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <div
+        data-layer="Frame 352"
+        class="Frame352"
+        (click)="selectPayment('apple')"
+      >
+        <div
+          data-svg-wrapper
+          data-layer="Frame 343"
+          data-property-1="Default"
+          class="Frame343"
+          style="position: relative"
+          (click)="selectPayment('apple')"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect
+              x="0.5"
+              y="0.5"
+              width="17"
+              height="17"
+              rx="8.5"
+              stroke="#24ABC0"
+            />
+
+            <circle
+              *ngIf="selectedPaymentMethod === 'apple'"
+              cx="9"
+              cy="9"
+              r="4"
+              fill="#24ABC0"
+            />
+          </svg>
+        </div>
+
+        <div data-layer="Frame 320" class="Frame320">
+          <div data-layer="Frame 321" class="Frame321">
+            <div data-layer="Frame 317" class="Frame317">
+              <div data-layer="Apple Pay" class="ApplePay">Apple Pay</div>
+            </div>
+          </div>
+        </div>
+        <div data-svg-wrapper data-layer="image 16" class="Image16">
+          <svg
+            width="60"
+            height="22"
+            viewBox="0 0 60 22"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          >
+            <rect width="60" height="22" fill="url(#pattern0_4660_5882)" />
+            <defs>
+              <pattern
+                id="pattern0_4660_5882"
+                patternContentUnits="objectBoundingBox"
+                width="1"
+                height="1"
+              >
+                <use
+                  xlink:href="#image0_4660_5882"
+                  transform="matrix(0.00555556 0 0 0.0151515 0 -0.181818)"
+                />
+              </pattern>
+              <image
+                id="image0_4660_5882"
+                width="180"
+                height="90"
+                preserveAspectRatio="none"
+                xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAABaCAYAAAARg3zAAAAKQklEQVR4Ae3Be0yV9ePA8ffzOQ+HDgwQVtLkEhctGqNJ03Iy1CZNFLCa0BzOacEm5S2LtoMtA4cjqKz0a5d1QTNXGZCDiq1aDOgGrU2MWZsFAcviLGAEAedwLt/v88fz+zEHSnIZ5zmf10vx/A+SZBACSTIQgSQZiECSDEQgSQYikCQDEUiSgQgkyUAEkmQgAkkyEIEkGYhAkgxEIEkGIpAkA1HxMiUlJVRVVdHe3o40dxYtWsS6desoLS0lMTERb6HiJcbGxggLC2N0dBSN2WwmKioKIQTS7FAUBbfbzfDwMH/++Sfnzp3j3LlzvPbaa+zatQtvoOIF3G43FosFTWBgIG1tbcTHxyPNrZycHKqrqykoKODOO+9k5cqVLHQCL9Dc3Iyut7eX+Ph4pLn34YcfUlpaimbt2rU4nU4WOoEXeOSRR9DU1NQQGBiINH8OHjyIZmxsjI6ODhY6gRf46aef0KxYsQJp/uXn5+PxeOjo6GChE3iRgIAApPkXHR2Npqenh4VOsMC53W50fn5+SPMvJCQEjcPhYKETSJKBCCTJQASSZCACSTIQgSQZiECSDEQgSQYikCQDEUiSgQik/3P69GkyMjLo6+tD8k4qEiMjIyQkJNDT04MmKCiIaxkcHMTtdnM1fn5+BAQEIIRAmh8qEunp6fT09KCJiYnBbDZzLVlZWbS2tnI1iqJgMpnIyMjggw8+QJp7Kj7uyy+/pLm5GV1tbS3TMT4+jt1uZzrOnj1LVVUVhYWFlJeXI80dFR9ntVrRPfvssyQlJfFvhYSEEBcXh8PhQKMoCqOjo/z666/o3G43FRUV3HrrreTl5SHNDRUfFx4eTmJiIt988w3BwcFcjwceeIDKykomU1xcTGlpKS6XC01+fj4bN25kyZIlSLNPxUfU19djtVq5dOkSaWlpvPzyy8TGxlJXV4fm22+/JS8vj87OTjSbNm3inXfeITAwkGux2+1Mpbi4mNTUVNLS0tC9/vrrlJSUIM0+FYO7fPkyq1evpqurC11dXR11dXVER0cTGRnJzz//TH9/PxPV1NRQU1PDjh07OHnyJDOxfv167rrrLlpbW9FUVFRQUlLCVMbGxhgcHGTRokX4+/sjTZ+KgTkcDuLi4rDb7Uymu7ub7u5urubUqVNs2bKFrKwsZmLdunW0traiGRsbw+VyYTKZ0FVVVXH8+HGampq4UlZWFlarldWrV6N76623yM/Px2Qy4XK5+OWXX4iPj2cqycnJtLW1IYRACMHo6CgmkwmjERiUx+MhIiICu93OTLz99ttkZWUxU35+fkzkdDrRZWdnk5OTQ1NTE5Opq6sjJSWFV199FV1eXh6qquJyudB88cUXTGVsbIyuri48Hg8ul4uKigpMJhNGJDCowcFBBgYGmImlS5fy0EMPMRuGhoaYyN/fH01paSnV1dXoFEXh4MGDvPjii6xZs4aJdu/ezeXLl9FlZ2ej2717N1Ox2WwMDAyg279/P0alYlCNjY24XC5m4sKFC8yWM2fOoIuMjEQzPDzM008/je7RRx/lxIkT6B577DG6u7uJiYnB4/Hg8XjIzMzkhx9+QFEUcnNzef/999G4XC4GBgYIDQ3lSs899xy6lJQUFEXBqAQG9cknnzATixcvxmKxMBsef/xx+vr60D3//PNoLl26RFRUFFFRUcTGxnLixAmuFB0dTXl5Obre3l7cbjearKwsJjpz5gyT+c9//oPuvvvuw8hUDMpmszETZrOZ6XI4HNhsNlwuFxpFURgfH+e3335j3759nD9/Hl1QUBD3338/muTkZLq7u7mW1NRUdE6nk4mKioooKytDU19fz549e5iovb2diZ588kmMTMWgwsLCmIne3l6mq7q6murqaqbDZrPh7+/PdNntdgYHB5nKtm3bKCsrQ/Ppp59ypc8++wxddnY2RqdiUHfffTeVlZVcr/Hxcerr69m4cSOzITw8nO+++44bbriByWzbto22tjaGhoYYHh5mZGQEh8OB2+3mam6//XYmamho4J577kF35MgRdLm5uRidikGlpaUxU5s2bcLpdGIymbiaG2+8keTkZEZHR9GZTCaCgoKIj48nIyODe++9l8m88MILFBYWcr2EEBw5coSnnnoKjdVqpaWlBc3Q0BD9/f3oMjMzMToVg1qyZAlBQUEMDQ0xEwEBAVy8eJH4+HimkpmZSWVlJf9WQ0MDhYWF6GJiYti1axcbNmwgNDSUm266icDAQNra2li+fDlTsVqtHDp0CJfLRUdHB7qXXnoJ3datW/Hz88PoBAZlsVgICwtjphwOB0uXLuVq7HY712P//v3okpKS6OzsxGq1kpycTExMDIGBgWiGhoa4GiEEy5YtQ/PXX3/xxx9/oGlubkZXXl6OLxAYWFNTE7MhPT2dufDjjz+iO3DgAFP56KOPuJb8/Hx0Bw4cQNPQ0IAmKCiIm2++GV8gMLDo6GiSkpKYqcOHDzPXbDYbk3G5XBw9epRreeKJJ9BVV1fT2NiI0+lEk5aWhtlsxhcIDK6uro6ZyMnJYeXKlcyFzZs3o7NarbS0tKDzeDy0tLSgqiohISFMx+bNm9G43W62b9+O7t1338VXqBjcLbfcwrFjx9i3bx//lsVi4dSpU8yVkpISamtr0a1atYorKYrCxYsXiYiI4Fq2bt1KbW0tbrebnp4eNLfddhsBAQH4CoEP2Lt3L3l5eUwmISGBqXR1dWGxWJiMoijoFEXheixfvpyPP/6Yq2lvbyc8PJzpePDBB7nS+vXr8SUqPuLNN99kxYoVfP7550RERJCbm8uqVavQ/f3337zyyitcuHCByMhIioqKCA0NZSq5ubmkp6fjdDpJSEjgemVkZNDf38/x48f5+uuvsdlsREZGsnbtWgoLC9G4XC6eeeYZhBCYzWYURWEyJpOJ7du3c/r0aXRlZWX4EhUfUlBQQEFBAZMJDg7GarUyXXv27GG2hIaGcujQIaZiMpkoLi5mOt577z10SUlJBAcH40sEkmE0NTXhdDrR7d27F18jkAzh999/JyMjg4l27tyJr1GRvJqiKEymsbERPz8/fI1AMpyjR4+yZs0afJGK5NXCwsLQJCYmsnPnTh5++GF8mYrk1fr6+pD+n0CSDEQgSQYikCQDEUiSgQgkyUAEkmQgAkkyEMECJ4RANz4+jjT/BgcH0ZjNZhY6gRcZGRlBmn89PT1ooqKiWOgEXuCOO+5A8/333yPNvzfeeANFUYiLi2OhE3iBY8eOodmyZQvDw8NI8+fw4cNoLBYLcXFxLHQCL5CamoouPDyc9vZ2pLm3YcMGiouL0Xz11VeoqspCp3j+By/gdDoJCQlhZGQEXWxsLEIIpNmjKAr9/f309/ejO3nyJDt27MAbqHgJVVX5559/KCsr4+zZs5w/f57Ozk6kubF48WJSUlIoLy9n2bJleAsVL1NUVERRURGSNBmBJBmIQJIMRCBJBiKQJAMRSJKBCCTJQASSZCACSTIQgSQZiECSDEQgSQYikCQD+S+dHkaBeiyK/gAAAABJRU5ErkJggg=="
+              />
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <div data-layer="Frame 351" data-property-1="Default" class="Frame351">
+        <div class="add" data-layer="إضافة بطاقة أخرى">
+          إضافة بطاقة أخرى<br />
+        </div>
+        <div
+          data-svg-wrapper
+          data-layer="PlusCircle"
+          class="Pluscircle"
+          style="position: relative"
+        >
+          <svg
+            width="19"
+            height="18"
+            viewBox="0 0 19 18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9.5 1.6875C8.05373 1.6875 6.63993 2.11637 5.4374 2.91988C4.23486 3.72339 3.2976 4.86544 2.74413 6.20163C2.19067 7.53781 2.04586 9.00811 2.32801 10.4266C2.61017 11.8451 3.30661 13.148 4.32928 14.1707C5.35196 15.1934 6.65492 15.8898 8.07341 16.172C9.49189 16.4541 10.9622 16.3093 12.2984 15.7559C13.6346 15.2024 14.7766 14.2651 15.5801 13.0626C16.3836 11.8601 16.8125 10.4463 16.8125 9C16.8105 7.06123 16.0394 5.20246 14.6685 3.83154C13.2975 2.46063 11.4388 1.68955 9.5 1.6875ZM9.5 15.1875C8.27623 15.1875 7.07994 14.8246 6.06241 14.1447C5.04488 13.4648 4.25182 12.4985 3.7835 11.3679C3.31518 10.2372 3.19265 8.99314 3.43139 7.79288C3.67014 6.59262 4.25944 5.49011 5.12478 4.62478C5.99012 3.75944 7.09262 3.17014 8.29288 2.93139C9.49314 2.69264 10.7372 2.81518 11.8679 3.2835C12.9985 3.75181 13.9648 4.54488 14.6447 5.56241C15.3246 6.57994 15.6875 7.77623 15.6875 9C15.6856 10.6405 15.0331 12.2132 13.8732 13.3732C12.7132 14.5331 11.1405 15.1856 9.5 15.1875ZM12.875 9C12.875 9.14918 12.8157 9.29226 12.7103 9.39775C12.6048 9.50324 12.4617 9.5625 12.3125 9.5625H10.0625V11.8125C10.0625 11.9617 10.0032 12.1048 9.89775 12.2102C9.79226 12.3157 9.64919 12.375 9.5 12.375C9.35082 12.375 9.20775 12.3157 9.10226 12.2102C8.99677 12.1048 8.9375 11.9617 8.9375 11.8125V9.5625H6.6875C6.53832 9.5625 6.39525 9.50324 6.28976 9.39775C6.18427 9.29226 6.125 9.14918 6.125 9C6.125 8.85082 6.18427 8.70774 6.28976 8.60225C6.39525 8.49676 6.53832 8.4375 6.6875 8.4375H8.9375V6.1875C8.9375 6.03832 8.99677 5.89524 9.10226 5.78975C9.20775 5.68426 9.35082 5.625 9.5 5.625C9.64919 5.625 9.79226 5.68426 9.89775 5.78975C10.0032 5.89524 10.0625 6.03832 10.0625 6.1875V8.4375H12.3125C12.4617 8.4375 12.6048 8.49676 12.7103 8.60225C12.8157 8.70774 12.875 8.85082 12.875 9Z"
+              fill="#24ABC0"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-layer="Frame 214" class="Frame214">
+    <div
+      data-layer="Frame 75"
+      class="Frame75"
+      [ngClass]="disabled ? 'disable' : 'active'"
+    >
+      <div class="paymenttyu" data-layer="دفع" (click)="pay()">دفع</div>
+    </div>
+  </div>
+</div>
+<!-- Overlay -->
+<div *ngIf="showErrorPopup" class="popup-overlay"></div>
+<div *ngIf="showErrorPopup" class="popup-container">
+  <div class="popup-bar"></div>
+
+  <div class="popup-content">
+    <ng-container>
+      <div class="popup-container">
+        <div class="popup-content">
+          <div
+            class="popup-bar"
+            style="
+              width: 66px;
+              height: 5px;
+              margin: 0 auto 16px;
+              background: #697b7e;
+              border-radius: 100px;
+            "
+          ></div>
+          <div class="icon-wrapper">
+            <div class="Group1000005256">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="123"
+                height="122"
+                viewBox="0 0 123 122"
+                fill="none"
+              >
+                <path
+                  d="M61.5 0C27.95 0 0.5 27.45 0.5 61C0.5 94.55 27.95 122 61.5 122C95.05 122 122.5 94.55 122.5 61C122.5 27.45 95.05 0 61.5 0ZM61.5 113.286C32.7429 113.286 9.21429 89.7571 9.21429 61C9.21429 32.2429 32.7429 8.71429 61.5 8.71429C90.2571 8.71429 113.786 32.2429 113.786 61C113.786 89.7571 90.2571 113.286 61.5 113.286Z"
+                  fill="#C40000"
+                />
+                <path
+                  d="M86.3353 36.1643C84.5925 34.4215 81.9782 34.4215 80.2353 36.1643L61.4996 54.9L43.1996 36.6C41.4568 34.8572 38.8425 34.8572 37.0996 36.6C35.3568 38.3429 35.3568 40.9572 37.0996 42.7L55.3996 61L37.0996 79.3C35.3568 81.0429 35.3568 83.6572 37.0996 85.4C38.8425 87.1429 41.4568 87.1429 43.1996 85.4L61.4996 67.1L79.7996 85.4C81.5425 87.1429 84.1568 87.1429 85.8996 85.4C87.6425 83.6572 87.6425 81.0429 85.8996 79.3L67.5996 61L85.8996 42.7C87.6425 40.9572 87.6425 37.9072 86.3353 36.1643Z"
+                  fill="#C40000"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="popup-text">
+            <p>فشل عملية الدفع</p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<!-- Success Overlay -->
+<div *ngIf="showsuccessPopup" class="popup-overlay"></div>
+<div *ngIf="showsuccessPopup" class="popup-container">
+  <div class="popup-bar"></div>
+
+  <div class="popup-content">
+    <ng-container>
+      <div class="popup-container">
+        <div class="popup-content">
+          <div
+            class="popup-bar"
+            style="
+              width: 66px;
+              height: 5px;
+              margin: 0 auto 16px;
+              background: #697b7e;
+              border-radius: 100px;
+            "
+          ></div>
+          <div class="icon-wrapper">
+            <div class="Group1000005256">
+              <svg
+                width="151"
+                height="150"
+                viewBox="0 0 151 150"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M102.254 57.6211C102.69 58.0564 103.036 58.5734 103.271 59.1425C103.507 59.7115 103.629 60.3215 103.629 60.9375C103.629 61.5535 103.507 62.1635 103.271 62.7325C103.036 63.3016 102.69 63.8186 102.254 64.2539L69.4414 97.0664C69.0061 97.5022 68.4891 97.848 67.9201 98.0839C67.351 98.3198 66.741 98.4412 66.125 98.4412C65.509 98.4412 64.899 98.3198 64.33 98.0839C63.7609 97.848 63.244 97.5022 62.8086 97.0664L48.7461 83.0039C47.8666 82.1243 47.3724 80.9314 47.3724 79.6875C47.3724 78.4436 47.8666 77.2507 48.7461 76.3711C49.6257 75.4915 50.8186 74.9974 52.0625 74.9974C53.3064 74.9974 54.4994 75.4915 55.3789 76.3711L66.125 87.123L95.6211 57.6211C96.0565 57.1853 96.5734 56.8395 97.1425 56.6036C97.7115 56.3677 98.3215 56.2463 98.9375 56.2463C99.5535 56.2463 100.164 56.3677 100.733 56.6036C101.302 56.8395 101.819 57.1853 102.254 57.6211ZM136.438 75C136.438 87.0523 132.864 98.8339 126.168 108.855C119.472 118.876 109.955 126.687 98.8198 131.299C87.6849 135.911 75.4324 137.118 63.6117 134.767C51.791 132.415 40.933 126.612 32.4107 118.089C23.8884 109.567 18.0847 98.709 15.7334 86.8883C13.3821 75.0676 14.5889 62.8151 19.2011 51.6802C23.8133 40.5454 31.6238 31.0282 41.645 24.3323C51.6661 17.6364 63.4477 14.0625 75.5 14.0625C91.6564 14.0796 107.146 20.5052 118.571 31.9295C129.995 43.3538 136.42 58.8436 136.438 75ZM127.063 75C127.063 64.8019 124.038 54.8328 118.373 46.3534C112.707 37.874 104.654 31.2651 95.2321 27.3625C85.8103 23.4598 75.4428 22.4387 65.4407 24.4283C55.4385 26.4178 46.251 31.3287 39.0398 38.5398C31.8287 45.751 26.9178 54.9385 24.9283 64.9407C22.9387 74.9428 23.9598 85.3103 27.8625 94.7321C31.7651 104.154 38.374 112.207 46.8534 117.873C55.3328 123.538 65.3019 126.562 75.5 126.562C89.1705 126.547 102.277 121.11 111.943 111.443C121.61 101.777 127.047 88.6705 127.063 75Z"
+                  fill="#009979"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="popup-text">
+            <p>تمت عمليه الدفع بنجاح</p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,299 @@
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', Arial, sans-serif;
+            background: #FBFBFB;
+            color: #0F434B;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 393px;
+            height: 852px;
+            margin: 0 auto;
+            background: #FBFBFB;
+            border-radius: 20px;
+            position: relative;
+        }
+ .header {
+            background: #FFFFFF;
+            border-bottom: 1px solid #EFEFEF;
+            padding: 48px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 8px;
+            justify-content: flex-start;
+            gap: 12px;
+            direction: rtl;        
+
+            flex-direction: row; 
+        }
+
+        .download-btn {
+            background: #24ABC0;
+            border-radius: 100px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-icon {
+            width: 18px;
+            height: 18px;
+            background: #FFFFFF;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 16l-6-6h4V4h4v6h4l-6 6zm-6 4h12v2H6v-2z'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+
+        .back-btn {
+            background: #FFFFFF;
+            border: 1px solid #EFEFEF;
+            border-radius: 100px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .back-icon {
+            width: 18px;
+            height: 18px;
+            background: #333333;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12l-4.58 4.59z'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+
+        .page-title {
+            font-weight: 700;
+            font-size: 20px;
+            color: #0F434B;
+            margin-top: 16px;
+            text-align: right;
+            line-height: 1;          
+            margin: 0;          
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 24px 0px;
+            gap: 24px;
+            width: 100%;
+            height: 647px;
+            overflow-y: auto;
+        }
+
+        .order-summary {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            gap: 16px;
+            width: 100%;
+            background: #FFFFFF;
+            box-shadow: 0px 0px 2px rgba(219, 219, 219, 0.25);
+            border-radius: 12px;
+        }
+
+        .summary-content {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 16px;
+        }
+
+.logo-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.logo {
+  width: 80px;
+  height: auto; 
+}
+
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 20px;
+            background: #00ABC4;
+            border-radius: 2px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: #EFEFEF;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .info-label {
+            color: #697B7E;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #0F434B;
+            font-weight: 500;
+        }
+
+        .payment-section {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 500;
+            text-align: right;
+            color: #0F434B;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            gap: 16px;
+            background: #FFFFFF;
+            box-shadow: 0px 0px 4px rgba(219, 219, 219, 0.25);
+            border-radius: 8px;
+            cursor: pointer;
+            justify-content: space-between; /* يوزع: info يمين / radio شمال */
+  flex-direction: row;            /* الطبيعي */
+        }
+
+        .radio-btn {
+            width: 18px;
+            height: 18px;
+            border: 1px solid #24ABC0;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .radio-btn.selected::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #24ABC0;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+        }
+
+        .payment-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .card-number {
+            font-size: 16px;
+            font-weight: 500;
+            color: #0F434B;
+        }
+
+        .payment-logos {
+            display: flex;
+            gap: 8px;
+        }
+
+        .payment-logo {
+            width: 32px;
+            height: 20px;
+            background: #ddd;
+            border-radius: 4px;
+        }
+
+        .add-card-btn {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            color: #24ABC0;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0px 24px 48px;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .pay-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 0px;
+            width: 100%;
+            background: #24ABC0;
+            opacity: 0.5;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: not-allowed;
+        }
+
+        .pay-btn.active {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        .download-icon, .back-icon, .plus-icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .currency-icon {
+            width: 16px;
+            height: 16px;
+        }

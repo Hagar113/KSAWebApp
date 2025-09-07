@@ -1,0 +1,73 @@
+<!-- customer-questionnaire.component.html -->
+
+<button type="button" (click)="openPopup('nafath')">متابعه</button>
+
+<!-- Overlay -->
+<div *ngIf="showPopup" class="popup-overlay" (click)="showPopup = false"></div>
+
+<!-- Unified Popup -->
+<div *ngIf="showPopup" class="popup-container">
+  <div class="popup-bar"></div>
+
+  <div class="popup-content">
+    <!-- Nafath Popup -->
+    <ng-container *ngIf="popupType === 'nafath'">
+      <h3 class="popup-title">رمز نفاذ للتحقق</h3>
+      <p class="popup-desc">الرجاء فتح تطبيق نفاذ وتأكيد الطلب بالرقم أدناه</p>
+
+      <div class="popup-code-box">
+        <span>70</span>
+      </div>
+
+      <p class="popup-desc">الرجاء فتح تطبيق نفاذ</p>
+      <p class="timer-text">{{ formatTime(resendTimer) }}</p>
+
+      <button class="popup-button" type="button" (click)="openNafathApp()">
+        الذهاب إلى تطبيق نفاذ
+      </button>
+
+      <button class="popup-retry-button" type="button">اعادة المحاولة</button>
+    </ng-container>
+
+    <!-- Expired Popup
+    <ng-container *ngIf="popupType === 'expired'">
+      <div class="icon-wrapper">
+        <div class="Group1000005256">
+          <svg
+            width="80"
+            height="80"
+            viewBox="0 0 123 122"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M61.5 0C27.95 0 0.5 27.45 0.5 61C0.5 94.55 27.95 122 61.5 122C95.05 122 122.5 94.55 122.5 61C122.5 27.45 95.05 0 61.5 0ZM61.5 113.286C32.7429 113.286 9.21429 89.7571 9.21429 61C9.21429 32.2429 32.7429 8.71429 61.5 8.71429C90.2571 8.71429 113.786 32.2429 113.786 61C113.786 89.7571 90.2571 113.286 61.5 113.286Z"
+              fill="#C40000"
+            />
+          </svg>
+
+          <svg
+            class="inner-icon"
+            width="35"
+            height="35"
+            viewBox="0 0 53 53"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M51.3353 2.16432C49.5925 0.421463 46.9782 0.421463 45.2353 2.16432L26.4996 20.9L8.19963 2.60003C6.45677 0.857175 3.84248 0.857175 2.09962 2.60003C0.356766 4.34289 0.356766 6.95718 2.09962 8.70003L20.3996 27L2.09962 45.3C0.356766 47.0429 0.356766 49.6572 2.09962 51.4C3.84248 53.1429 6.45677 53.1429 8.19963 51.4L26.4996 33.1L44.7996 51.4C46.5425 53.1429 49.1568 53.1429 50.8996 51.4C52.6425 49.6572 52.6425 47.0429 50.8996 45.3L32.5996 27L50.8996 8.70003C52.6425 6.95718 52.6425 3.90718 51.3353 2.16432Z"
+              fill="#C40000"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div class="popup-text">
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <button class="resend-btn" (click)="showPopup = false">تم</button>
+    </ng-container>
+  </div> -->
+  </div>
+</div>

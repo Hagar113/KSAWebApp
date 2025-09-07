@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <body>
+    <div class="transaction-details">
+      <div class="header">
+        <div class="back-btn" (click)="goBackToPurchases()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M15 18L9 12L15 6"
+              stroke="#697b7e"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <h1 class="ReqDetail">تفاصيل الطلب</h1>
+      </div>
+
+      <div class="content">
+        <div class="progress-card">
+          <div class="progress-circle">
+            <svg
+              class="progress-ring"
+              width="80"
+              height="80"
+              style="transform: rotate(275deg)"
+            >
+              <circle
+                class="progress-ring__background"
+                stroke="#efefef"
+                stroke-width="5"
+                fill="transparent"
+                r="35"
+                cx="40"
+                cy="40"
+              />
+              <circle
+                class="progress-ring__progress"
+                [attr.stroke-dasharray]="circumference"
+                [attr.stroke-dashoffset]="calcStrokeOffset()"
+                stroke="#009979"
+                stroke-width="5"
+                fill="transparent"
+                r="35"
+                cx="40"
+                cy="40"
+              />
+            </svg>
+            <div class="circle-text">{{ progressPercentage }}%</div>
+          </div>
+
+          <div class="progress-info">
+            <div class="info-item">
+              <div class="info-label">المبلغ المتبقي</div>
+              <div class="info-value">{{ remainingAmount.toFixed(2) }} SAR</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">من</div>
+              <div class="info-value">{{ totalAmount }} SAR</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="details-card">
+          <img
+            class="product-image"
+            [src]="
+              productImage
+                ? productImage
+                : 'https://companieslogo.com/img/orig/4190.SR-d2388b5d.png?t=1746288798'
+            "
+            alt="{{ product.name }}"
+          />
+
+          <div class="divider"></div>
+
+          <div class="detail-row">
+            <div class="detail-label">اسم المنتج</div>
+
+            <div class="detail-value">{{ product.name ?? "Airpods Pro" }}</div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-label">تاريخ الشراء</div>
+
+            <div class="detail-value">
+              {{ formatDateToDMY(product.createDate) }}
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-label">خطة التقسيط</div>
+
+            <div class="detail-value">{{ product.plan }}</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="detail-row">
+            <div class="detail-label">الفائدة</div>
+
+            <div class="detail-value" style="direction: ltr">
+              {{ (product.interestRate * 100).toFixed(2) | number : "1.0-2" }}%
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-label">إجمالي المبلغ المنتج</div>
+
+            <div class="detail-value" style="direction: ltr">
+              {{ product.totalAmount }}SAR
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-label">الرقم المرجعي</div>
+
+            <div class="detail-value">{{ product.transactionId }}</div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-label">الحالة</div>
+
+            <div class="status-badge">
+              {{ product.transactionStatus == 4 ? "نشط" : "مكتمل" }}
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div *ngFor="let installment of visibleInstallments; let i = index">
+            <div class="payment-item">
+              <div class="payment-info">
+                <div class="payment-amount">{{ installment.amount }}</div>
+                <div class="payment-date">
+                  {{ formatDateToDMY(installment.dueDate) }}
+                </div>
+              </div>
+              <div
+                class="status-badge"
+                (click)="goToPaymentPage(installment)"
+                [ngClass]="{
+                  'badge-active': installment.status === 'نشط',
+                  'badge-ended': installment.status === 2,
+                  'badge-payable': installment.status === 1
+                }"
+              >
+                {{ installment.status == 1 ? "دفع" : "انتهي" }}
+              </div>
+            </div>
+            <div
+              class="divider"
+              *ngIf="i < visibleInstallments.length - 1"
+            ></div>
+          </div>
+
+          <div
+            class="expand-btn"
+            *ngIf="installments.length > maxVisible"
+            (click)="showAll = !showAll"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              [style.transform]="showAll ? 'rotate(180deg)' : 'rotate(0deg)'"
+              style="transition: transform 0.3s"
+            >
+              <path
+                d="M6 9L12 15L18 9"
+                stroke="#697b7e"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

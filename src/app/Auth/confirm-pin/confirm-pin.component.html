@@ -1,0 +1,215 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <button class="back-btn" type="button" (click)="onBack()">
+      <div class="back-icon"></div>
+    </button>
+    <h1 class="title">إنشاء رمز سري جديد</h1>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="content-wrapper">
+      <div class="otp-section">
+        <!-- OTP Dots -->
+        <div class="otp-dots">
+          <div
+            class="dot"
+            *ngFor="let dot of dots; let i = index"
+            [class.filled]="i < currentPin.length"
+          ></div>
+        </div>
+
+        <!-- Keypad -->
+        <div class="keypad">
+          <div class="keypad-row">
+            <div class="key" (click)="addDigit('1')">1</div>
+            <div class="key" (click)="addDigit('2')">2</div>
+            <div class="key" (click)="addDigit('3')">3</div>
+          </div>
+          <div class="keypad-row">
+            <div class="key" (click)="addDigit('4')">4</div>
+            <div class="key" (click)="addDigit('5')">5</div>
+            <div class="key" (click)="addDigit('6')">6</div>
+          </div>
+          <div class="keypad-row">
+            <div class="key" (click)="addDigit('7')">7</div>
+            <div class="key" (click)="addDigit('8')">8</div>
+            <div class="key" (click)="addDigit('9')">9</div>
+          </div>
+          <div class="keypad-row">
+            <div class="key empty"></div>
+            <div class="key" (click)="addDigit('0')">0</div>
+            <div class="key delete" (click)="deleteDigit()"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Unified Popup -->
+<div *ngIf="showPopup" class="popup">
+  <div
+    style="
+      width: 360px;
+      padding: 24px 0 48px;
+      background: #fbfbfb;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    "
+  >
+    <div
+      style="
+        width: 60px;
+        height: 5px;
+        background: #efefef;
+        border-radius: 100px;
+      "
+    ></div>
+
+    <!-- Loading State -->
+    <ng-container *ngIf="popupState === 'loading'">
+      <svg
+        width="151"
+        height="150"
+        viewBox="0 0 151 150"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+      >
+        <rect x="0.5" width="150" height="150" fill="url(#pattern0_343_5235)" />
+        <defs>
+          <pattern
+            id="pattern0_343_5235"
+            patternContentUnits="objectBoundingBox"
+            width="1"
+            height="1"
+          >
+            <use xlink:href="#image0_343_5235" transform="scale(0.00666667)" />
+          </pattern>
+          <image
+            id="image0_343_5235"
+            width="150"
+            height="150"
+            preserveAspectRatio="none"
+            xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAYAAAA8AXHiAAAAAXNSR0IArs4c6QAABLFJREFUeF7tmttu60AMA9v//+hz0IcAQZsLaYterTJ9ZrTa4cAOgn5/8QeBAIHvwExGQuALsZAgQgCxIlgZilg4ECGAWBGsDEUsHIgQQKwIVoYiFg5ECCBWBCtDEQsHIgQQK4KVoYiFAxECiBXBylDEwoEIAcSKYGUoYuFAhABiRbAyFLF0B/49iMLvCT/AvBfrkVDvP/X12f9EiVjPFTkq1LOJH8X6oy6rPGbuMtVi/T5+NPvRlzNFuo+npbo/a2QHIy91QqjbR68U63bmqC5GXaZAqJVijXqKIdZjG1c8sUZ9B0OsvmJt/YpErOt+bjj7pt6qq62WPduM+fkOr8NtX4+I9d42BHvP6E8CsXRo3QRr3V3r5fTOWyWvFLBtf20Xa6XKuWXSorXssOVS53ps/emkZK26bLVMayVql0sJ1qbPNovU9rbNtIRgLTptscQ2GuQWrRZsea/LF8h1teXkKsGW97p8gS3rzy49Qi7EykpyZnqFYMv6XXbwGeIf9Nlt5UKs/pZuKRdi9RfrZ8Ozcl3e8+UH7tFjyy23kguxWjr0dKlt5EKsvcQ6+1q8rO/LDtqvv9Ybn3lyXdL5JYe0rmjf5Y7KdUnnlxyyb3ftN28rF2K1d+flgkfF+hka7T46fO/Ottn+qFzR7qPDt6lm/0XbyYVY+0t15ieIWP+xwTP62uoWR55asf5jg7eqZMayR8SKfYlHrBlS3W5xRK6IA5Ghs7ra6jZHxIo8tRBrK2+kZY/IVe5B+UDp6oSSBBArSffDZ7tylT9gygd+eKFdru+KVf49C7G6qFC7B2LV8mTaHQFXrtKHTOkwam1FALFa1TFnGVes0u9ZPLHmiPT7Jog1t9vlN3PlKnvQlA1ajpAFHhFALLyIEECsCFaGIhYORAggVgQrQ12xyn5y4Mv7bPkQa3a/y26HWMvQzz4YsWb3u+x2iLUM/eyDEWt2v8tuh1jL0M8+GLFm97vsdq5YZT8/lQ1aho6DXxFALPyIEECsCFaGIhYORAggVgQrQxELByIEECuClaGOWKW/EJQOo8d2BBCrXSVzFlLkKn/AlA+c08eom7ySK+JAZOioSmZd5l6waPfR4bM64TYOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQ+A/Q79Jlw+A5DMAAAAASUVORK5CYII="
+          />
+        </defs>
+      </svg>
+
+      <div style="text-align: center; font-size: 18px; font-weight: 700">
+        جاري تنفيذ طلبك
+      </div>
+    </ng-container>
+
+    <!-- Success State -->
+    <ng-container *ngIf="popupState === 'success'">
+      <svg
+        width="123"
+        height="122"
+        viewBox="0 0 123 122"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M88.2814 43.6033C88.7176 44.039 89.0637 44.5566 89.2999 45.1262C89.536 45.6958 89.6575 46.3064 89.6575 46.9231C89.6575 47.5397 89.536 48.1503 89.2999 48.7199C89.0637 49.2896 88.7176 49.8071 88.2814 50.2429L55.4352 83.089C54.9994 83.5253 54.4819 83.8714 53.9123 84.1075C53.3426 84.3437 52.732 84.4652 52.1154 84.4652C51.4988 84.4652 50.8882 84.3437 50.3185 84.1075C49.7489 83.8714 49.2314 83.5253 48.7956 83.089L34.7187 69.0121C33.8382 68.1316 33.3436 66.9375 33.3436 65.6923C33.3436 64.4471 33.8382 63.2529 34.7187 62.3725C35.5991 61.492 36.7933 60.9974 38.0385 60.9974C39.2836 60.9974 40.4778 61.492 41.3583 62.3725L52.1154 73.1355L81.6417 43.6033C82.0775 43.167 82.595 42.8209 83.1647 42.5847C83.7343 42.3486 84.3449 42.2271 84.9615 42.2271C85.5782 42.2271 86.1888 42.3486 86.7584 42.5847C87.3281 42.8209 87.8456 43.167 88.2814 43.6033ZM122.5 61C122.5 73.0646 118.922 84.8584 112.22 94.8898C105.517 104.921 95.99 112.74 84.8437 117.357C73.6974 121.974 61.4323 123.182 49.5995 120.828C37.7667 118.474 26.8975 112.664 18.3665 104.133C9.83551 95.6025 4.02582 84.7333 1.67213 72.9005C-0.681573 61.0677 0.52643 48.8026 5.14337 37.6563C9.76032 26.51 17.5788 16.9831 27.6102 10.2804C37.6416 3.57759 49.4354 0 61.5 0C77.673 0.0170789 93.1786 6.44933 104.615 17.8853C116.051 29.3214 122.483 44.827 122.5 61ZM113.115 61C113.115 50.7914 110.088 40.8121 104.417 32.324C98.7451 23.8359 90.6838 17.2202 81.2524 13.3136C71.8209 9.40695 61.4428 8.3848 51.4304 10.3764C41.418 12.368 32.221 17.2839 25.0024 24.5024C17.7839 31.7209 12.868 40.9179 10.8764 50.9303C8.88482 60.9427 9.90698 71.3209 13.8136 80.7523C17.7203 90.1838 24.3359 98.245 32.824 103.917C41.3121 109.588 51.2915 112.615 61.5 112.615C75.1845 112.6 88.304 107.157 97.9804 97.4804C107.657 87.804 113.1 74.6845 113.115 61Z"
+          fill="#009979"
+        />
+      </svg>
+
+      <div
+        style="
+          text-align: center;
+          color: #0f434b;
+          font-size: 18px;
+          font-weight: 700;
+        "
+      >
+        تم إنشاء الرمز بنجاح!
+      </div>
+      <button
+        (click)="goHome()"
+        style="
+          margin-top: 16px;
+          padding: 10px 24px;
+          border: none;
+          border-radius: 8px;
+          background: #009979;
+          color: #fff;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+        "
+      >
+        متابعة
+      </button>
+    </ng-container>
+
+    <!-- Error State -->
+    <ng-container *ngIf="popupState === 'error'">
+      <svg
+        width="110"
+        height="112"
+        viewBox="0 0 123 122"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M61.5 0C27.95 0 0.5 27.45 0.5 61C0.5 94.55 27.95 122 61.5 122C95.05 122 122.5 94.55 122.5 61C122.5 27.45 95.05 0 61.5 0ZM61.5 113.286C32.7429 113.286 9.21429 89.7571 9.21429 61C9.21429 32.2429 32.7429 8.71429 61.5 8.71429C90.2571 8.71429 113.786 32.2429 113.786 61C113.786 89.7571 90.2571 113.286 61.5 113.286Z"
+          fill="#C40000"
+        />
+
+        <path
+          d="M85 37C83 35 80 35 78 37L61.5 53.5L45 37C43 35 40 35 38 37C36 39 36 42 38 44L54.5 61L38 78C36 80 36 83 38 85C40 87 43 87 45 85L61.5 68.5L78 85C80 87 83 87 85 85C87 83 87 80 85 78L68.5 61L85 44C87 42 87 39 85 37Z"
+          fill="#C40000"
+        />
+      </svg>
+
+      <div
+        style="
+          text-align: center;
+          color: #0f434b;
+          font-size: 18px;
+          font-weight: 700;
+        "
+      >
+        خطا في انشاء الرمز
+      </div>
+
+      <button
+        (click)="goToCreatePass()"
+        style="
+          margin-top: 16px;
+          padding: 10px 24px;
+          border: none;
+          border-radius: 8px;
+          background: #24abc0;
+          color: #fff;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+
+          width: 80%;
+        "
+      >
+        حاول مرة اخري
+      </button>
+    </ng-container>
+  </div>
+</div>
+
+<!-- Spinner Animation -->
+<style>
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+</style>

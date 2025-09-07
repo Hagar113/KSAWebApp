@@ -1,0 +1,240 @@
+<div class="container" *ngIf="response">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-actions">
+      <div class="header-top">
+        <button class="back-btn" type="button" (click)="onBack()">
+          <div class="back-icon"></div>
+        </button>
+
+        <h1 class="page-title">خطط التقسيط</h1>
+
+        <button class="download-btn" type="button" (click)="onDownloadApp()">
+          <img src="icons/download.svg" />
+          <span>حمل التطبيق</span>
+        </button>
+      </div>
+
+      <div class="header-bottom">
+        <p class="page-subtitle">اختر خطة التقسيط التي تناسبك</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- per item -->
+  <ng-container *ngIf="response.items.length === 1; else multipleItems">
+    <div class="down-payment-itemsection">
+      <label class="section-label">الدفعة المقدمة</label>
+      <div class="input-container">
+        <div class="input-wrapper">
+          <span class="currency-label">SAR</span>
+          <input
+            type="number"
+            [(ngModel)]="response.items[0].downPayment"
+            (input)="onDownPaymentChange(response.items[0].downPayment || 0)"
+            [min]="response.items[0].minDownPayment"
+            [max]="response.items[0].InstallmentAmount"
+            class="downpayment-input"
+          />
+        </div>
+      </div>
+
+      <div *ngIf="validationMessage" class="error-message">
+        {{ validationMessage }}
+      </div>
+
+      <div class="info-text" *ngIf="!validationMessage">
+        <div class="info-tex">
+          <img src="icons/i.svg" />
+          <span class="info-label">يمكن زيادة الدفعة المقدمة</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-itemcard">
+      <div class="info-row">
+        <div class="amoun">
+          <img src="icons/vector.svg" class="currency-icon" />
+          <span class="price-value">{{
+            response.items[0].InstallmentAmount
+          }}</span>
+        </div>
+        <span class="info-label">سعر المنتج</span>
+      </div>
+
+      <div class="info-row">
+        <div class="amoun">
+          <img src="icons/vector.svg" class="currency-icon" />
+          <span class="price-value">{{ response.limit }}</span>
+        </div>
+        <span class="info-label">الحد الائتماني للتقسيط</span>
+      </div>
+    </div>
+
+    <div class="plans-section">
+      <label class="plans-label">خطط التقسيط</label>
+      <div class="card-container scrollable-plans">
+        <div
+          *ngFor="let plan of response.items[0].plans"
+          class="installment-card"
+          [ngClass]="{
+            highlighted: isSelected(plan, 0),
+            disabled: isPlanDisabled(plan)
+          }"
+          (click)="selectPlan(plan, 0)"
+        >
+          <div class="card-content">
+            <div *ngIf="plan.promo" class="promo-label">
+              <span class="promo-text">{{ plan.promoMessage }}</span>
+            </div>
+
+            <div class="payment-details">
+              <div class="details-row">
+                <div class="months-column">
+                  <span class="label-text">عدد الأشهر</span>
+                  <span class="months-text">{{ plan.months }}</span>
+                </div>
+                <div class="divider-line"></div>
+                <div class="payment-column">
+                  <span class="label-text">القسط الشهري</span>
+                  <div class="payment-amount">
+                    <span class="amount-text">{{ plan.monthlyPaid }}</span>
+                    <img src="icons/vector.svg" class="currency-icon" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="continue-itemsection">
+        <button
+          class="continueitem-btn"
+          [disabled]="!isItemSelected(0)"
+          (click)="continue()"
+        >
+          متابعة
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- more items -->
+  <ng-template #multipleItems>
+    <div class="scrollable-template">
+      <div
+        class="items-names"
+        *ngIf="response.items && response.items.length > 0"
+        style="margin-top: 10px"
+      >
+        <div class="product-label">
+          <label class="section-label">اسم المنتج</label>
+        </div>
+
+        <div class="items-list">
+          <span
+            *ngFor="let item of response.items; let i = index"
+            class="item-name-label"
+            [ngClass]="{ 'selected-item': currentIndex === i }"
+          >
+            {{ item.itemName }}
+          </span>
+        </div>
+      </div>
+
+      <div class="down-payment-section">
+        <label class="section-label">
+          الدفعة المقدمة لـ {{ response.items[currentIndex].itemName }}
+        </label>
+        <div class="input-container">
+          <div class="input-wrapper">
+            <span class="currency-label">SAR</span>
+            <input
+              type="number"
+              [(ngModel)]="response.items[currentIndex].downPayment"
+              (input)="
+                onDownPaymentChangeForItem(
+                  response.items[currentIndex].downPayment || 0,
+                  currentIndex
+                )
+              "
+              [min]="(currentIndex === 0 ? response.minDownPayment : 0) + ''"
+              [max]="response.items[currentIndex].InstallmentAmount"
+              class="downpayment-input"
+            />
+          </div>
+        </div>
+
+        <div *ngIf="validationMessage" class="error-message">
+          {{ validationMessage }}
+        </div>
+
+        <div class="info-text" *ngIf="!validationMessage">
+          <div class="info-tex">
+            <img src="icons/i.svg" />
+            <span class="info-label">يمكن زيادة الدفعة المقدمة</span>
+          </div>
+        </div>
+
+        <div class="installment-amount">
+          <label class="amountlabel">المبلغ المراد تقسيطه</label>
+          <div class="amoun">
+            <span>{{
+              response.items[currentIndex].InstallmentAmount | number
+            }}</span>
+            <img src="icons/vector.svg" class="currency-icon" />
+          </div>
+        </div>
+      </div>
+
+      <div class="plans-section">
+        <label class="plans-label">خطط التقسيط</label>
+        <div class="card-container">
+          <div
+            *ngFor="let plan of response.items[currentIndex].plans"
+            class="installment-card"
+            [ngClass]="{
+              highlighted: isSelected(plan, currentIndex),
+              disabled: isPlanDisabled(plan)
+            }"
+            (click)="selectPlan(plan, currentIndex)"
+          >
+            <div class="card-content">
+              <div *ngIf="plan.promo" class="promo-label">
+                <span class="promo-text">{{ plan.promoMessage }}</span>
+              </div>
+
+              <div class="payment-details">
+                <div class="details-row">
+                  <div class="months-column">
+                    <span class="label-text">عدد الأشهر</span>
+                    <span class="months-text">{{ plan.months }}</span>
+                  </div>
+                  <div class="divider-line"></div>
+                  <div class="payment-column">
+                    <span class="label-text">القسط الشهري</span>
+                    <div class="payment-amount">
+                      <span class="amount-text">{{ plan.monthlyPaid }}</span>
+                      <img src="icons/vector.svg" class="currency-icon" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="continue-section">
+      <button
+        class="continue-btn"
+        [disabled]="!isItemSelected(currentIndex)"
+        (click)="nextItem()"
+      >
+        {{ currentIndex < response.items.length - 1 ? "التالي" : "إنهاء" }}
+      </button>
+    </div>
+  </ng-template>
+</div>

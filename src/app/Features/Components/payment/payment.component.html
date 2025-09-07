@@ -1,0 +1,118 @@
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-actions">
+      <button class="back-btn" type="button" (click)="onBack()">
+        <div class="back-icon"></div>
+      </button>
+      <h1 class="page-title">طلب تقسيط</h1>
+      <button class="download-btn" type="button" (click)="onDownloadApp()">
+        <img src="icons/download.svg" />
+
+        <span>حمل التطبيق</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Order Summary Card -->
+    <div class="order-summary">
+      <div class="summary-content">
+        <img src="images/AmanLogo.svg"  class="logo" />
+
+        <div class="divider"></div>
+
+        <div class="info-row">
+          <div class="info-value">
+            <img src="icons/vector.svg" class="currency-icon" />
+
+            2,000
+          </div>
+          <div class="info-label">الدفعة المقدمة</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-value">21/10/2024</div>
+          <div class="info-label">تاريخ الطلب</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-value">21:56 م</div>
+          <div class="info-label">التوقيت</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="info-row">
+          <div class="info-value">
+            <img src="icons/vector.svg" class="currency-icon" />
+            2,000
+          </div>
+          <div class="info-label">المبلغ المطلوب</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Methods -->
+    <div class="payment-section">
+      <div class="section-title">اختر كيفية الدفع</div>
+
+      <!-- Credit Card Option -->
+      <div
+        class="payment-option"
+        [class.selected]="selectedMethod === 'card'"
+        (click)="selectPayment('card')"
+      >
+        <div
+          class="radio-btn"
+          [class.selected]="selectedMethod === 'card'"
+        ></div>
+        <div class="payment-info">
+          <div class="card-number">123 123 123 1232</div>
+          <div class="payment-logos">
+            <img src="images/visa.svg" />
+
+            <img src="images/credit.svg" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Apple Pay Option -->
+      <div
+        class="payment-option"
+        [class.selected]="selectedMethod === 'apple'"
+        (click)="selectPayment('apple')"
+      >
+        <div
+          class="radio-btn"
+          [class.selected]="selectedMethod === 'apple'"
+        ></div>
+        <div class="payment-info">
+          <div class="card-number">Apple Pay</div>
+          <div class="payment-logos">
+            <img src="images/pay.svg" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Card Button -->
+      <a href="#" class="add-card-btn">
+        <span>إضافة بطاقة أخرى</span>
+
+        <img src="icons/plus-icon.svg" class="plus-icon" />
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <button
+      class="pay-btn"
+      [class.active]="selectedMethod"
+      (click)="processPayment()"
+    >
+      دفع
+    </button>
+  </div>
+</div>
