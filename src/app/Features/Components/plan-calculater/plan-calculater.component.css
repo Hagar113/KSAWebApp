@@ -1,0 +1,319 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .mobile-container {
+            width: 390px;
+            height: 876px;
+            background: #FBFBFB;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: #FFFFFF;
+            border-bottom: 1px solid #EFEFEF;
+            padding: 48px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 8px;
+            position: relative;
+        }
+
+        .header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .back-button {
+            width: 34px;
+            height: 34px;
+            background: #FFFFFF;
+            border: 1px solid #EFEFEF;
+            border-radius: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #f8f9fa;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-arrow {
+            width: 18px;
+            height: 18px;
+            background: #333333;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+
+        .page-title {
+            font-weight: 800;
+            font-size: 24px;
+            line-height: 29px;
+            color: #0F434B;
+            text-align: right;
+        }
+
+        .download-button {
+            background: linear-gradient(135deg, #24ABC0, #1a8a9a);
+            border-radius: 100px;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            color: white;
+            font-family: 'Tajawal';
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(36, 171, 192, 0.3);
+        }
+
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(36, 171, 192, 0.4);
+        }
+
+        .download-icon {
+            width: 18px;
+            height: 18px;
+            background: #FFFFFF;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM125.66,154.34a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,165.66,103L136,132.69V40a8,8,0,0,0-16,0v92.69L90.34,103A8,8,0,0,0,79,114.34Z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+        }
+
+        .main-content {
+            padding: 24px;
+            height: calc(100% - 106px);
+            overflow-y: auto;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .price-section {
+            text-align: right;
+        }
+
+        .price-label {
+            font-weight: 500;
+            font-size: 16px;
+            color: #0F434B;
+            margin-bottom: 8px;
+              margin-top: -20px; 
+
+        }
+
+        .price-input {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1px solid #EFEFEF;
+            border-radius: 12px;
+            padding: 16px;
+            font-family: 'Tajawal';
+            font-size: 16px;
+            color: #0F434B;
+            text-align: right;
+            transition: all 0.3s ease;
+        }
+
+        .price-input:focus {
+            outline: none;
+            border-color: #24ABC0;
+            box-shadow: 0 0 0 3px rgba(36, 171, 192, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .plans-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .plans-title {
+            font-weight: 500;
+            font-size: 16px;
+            color: #0F434B;
+            text-align: right;
+            margin-right: 24px;
+        }
+
+        .plan-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(36, 171, 192, 0.05), rgba(26, 138, 154, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: #24ABC0;
+        }
+
+        .plan-card:hover::before {
+            opacity: 1;
+        }
+
+        .plan-card.selected {
+            border-color: #24ABC0;
+            box-shadow: 0 8px 30px rgba(36, 171, 192, 0.2);
+        }
+
+        .plan-card.selected::before {
+            opacity: 1;
+        }
+
+        .plan-content {
+            display: flex;
+            align-items: center;
+            gap: 47px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .monthly-payment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .payment-label {
+            font-weight: 500;
+            font-size: 16px;
+            color: #697B7E;
+            text-align: center;
+        }
+
+        .payment-amount {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+      .currency-icon {
+  margin-right: 4px; /* مسافة صغيرة */
+  font-size: 14px;
+  color: #020202;
+
+}
+
+        .amount {
+            font-weight: 700;
+            font-size: 16px;
+            color: #0F434B;
+        }
+
+        .divider {
+            width: 1px;
+            height: 67px;
+            background: #3C3C3C;
+            opacity: 0.3;
+        }
+
+        .months-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .months-label {
+            font-weight: 500;
+            font-size: 16px;
+            color: #697B7E;
+            text-align: center;
+        }
+
+        .months-count {
+            font-weight: 400;
+            font-size: 16px;
+            color: #0F434B;
+        }
+
+
+
+        /* Scrollbar styling */
+        .main-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .main-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .main-content::-webkit-scrollbar-thumb {
+            background: #24ABC0;
+            border-radius: 2px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 420px) {
+            .mobile-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
