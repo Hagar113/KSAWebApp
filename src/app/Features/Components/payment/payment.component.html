@@ -19,7 +19,7 @@
     <!-- Order Summary Card -->
     <div class="order-summary">
       <div class="summary-content">
-        <img src="images/AmanLogo.svg"  class="logo" />
+        <img src="images/AmanLogo.svg" class="logo" />
 
         <div class="divider"></div>
 
@@ -27,18 +27,18 @@
           <div class="info-value">
             <img src="icons/vector.svg" class="currency-icon" />
 
-            2,000
+            {{ totalDownPayment | number }}
           </div>
           <div class="info-label">الدفعة المقدمة</div>
         </div>
 
         <div class="info-row">
-          <div class="info-value">21/10/2024</div>
+          <div class="info-value">{{ currentDate | date : "dd/MM/yyy" }}</div>
           <div class="info-label">تاريخ الطلب</div>
         </div>
 
         <div class="info-row">
-          <div class="info-value">21:56 م</div>
+          <div class="info-value">{{ currentDate | date : "hh:mm a" }}</div>
           <div class="info-label">التوقيت</div>
         </div>
 
@@ -47,7 +47,7 @@
         <div class="info-row">
           <div class="info-value">
             <img src="icons/vector.svg" class="currency-icon" />
-            2,000
+            {{ totalDownPayment | number }}
           </div>
           <div class="info-label">المبلغ المطلوب</div>
         </div>

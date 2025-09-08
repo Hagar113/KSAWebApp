@@ -72,45 +72,43 @@ export class CouponApprovalComponent implements OnInit {
     });
   }
 
-retryGetCouponData() {
-  this.loan.getCoupon().subscribe({
-    next: (res) => {
-      this.handleCouponResponse(res);
-    },
-    error: () => {
-      this.auth.newLoanRequest().subscribe({
-        next: () => {
-          this.loan.getCoupon().subscribe({
-            next: (res) => {
-              this.handleCouponResponse(res);
-            },
-            error: () => {
-              this.showError('فشل في جلب رقم الشراء الجديد بعد إنشائه.');
-            },
-          });
-        },
-        error: () => {
-          this.showError('فشل في إنشاء رقم شراء جديد.');
-        },
-      });
-    },
-  });
-}
+  retryGetCouponData() {
+    this.loan.getCoupon().subscribe({
+      next: (res) => {
+        this.handleCouponResponse(res);
+      },
+      error: () => {
+        this.auth.newLoanRequest().subscribe({
+          next: () => {
+            this.loan.getCoupon().subscribe({
+              next: (res) => {
+                this.handleCouponResponse(res);
+              },
+              error: () => {
+                this.showError('فشل في جلب رقم الشراء الجديد بعد إنشائه.');
+              },
+            });
+          },
+          error: () => {
+            this.showError('فشل في إنشاء رقم شراء جديد.');
+          },
+        });
+      },
+    });
+  }
 
-private handleCouponResponse(res: any) {
-  this.totalAmount = res.data.amount;
-  this.couponId = res.data.couponCode;
-  this.getcouponAmount.emit(this.totalAmount);
-  this.getcoupon.emit(this.couponId);
-}
+  private handleCouponResponse(res: any) {
+    this.totalAmount = res.data.amount;
+    this.couponId = res.data.couponCode;
+    this.getcouponAmount.emit(this.totalAmount);
+    this.getcoupon.emit(this.couponId);
+  }
 
-private showError(message: string) {
-  this.showErrorPopup = true;
-  this.getNotifications();
-  this.errorMessage = message;
-}
-
-
+  private showError(message: string) {
+    this.showErrorPopup = true;
+    this.getNotifications();
+    this.errorMessage = message;
+  }
 
   WebSocketConnection() {
     let userId = this.auth.getuserId();
@@ -146,7 +144,7 @@ private showError(message: string) {
           console.log(resp);
           this.installmentPlans = resp.data;
           // this.next.emit();
-          this.router.navigate(['/InstallmentPlans'], {
+          this.router.navigate(['/InstallmentItemPlans'], {
             state: {
               plans: this.installmentPlans,
               amount: this.transactionAmount,
@@ -201,4 +199,6 @@ private showError(message: string) {
       this.router.navigate(['/Menu']);
     }
   }
+
+
 }
