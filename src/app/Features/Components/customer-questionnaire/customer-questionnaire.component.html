@@ -1,6 +1,80 @@
 <!-- customer-questionnaire.component.html -->
+<header class="header">
+  <div class="header-actions">
+    <button class="back-btn" type="button" (click)="onBack()">
+      <div class="back-icon"></div>
+    </button>
+    <h1 class="page-title">طلب تقسيط</h1>
+  </div>
+</header>
+<div class="container px-4" dir="rtl" [formGroup]="form">
+  <!-- Stepper -->
+  <div class="stepper mt-4 mb-5">
+    <div *ngFor="let c of categories" class="text-center">
+      <div class="d-flex justify-content-center">
+        <div class="step"
+             [class.active]="c.id === activeCategoryId||c.id === 1"
+             [ngClass]="'step-icon-' + c.id"
+             (click)="activeCategoryId = c.id">
+          <img [src]="'images/step-icon-'+c.id+'.svg'" [style]="c.id === 2?'background-color: white':'background-color: none'" alt="">
+        </div>
+      </div>
+      <div class="stepper-label">{{c.name}}</div>
+    </div>
+  </div>
 
-<button type="button" (click)="openPopup('nafath')">متابعه</button>
+  <!-- Form Inputs -->
+  <form>
+    <div class="row row-cols-1">
+      <ng-container *ngFor="let q of currentQuestions">
+
+        <!-- Text Input -->
+        <div *ngIf="q.typeID === 1" class="group-input col">
+          <label class="input-label">{{q.text}}</label>
+          <input type="text" class="custom-input" [formControlName]="q.questionId" [placeholder]="q.hint" />
+          <small *ngIf="form.get(q.questionId.toString())?.invalid && form.get(q.questionId.toString())?.touched" class="error-msg mb-2">
+            <img src="icons/warn.svg">
+            {{q.errorMessage}}
+          </small>
+        </div>
+
+        <!-- Dropdown -->
+        <div *ngIf="q.typeID === 2" class="col">
+          <label class="input-label">{{q.text}}</label>
+          <select class="custom-select" [formControlName]="q.questionId">
+            <option value="" disabled selected hidden>{{q.hint}}</option>
+            <option *ngFor="let o of q.options" [value]="o.value">{{o.text}}</option>
+          </select>
+          <small *ngIf="form.get(q.questionId.toString())?.invalid && form.get(q.questionId.toString())?.touched" class="error-msg mb-2">
+            <img src="icons/warn.svg">
+            {{q.errorMessage}}
+          </small>
+        </div>
+
+        <!-- Checkbox -->
+        <div *ngIf="q.typeID === 3" class="question-group col">
+          <label class="question-label">{{q.text}}</label>
+          <div class="options">
+            <label class="option" *ngFor="let o of q.options">
+              <input type="radio" [formControlName]="q.questionId.toString()" [value]="o.value" />
+              <span>{{o.text}}</span>
+            </label>
+          </div>
+          <small *ngIf="form.get(q.questionId.toString())?.invalid && form.get(q.questionId.toString())?.touched" class="error-msg mb-2">
+            <img src="icons/warn.svg">
+            {{q.errorMessage}}
+          </small>
+        </div>
+
+      </ng-container>
+    </div>
+
+    <button type="button" (click)="onNext()">متابعه</button>
+  </form>
+</div>
+
+
+<!--<button type="button" (click)="openPopup('nafath')">متابعه</button>-->
 
 <!-- Overlay -->
 <div *ngIf="showPopup" class="popup-overlay" (click)="showPopup = false"></div>

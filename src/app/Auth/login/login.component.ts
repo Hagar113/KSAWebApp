@@ -7,7 +7,7 @@ import { AuthService } from '../../Shared/Services/AuthService/auth-service';
 interface LoginResponse {
   isSuccess: boolean;
   message?: string;
-  data?: string; 
+  data?: string;
   code?: number;
   exception?: any;
 }
@@ -29,11 +29,11 @@ export class LoginComponent {
   passwordError: string = '';
 
   attempts: number = 0;
-  maxAttempts: number = 5; 
-  lockMinutes: number = 15; 
+  maxAttempts: number = 5;
+  lockMinutes: number = 15;
 
   constructor(private router: Router, private auth: AuthService) {
-    this.checkLockStatus(); 
+    this.checkLockStatus();
   }
 
   // ================= Public Methods =================
