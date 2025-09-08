@@ -2,12 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
 import { CommonModule } from '@angular/common';
+import {Question} from '../../../Shared/Models/question';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {QuestionService} from '../../../Shared/Services/QuestionService/question.service';
 
 type PopupType = 'nafath' | 'expired' | null;
 
 @Component({
   selector: 'app-customer-questionnaire',
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './customer-questionnaire.component.html',
   styleUrls: ['./customer-questionnaire.component.css']
 })
@@ -16,28 +19,98 @@ export class CustomerQuestionnaireComponent implements OnInit {
   // -------------------------
   // Properties
   // -------------------------
-  showPopup = false;  
-  popupType: PopupType = null;  
-  errorMessage = 'انتهت صلاحية رمز التحقق';  
+  showPopup = false;
+  popupType: PopupType = null;
+  errorMessage = 'انتهت صلاحية رمز التحقق';
 
   phoneNumber = '';
   nationalId = '';
   source: string | null = null;
+  allQuestions: Question[] = [];
+  categories: { id: number, name: string }[] = [];
+  activeCategoryId = 1;
+  form: FormGroup;
+  submittedAnswers: any[] = [];
 
   // -------------------------
   // Constructor
   // -------------------------
   constructor(
-    private auth: AuthService, 
-    private router: Router
-  ) {}
+    private auth: AuthService,
+    private router: Router,private fb: FormBuilder,
+    private questionsService: QuestionService
+  ) {
+    this.form = this.fb.group({});
+  }
 
   // -------------------------
   // Lifecycle
   // -------------------------
   ngOnInit(): void {
     this.loadSessionData();
+    this.questionsService.getQuestions().subscribe(qs => {
+      this.allQuestions = qs.sort((a, b) => a.displayOrder - b.displayOrder);
 
+      // extract categories
+      this.categories = [...new Map(
+        this.allQuestions.map(q => [q.questionCategoryID, { id: q.questionCategoryID, name: q.questionCategory }])
+      ).values()];
+
+      this.buildForm();
+    });
+
+  }
+  get currentQuestions(): Question[] {
+    return this.allQuestions.filter(q => q.questionCategoryID === this.activeCategoryId);
+  }
+
+  buildForm() {
+    const group: any = {};
+    this.allQuestions.forEach(q => {
+      const validators = [];
+      if (q.isRequired) validators.push(Validators.required);
+
+      if (q.inputType === 4) {
+        // Currency: allow numbers only
+        validators.push(Validators.pattern(/^\d+(\.\d{1,2})?$/));
+      }
+
+      group[q.questionId] = ['', validators];
+    });
+    this.form = this.fb.group(group);
+  }
+  onNext() {
+    // move to next category
+    const currentIndex = this.categories.findIndex(c => c.id === this.activeCategoryId);
+    if (currentIndex < this.categories.length - 1) {
+      this.activeCategoryId = this.categories[currentIndex + 1].id;
+    } else {
+      this.onSubmit();
+    }
+  }
+
+  onSubmit() {
+    if (!this.form.valid) {
+      console.log("next")
+      console.log(this.form.valid);
+      this.form.markAllAsTouched();
+      return;
+    }
+    const answers = this.allQuestions.map(q => ({
+      questionId: q.questionId,
+      answerValue: this.form.get(q.questionId.toString())?.value
+    }));
+
+    const payload = {
+      mobileNumber: this.phoneNumber,
+      nationalId: this.nationalId,
+      answers
+    };
+
+    this.questionsService.submitAnswers(payload).subscribe(res => {
+      console.log("Form submitted!", res);
+      this.openPopup('nafath');
+    });
   }
 
   // -------------------------
@@ -111,6 +184,13 @@ formatTime(seconds: number): string {
   openNafathApp() {
   console.log('فتح تطبيق نفاذ');
 }
+  onBack() {
+
+  }
+
+  onDownloadApp() {
+
+  }
 
 
 }
