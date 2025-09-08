@@ -12,22 +12,19 @@
 
   <div class="content">
     <!-- White user with purchase number -->
-        <img src="images/home.svg" (click)="goToPage()" />
+    <img src="images/home.svg" (click)="goToPage()" />
 
-    <div
-      *ngIf="userType === 'white' && hasPurchaseNumber"
-      class="purchase-section"
-    >
+    <div *ngIf="customerStatus === 1" class="purchase-section">
       <label class="purchase-label">رقم الشراء</label>
       <div class="input-container">
         <input
           type="text"
           class="purchase-input"
-          [value]="purchaseNumber"
+          [value]="couponCode"
           readonly
         />
 
-        <div class="icon-wrapper" (click)="copyPurchaseNumber()">
+        <div class="icon-wrapper" (click)="copyCouponCode()">
           <img src="icons/scan.svg" />
         </div>
       </div>
@@ -35,10 +32,7 @@
 
     <!-- White user without purchase number -->
 
-    <div
-      *ngIf="userType === 'white' && !hasPurchaseNumber"
-      class="main-container"
-    >
+    <div *ngIf="customerStatus === 2" class="main-container">
       <div class="outer-frame">
         <div class="content-frame">
           <div class="button-container" (click)="sendInstallmentRequest()">
@@ -52,7 +46,7 @@
     </div>
     <!-- Gray user warning -->
 
-    <div *ngIf="userType === 'gray'" class="warning-container">
+    <!-- <div *ngIf="userType === 'gray'" class="warning-container">
       <div class="content-frame">
         <div class="main-content">
           <button class="complete-button" (click)="completeDocs()">
@@ -68,20 +62,18 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
 
     <!-- Services Section -->
     <div class="services-section">
       <h2 class="services-title">خدماتى</h2>
 
       <div
-        *ngIf="userType === 'white' && hasPurchaseNumber"
         class="service-card"
         (click)="handleServiceClick('transfer')"
       >
         <div class="service-content">
           <img src="icons/Arrow.svg" />
-
           <span class="service-text">المشتريات</span>
         </div>
       </div>
@@ -89,7 +81,6 @@
       <div class="service-card" (click)="handleServiceClick('documents')">
         <div class="service-content">
           <img src="icons/installmentVector.svg" />
-
           <span class="service-text">اقساطي</span>
         </div>
       </div>
@@ -97,13 +88,12 @@
       <div class="service-card" (click)="handleServiceClick('calculator')">
         <div class="service-content">
           <img src="icons/calculator.svg" />
-
           <span class="service-text">احسب قسطك</span>
         </div>
       </div>
     </div>
-    <!-- Logout -->
 
+    <!-- Logout -->
     <button class="logout-btn" (click)="handleLogout()">
       <span class="logout-text">تسجيل خروج</span>
     </button>

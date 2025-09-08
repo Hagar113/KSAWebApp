@@ -33,6 +33,7 @@ import { ContractSignatureComponent } from './Features/Components/contract-signa
 import { InstallmentItemPlansComponent } from './Features/Components/Installments/InstallmentComponents/installment-item-plans/installment-item-plans.component';
 import { ConfirmTransactionComponent } from './Features/Components/confirm-transaction/confirm-transaction.component';
 import { PaymentComponent } from './Features/Components/payment/payment.component';
+import { PlanCalculaterComponent } from './Features/Components/plan-calculater/plan-calculater.component';
 
 export const routes: Routes = [
   {
@@ -74,6 +75,7 @@ export const routes: Routes = [
       { path: 'InstallmentItemPlans', component: InstallmentItemPlansComponent },
       { path: 'ConfirmTransaction', component: ConfirmTransactionComponent },
       { path: 'Payment', component: PaymentComponent },
+      { path: 'PlanCalculater', component: PlanCalculaterComponent },
 
       //======================== e-commerce==============================//
       { path: 'Plans', component: PlansComponent },

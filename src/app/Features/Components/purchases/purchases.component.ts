@@ -92,6 +92,6 @@ export class PurchasesComponent {
   }
 
   goToMenu() {
-    this.router.navigate(['/Menu']);
+    this.router.navigate(['/HomePage']);
   }
 }

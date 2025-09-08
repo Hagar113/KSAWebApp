@@ -1,0 +1,49 @@
+<div class="mobile-container">
+  <header class="header">
+    <div class="header-controls">
+      <button class="download-button" (click)="onDownload()">
+        <span>حمل التطبيق</span>
+        <div class="download-icon"></div>
+      </button>
+      <h1 class="page-title">خطط التقسيط</h1>
+      <div class="back-button" (click)="onBack()">
+        <div class="back-arrow"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+      <section class="price-section">
+        <label class="price-label">سعر المنتج</label>
+        <input
+          type="number"
+          class="price-input"
+          [value]="productPrice"
+          disabled
+        />
+      </section>
+
+      <section class="plans-section">
+        <h2 class="plans-title">خطط التقسيط</h2>
+
+        <div class="plan-card" *ngFor="let plan of plans">
+          <div class="plan-content">
+            <div class="monthly-payment">
+              <span class="payment-label">القسط الشهري</span>
+              <div class="payment-amount">
+                <img src="icons/vector.svg" class="currency-icon" />
+                <span class="amount">{{ plan.monthlyPaid }}</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="months-section">
+              <span class="months-label">عدد الأشهر</span>
+              <span class="months-count">{{ plan.months }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

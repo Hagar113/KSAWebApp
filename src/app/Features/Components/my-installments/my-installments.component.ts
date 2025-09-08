@@ -77,7 +77,7 @@ export class MyInstallmentsComponent {
     });
   }
   goToMenu(): void {
-    this.router.navigate(['/Menu']);
+    this.router.navigate(['/HomePage']);
   }
 
   getDeposits() {

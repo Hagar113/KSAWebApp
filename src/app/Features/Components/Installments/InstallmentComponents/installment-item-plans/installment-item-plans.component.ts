@@ -14,21 +14,21 @@ import { Router } from '@angular/router';
 export class InstallmentItemPlansComponent implements OnInit {
   constructor(private router: Router) {}
 
-  response!: TransactionResponse;         // API response (mocked)
-  currentIndex: number = 0;               // Current item index
-  selectedChoices: SelectedChoice[] = []; // Selected plans across items
+  response!: TransactionResponse;         
+  currentIndex: number = 0;               
+  selectedChoices: SelectedChoice[] = []; 
   validationMessage: string | null = null;
 
-  creditLimit: number = 0;     // Credit limit
+  creditLimit: number = 0;     
   remainingDBR: number = 0;    // Remaining DBR
 
   ngOnInit(): void {
     // Mock response (multiple items)
     this.response = {
       transactionId: 2,
-      minDownPayment: 1500,
-      limit: 25000,
-      dbr: 2000,
+      minDownPayment: 2000,
+      limit: 10000,
+      dbr: 600,
       items: [
         {
           itemName: 'iPhone 15',
@@ -43,7 +43,7 @@ export class InstallmentItemPlansComponent implements OnInit {
         },
         {
           itemName: 'Samsung Galaxy S24',
-          minDownPayment: 2000,
+          minDownPayment: 0,
           InstallmentAmount: 6000,
           plans: [
             { months: 6, monthlyPaid: 500, promo: true, promoMessage: 'Pay 50% Now, 50% After 3 Months' },
@@ -53,7 +53,6 @@ export class InstallmentItemPlansComponent implements OnInit {
       ]
     };
 
-    // set default downPayment لكل item (صفر للباقي)
     this.response.items.forEach((item, i) => {
       (item as any).downPayment = i === 0 ? this.response.minDownPayment : 0;
     });
@@ -66,8 +65,7 @@ export class InstallmentItemPlansComponent implements OnInit {
   // Down Payment Handlers
   // -------------------------------
   onDownPaymentChange(downPayment: number) {
-  if (!this.response) return; // تأكد إن response موجود
-
+  if (!this.response) return; 
   if (downPayment < (this.response.minDownPayment ?? 0)) {
     this.validationMessage = `الحد الأدنى للدفعة المقدمة هو ${this.response.minDownPayment}`;
     return;
@@ -94,23 +92,25 @@ onDownPaymentChangeForItem(downPayment: number, index: number) {
   // -------------------------------
   // Mock API Simulation
   // -------------------------------
-  mockApiGetPlans(index: number, downPayment: number) {
-    const item = this.response.items[index];
+ mockApiGetPlans(index: number, downPayment: number) {
+  const item = this.response.items[index];
 
-    // simulate API updated plans
-    const updatedPlans = item.plans.map(p => ({
-      ...p,
-      monthlyPaid: Math.max(p.monthlyPaid - Math.floor(downPayment / 1000), 50)
-    }));
+  const mockResponse = {
+    installmentAmount: item.InstallmentAmount - downPayment, 
+    plans: [
+      { months: 3, monthlyPaid: 700, promo: true, promoMessage: 'عرض 3 شهور' },
+      { months: 6, monthlyPaid: 400 },
+      { months: 9, monthlyPaid: 300 },
+      { months: 12, monthlyPaid: 250 }
+    ]
+      };
 
-    this.response.items[index].plans = updatedPlans;
+      this.response.items[index].plans = mockResponse.plans;
+      this.response.items[index].InstallmentAmount = mockResponse.installmentAmount;
+      (item as any).downPayment = downPayment; 
+    }
 
-    // update InstallmentAmount
-    const originalTotal = item.InstallmentAmount + (item as any).downPayment; // fake original
-    this.response.items[index].InstallmentAmount = originalTotal - downPayment;
 
-    (item as any).downPayment = downPayment; // update state
-  }
 
   // -------------------------------
   // Plan Selection
@@ -125,29 +125,32 @@ onDownPaymentChangeForItem(downPayment: number, index: number) {
     );
   }
 
-  isPlanDisabled(plan: Plan): boolean {
-    return plan.monthlyPaid > this.remainingDBR;
-  }
+isPlanDisabled(plan: Plan, itemIndex: number): boolean {
+  const otherSelected = this.selectedChoices
+    .filter(c => c.itemIndex !== itemIndex)
+    .reduce((sum, c) => sum + c.plan.monthlyPaid, 0);
 
-  selectPlan(plan: Plan, itemIndex: number) {
-    if (this.isPlanDisabled(plan)) return;
+  return (otherSelected + plan.monthlyPaid) > this.response.dbr;
+}
 
-    const item = this.response.items[itemIndex];
-    const choice: SelectedChoice = {
-      itemIndex,
-      itemName: item.itemName,
-      plan,
-      downPayment: (item as any).downPayment || 0
-    };
 
-    // replace choice for this item
-    this.selectedChoices = this.selectedChoices.filter(c => c.itemIndex !== itemIndex);
-    this.selectedChoices.push(choice);
+selectPlan(plan: Plan, itemIndex: number) {
+  if (this.isPlanDisabled(plan, itemIndex)) return;
 
-    // update remaining DBR
-    const totalMonthly = this.selectedChoices.reduce((sum, c) => sum + c.plan.monthlyPaid, 0);
-    this.remainingDBR = this.response.dbr - totalMonthly;
-  }
+  const item = this.response.items[itemIndex];
+  const choice: SelectedChoice = {
+    itemIndex,
+    itemName: item.itemName,
+    plan,
+    downPayment: (item as any).downPayment || 0
+  };
+
+  this.selectedChoices = this.selectedChoices.filter(c => c.itemIndex !== itemIndex);
+  this.selectedChoices.push(choice);
+
+  const totalMonthly = this.selectedChoices.reduce((sum, c) => sum + c.plan.monthlyPaid, 0);
+  this.remainingDBR = this.response.dbr - totalMonthly;
+}
 
   // -------------------------------
   // Navigation
@@ -164,6 +167,12 @@ onDownPaymentChangeForItem(downPayment: number, index: number) {
     }
   }
 
-  onBack() {}
+onBack() {
+  if (this.currentIndex > 0) {
+    this.currentIndex--;   
+  } else {
+    this.router.navigate(['/HomePage']); 
+  }
+}
   onDownloadApp() {}
 }

@@ -79,7 +79,7 @@
           class="installment-card"
           [ngClass]="{
             highlighted: isSelected(plan, 0),
-            disabled: isPlanDisabled(plan)
+            disabled: isPlanDisabled(plan, 0)
           }"
           (click)="selectPlan(plan, 0)"
         >
@@ -196,7 +196,7 @@
             class="installment-card"
             [ngClass]="{
               highlighted: isSelected(plan, currentIndex),
-              disabled: isPlanDisabled(plan)
+              disabled: isPlanDisabled(plan, currentIndex)
             }"
             (click)="selectPlan(plan, currentIndex)"
           >
