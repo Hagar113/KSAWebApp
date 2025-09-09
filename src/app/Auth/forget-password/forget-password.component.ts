@@ -40,14 +40,15 @@ export class ForgetPasswordComponent implements OnInit {
 
   private sendOtp(): void {
     this.isLoading = true;
+    const fullPhone = `966${this.phoneNumber}`;
 
-    this.authService.SendOtpForChangePIN(this.phoneNumber).subscribe({
+this.authService.SendOtpForChangePIN(fullPhone).subscribe({
       next: (res) => {
         this.isLoading = false;
         if (res.isSuccess) {
           this.router.navigate(['/VerificationCode'], {
             state: { 
-              mobile: this.phoneNumber,
+              mobile: fullPhone, 
               flow: 'forget'  
             },
           });
@@ -64,11 +65,14 @@ export class ForgetPasswordComponent implements OnInit {
   }
 
   onInputChange(): void {
-    this.phoneNumber = this.phoneNumber.replace(/[^0-9]/g, '');
+    this.phoneNumber = this.phoneNumber.replace(/[^0-9]/g, '').slice(0, 9);
   }
+ goBack(){
+      this.router.navigate(['/login']);
 
+ }
   // ---------- Private Helpers ----------
-  private isPhoneValid(): boolean {
-    return /^[0-9]{12}$/.test(this.phoneNumber.trim());
+  isPhoneValid(): boolean {
+    return /^[0-9]{9}$/.test(this.phoneNumber.trim());
   }
 }

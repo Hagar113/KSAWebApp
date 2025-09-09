@@ -76,12 +76,12 @@
       </div>
     </div>
 
-    <div class="plans-section">
-      <label class="plans-label">خطط التقسيط</label>
+    <div class="plans-sectionItem">
+      <label class="plans-labelItem">خطط التقسيط</label>
       <div class="card-container scrollable-plans">
         <div
           *ngFor="let plan of response.items[0].plans"
-          class="installment-card"
+          class="installment-cardItem"
           [ngClass]="{
             highlighted: isSelected(plan, 0),
             disabled: isPlanDisabled(plan, 0)
@@ -89,7 +89,7 @@
           (click)="selectPlan(plan, 0)"
         >
           <div class="card-content">
-            <div *ngIf="plan.promo" class="promo-label">
+            <div *ngIf="plan.promo" class="promo-labelItem">
               <span class="promo-text">{{ plan.promoMessage }}</span>
             </div>
 

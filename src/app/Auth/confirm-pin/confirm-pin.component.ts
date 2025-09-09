@@ -34,7 +34,10 @@ constructor(private router: Router, private auth: AuthService) {
 this.userId = this.auth.getuserId();
 }
 
+ goBack(){
+      this.router.navigate(['/CreatePassword']);
 
+ }
   addDigit(digit: string): void {
     if (this.currentPin.length >= this.maxLength) return;
 
@@ -78,11 +81,6 @@ this.userId = this.auth.getuserId();
   }
 
   private createPin(): void {
-    if (!this.userId) {
-      console.error('userId is required for CreatePIN/ResetPIN');
-      this.popupState = 'error';
-      return;
-    }
 
     this.showPopup = true;
     this.popupState = 'loading';
@@ -112,6 +110,11 @@ this.userId = this.auth.getuserId();
         },
       });
     } else {
+          if (!this.userId) {
+      console.error('userId is required for CreatePIN/ResetPIN');
+      this.popupState = 'error';
+      return;
+    }
       // Register flow
       this.auth.createPin(this.currentPin, this.currentPin, this.userId).subscribe({
         next: (res) => {

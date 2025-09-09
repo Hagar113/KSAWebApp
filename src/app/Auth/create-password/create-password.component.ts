@@ -17,7 +17,7 @@ export class CreatePasswordComponent {
   phoneNumber: string = '';
   otpCode: string = '';
   flow: 'register' | 'forget' = 'register';
-  userId?: number;
+  userId?: number = 0;
 
   constructor(private router: Router) {
     const nav = this.router.getCurrentNavigation();
@@ -56,7 +56,7 @@ export class CreatePasswordComponent {
           flow: this.flow,
           mobile: this.phoneNumber,
           otpCode: this.otpCode,
-          userId: this.userId, 
+          userId: this.flow == 'forget' ? 0 :this.userId, 
         },
       });
     }, 200);
