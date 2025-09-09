@@ -1,6 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../Shared/Services/AuthService/auth-service';
 
 @Component({
   selector: 'app-create-password',
@@ -17,16 +18,16 @@ export class CreatePasswordComponent {
   phoneNumber: string = '';
   otpCode: string = '';
   flow: 'register' | 'forget' = 'register';
-  userId?: number = 0;
+  userId?: any = 0;
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private auth: AuthService) {
     const nav = this.router.getCurrentNavigation();
     const state = nav?.extras?.state as { [key: string]: any } | undefined;
 
     this.phoneNumber = state?.['mobile'] ?? '';
     this.otpCode = state?.['otpCode'] ?? '';
     this.flow = state?.['flow'] ?? 'register';
-    this.userId = state?.['userId'] ?? Number(sessionStorage.getItem('userId'));
+    this.userId = state?.['userId'];
   }
 
   addDigit(digit: string): void {
@@ -38,7 +39,8 @@ export class CreatePasswordComponent {
   }
 
   deleteDigit(): void {
-    if (this.currentPin.length > 0) this.currentPin = this.currentPin.slice(0, -1);
+    if (this.currentPin.length > 0)
+      this.currentPin = this.currentPin.slice(0, -1);
   }
 
   onBack(): void {
@@ -48,18 +50,40 @@ export class CreatePasswordComponent {
   }
 
   private savePinAndRedirect(): void {
+    console.log('Flow', this.flow);
     localStorage.setItem('firstPin', this.currentPin);
 
-    setTimeout(() => {
-      this.router.navigate(['/confirmPin'], {
-        state: {
-          flow: this.flow,
-          mobile: this.phoneNumber,
-          otpCode: this.otpCode,
-          userId: this.flow == 'forget' ? 0 :this.userId, 
-        },
-      });
-    }, 200);
+    this.router.navigate(['/confirmPin'], {
+      state: {
+        flow: this.flow,
+        mobile: this.phoneNumber,
+        otpCode: this.otpCode,
+        userId: this.flow == 'forget' ? 0 : this.userId,
+      },
+    });
+    // if (this.flow == 'forget') {
+    //   console.log('Hello From Forget Flow');
+    //   setTimeout(() => {
+    //     this.router.navigate(['/confirmPin'], {
+    //       state: {
+    //         flow: this.flow,
+    //         mobile: this.phoneNumber,
+    //         otpCode: this.otpCode,
+    //       },
+    //     });
+    //   }, 200);
+    // } else {
+    //   setTimeout(() => {
+    //     this.router.navigate(['/confirmPin'], {
+    //       state: {
+    //         flow: this.flow,
+    //         mobile: this.phoneNumber,
+    //         otpCode: this.otpCode,
+    //         // userId: this.flow == 'forget' ? 0 : this.userId,
+    //       },
+    //     });
+    //   }, 200);
+    // }
   }
 
   @HostListener('document:keydown', ['$event'])

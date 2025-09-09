@@ -23,21 +23,21 @@ export class ConfirmPinComponent {
   otpCode: string = '';
   userId?: number;
 
-constructor(private router: Router, private auth: AuthService) {
-  const nav = this.router.getCurrentNavigation();
-  const state = nav?.extras?.state as { [key: string]: any } | undefined;
+  constructor(private router: Router, private auth: AuthService) {
+    const nav = this.router.getCurrentNavigation();
+    const state = nav?.extras?.state as { [key: string]: any } | undefined;
 
-  this.flow = state?.['flow'] ?? 'register';
-  this.phoneNumber = state?.['mobile'] ?? '';
-  this.otpCode = state?.['otpCode'] ?? '';
+    this.flow = state?.['flow'] ?? 'register';
+    this.phoneNumber = state?.['mobile'] ?? '';
+    this.otpCode = state?.['otpCode'] ?? '';
+    if (this.flow == 'register') {
+      this.userId = this.auth.getuserId();
+    }
+  }
 
-this.userId = this.auth.getuserId();
-}
-
- goBack(){
-      this.router.navigate(['/CreatePassword']);
-
- }
+  goBack() {
+    this.router.navigate(['/CreatePassword']);
+  }
   addDigit(digit: string): void {
     if (this.currentPin.length >= this.maxLength) return;
 
@@ -49,11 +49,13 @@ this.userId = this.auth.getuserId();
   }
 
   deleteDigit(): void {
-    if (this.currentPin.length > 0) this.currentPin = this.currentPin.slice(0, -1);
+    if (this.currentPin.length > 0)
+      this.currentPin = this.currentPin.slice(0, -1);
   }
 
   onBack(): void {
-    if (confirm('هل تريد العودة؟ سيتم فقدان البيانات المدخلة.')) window.history.back();
+    if (confirm('هل تريد العودة؟ سيتم فقدان البيانات المدخلة.'))
+      window.history.back();
   }
 
   goHome(): void {
@@ -81,7 +83,6 @@ this.userId = this.auth.getuserId();
   }
 
   private createPin(): void {
-
     this.showPopup = true;
     this.popupState = 'loading';
 
@@ -96,13 +97,17 @@ this.userId = this.auth.getuserId();
 
       this.auth.resetPin(payload).subscribe({
         next: (res) => {
-  this.popupState = 'success';
-  this.auth.storeToken(res.data);
+          if (res.isSuccess) {
+            this.popupState = 'success';
+            this.auth.storeToken(res.data);
 
-  setTimeout(() => {
-    this.router.navigate(['/HomePage']);
-  }, 2000);
-},
+            setTimeout(() => {
+              this.router.navigate(['/HomePage']);
+            }, 2000);
+          } else {
+            this.popupState = 'error';
+          }
+        },
 
         error: (err) => {
           console.error('ResetPIN failed:', err);
@@ -110,23 +115,25 @@ this.userId = this.auth.getuserId();
         },
       });
     } else {
-          if (!this.userId) {
-      console.error('userId is required for CreatePIN/ResetPIN');
-      this.popupState = 'error';
-      return;
-    }
+      if (!this.userId) {
+        console.error('userId is required for CreatePIN/ResetPIN');
+        this.popupState = 'error';
+        return;
+      }
       // Register flow
-      this.auth.createPin(this.currentPin, this.currentPin, this.userId).subscribe({
-        next: (res) => {
-          this.popupState = 'success';
-          this.auth.storeToken(res.data);
-          this.router.navigate(['/HomePage'])
-        },
-        error: (err) => {
-          console.error('CreatePIN failed:', err);
-          this.popupState = 'error';
-        },
-      });
+      this.auth
+        .createPin(this.currentPin, this.currentPin, this.userId)
+        .subscribe({
+          next: (res) => {
+            this.popupState = 'success';
+            this.auth.storeToken(res.data);
+            this.router.navigate(['/HomePage']);
+          },
+          error: (err) => {
+            console.error('CreatePIN failed:', err);
+            this.popupState = 'error';
+          },
+        });
     }
   }
 
