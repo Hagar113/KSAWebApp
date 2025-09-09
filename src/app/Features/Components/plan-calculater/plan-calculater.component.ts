@@ -11,8 +11,8 @@ interface Plan {
 
 @Component({
   selector: 'app-plan-calculater',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
+  standalone: true,                 
+  imports: [FormsModule,CommonModule],           
   templateUrl: './plan-calculater.component.html',
   styleUrls: ['./plan-calculater.component.css']
 })

@@ -1,0 +1,26 @@
+<div class="popup-container" dir="rtl">
+    <div class="popup-content auto-margin">
+        <div style="width: 100vw; max-width: 400px; padding: 10px; text-align: center;">
+
+            <form [formGroup]="purchaseForm" (ngSubmit)="sendPurchaseRequest()">
+
+                <img src="icons/dialog-dash.png" alt="Camera" (click)="close()" style="margin: 0 auto;" width="66px"
+                    height="5px" />
+                <p class="popup-title">طلب شراء جديد</p>
+                <div class="group-input col">
+                    <label class="input-label" style="text-align: start;">المبلغ المطلوب</label>
+                    <input type="number" formControlName="requiredAmount" class="custom-input"
+                        placeholder="أدخل الملبغ المطلوب">
+                </div>
+                @if(purchaseForm.get('requiredAmount')?.invalid && purchaseForm.get('requiredAmount')?.touched){
+                <div style="text-align: start; color: red;">
+                    برجاء ادخال المبلغ المطلوب
+                </div>
+                }
+                <button class="submit-btn" style="margin-right: auto;" [disabled]="purchaseForm.invalid"
+                    (click)="sendPurchaseRequest()">ارسال طلب</button>
+            </form>
+        </div>
+
+    </div>
+</div>
