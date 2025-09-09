@@ -80,7 +80,9 @@ export class HomePageComponent implements OnInit {
       this.router.navigate(['/login']);
     }
   }
-
+ goToCoupon() {
+    this.router.navigate(['/CouponApproval']);
+  }
   /** Clipboard */
   copyCouponCode() {
     if (!this.couponCode) return;

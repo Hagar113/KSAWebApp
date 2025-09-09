@@ -34,7 +34,7 @@ export const authenticationInterceptor: HttpInterceptorFn = (req, next) => {
         // Handle unauthorized - you can inject router if needed
         console.log('Unauthorized access detected');
         const router = inject(Router);
-        router.navigate(['/Register']);
+        router.navigate(['/login']);
       }
 
       return throwError(() => error);

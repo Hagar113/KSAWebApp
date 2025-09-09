@@ -49,8 +49,14 @@ export class LoginComponent {
 
     if (this.isLocked()) return;
 
-    const trimmedPhone = this.phoneNumber.trim();
+  let trimmedPhone = this.phoneNumber.trim();
     const trimmedPass = this.password.trim();
+if (!/^[0-9]{9}$/.test(trimmedPhone)) {
+    this.phoneError = 'رقم الجوال يجب أن يكون 9 أرقام فقط';
+    return;
+  }
+
+  trimmedPhone = `966${trimmedPhone}`;
 
     this.auth.mobileAppLogin(trimmedPhone, trimmedPass).subscribe({
       next: (res: LoginResponse) => {

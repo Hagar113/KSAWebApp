@@ -104,11 +104,11 @@
   padding: 16px;
   border-radius: 12px;
   width: 100%;
-  max-width: 320px;
+  max-width: 345px;
   margin: 16px auto;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   border: 1px solid #e5e7eb;
-  margin: -20px auto 18px; /* auto يخليها في النص */
+  margin: -20px auto 18px; 
 }
 .info-row {
   display: flex;
@@ -160,6 +160,12 @@
   font-weight: bold;
 }
 
+.plans-sectionItem {
+  padding-inline: 15px;
+  direction: rtl;
+  text-align: right;
+  /* margin: -30px 16px 20px; */
+}
 .plans-section {
   /* margin: 20px 16px;
   padding: 20px; */
@@ -167,7 +173,6 @@
   text-align: right;
   /* margin: -30px 16px 20px; */
 }
-
 .card-container {
   display: flex;
   flex-direction: column;
@@ -175,7 +180,7 @@
   max-height: 400px;
   /* padding: 8px; */
   /* margin-top: 16px; */
-  background-color: transparent; /* مفيش لون */
+  background-color: transparent; 
 }
 
 .card-container::-webkit-scrollbar {
@@ -200,7 +205,23 @@
   cursor: pointer;
   border: 2px solid #e5e7eb;
   transition: all 0.3s ease;
-  background-color: #fff; /* أبيض من جوه */
+  background-color: #fff; 
+}
+.installment-cardItem {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  gap: 12px;
+  width: 100%;
+  max-width: 345px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease;
+  background-color: #fff; 
+  margin-inline: auto;
 }
 
 .installment-card:hover {
@@ -237,7 +258,23 @@
   margin-left: 0;
   box-shadow: 0 2px 8px rgba(242, 92, 25, 0.3);
 }
+.promo-labelItem {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  gap: 6px;
+  background: linear-gradient(135deg, #f25c19 0%, #ff7a3d 100%);
+  border-radius: 40px;
+  max-width: 70%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 0;
+  box-shadow: 0 2px 8px rgba(242, 92, 25, 0.3);
+    justify-content: flex-start; 
+  margin-right: auto; 
 
+}
 .installment-card.highlighted .promo-label,
 .installment-card .promo-label {
   align-self: flex-end;
@@ -572,7 +609,15 @@
   margin-bottom: 8px;
   display: block;
 }
-
+.plans-labelItem {
+  font-family: Tajawal;
+  font-weight: 500;
+  font-size: 16px;
+  color: #697b7e;
+  margin-bottom: 8px;
+  margin-right: 17px;
+  display: block;
+}
 .scrollable-template {
   max-height: 500px;
   overflow-y: auto;

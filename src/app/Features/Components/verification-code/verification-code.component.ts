@@ -63,9 +63,9 @@ export class VerificationCodeComponent implements OnInit, AfterViewInit {
       this.nationalId = this.nid;
     }
 
-    if (!this.nationalId || !this.phoneNumber) {
-      this.router.navigate(['/Register']);
-    }
+    // if (!this.nationalId || !this.phoneNumber) {
+    //   this.router.navigate(['/Register']);
+    // }
   }
 
   ngAfterViewInit(): void {
