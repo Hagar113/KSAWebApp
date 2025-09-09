@@ -295,11 +295,13 @@ h1{
   font-size: 14px;
   font-weight: 500;
 }
-.step-icon-1 {
-  background-image: url('/images/personalInfo.svg');
+.step-icon path {
+  fill: #24ABC0;
+  transition: fill 0.3s ease;
 }
-.step-icon-2 {
-  background-image: url('/images/financialInfo.svg');
+
+.step.active .step-icon path {
+  fill: #fff;
 }
 
 /* ===== Inputs ===== */
