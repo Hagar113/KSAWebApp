@@ -48,17 +48,22 @@ export class CustomerQuestionnaireComponent implements OnInit {
   // -------------------------
   ngOnInit(): void {
     this.loadSessionData();
-    this.questionsService.getQuestions().subscribe(qs => {
-      this.allQuestions = qs.sort((a, b) => a.displayOrder - b.displayOrder);
+    this.questionsService.getQuestions().subscribe({
+      next: (qs) => {
+        this.allQuestions = qs.sort((a, b) => a.displayOrder - b.displayOrder);
 
-      // extract categories
-      this.categories = [...new Map(
-        this.allQuestions.map(q => [q.questionCategoryID, { id: q.questionCategoryID, name: q.questionCategory }])
-      ).values()];
+        // extract categories
+        this.categories = [...new Map(
+          this.allQuestions.map(q => [q.questionCategoryID, { id: q.questionCategoryID, name: q.questionCategory }])
+        ).values()];
 
-      this.buildForm();
+        this.buildForm();
+      },
+      error: (err) => {
+        alert(err.message);
+      }
+
     });
-
   }
   get currentQuestions(): Question[] {
     return this.allQuestions.filter(q => q.questionCategoryID === this.activeCategoryId);
@@ -91,9 +96,8 @@ export class CustomerQuestionnaireComponent implements OnInit {
 
   onSubmit() {
     if (!this.form.valid) {
-      console.log("next")
-      console.log(this.form.valid);
       this.form.markAllAsTouched();
+      alert("Form is not valid!")
       return;
     }
     const answers = this.allQuestions.map(q => ({
@@ -107,9 +111,17 @@ export class CustomerQuestionnaireComponent implements OnInit {
       answers
     };
 
-    this.questionsService.submitAnswers(payload).subscribe(res => {
-      console.log("Form submitted!", res);
-      this.openPopup('nafath');
+    this.questionsService.submitAnswers(payload).subscribe({
+      next: (res) => {
+        if(res.isSuccess)
+          this.openPopup('nafath');
+        alert(res.message);
+      },
+      error: (err) => {
+        console.log(err)
+        alert(err.message);
+      }
+
     });
   }
 
@@ -185,12 +197,12 @@ formatTime(seconds: number): string {
   console.log('فتح تطبيق نفاذ');
 }
   onBack() {
-
-  }
-
-  onDownloadApp() {
-
+    //add functionality for going back
   }
 
 
+  checkSubmitBtnDisabled():boolean {
+    const currentIndex = this.categories.findIndex(c => c.id === this.activeCategoryId);
+    return !this.form.valid && currentIndex == this.categories.length - 1;
+  }
 }
