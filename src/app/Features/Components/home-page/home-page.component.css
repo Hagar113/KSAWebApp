@@ -539,6 +539,20 @@
   overflow: hidden; 
 }
 
+.popup-overlay-end {
+  position: fixed;         
+  top: 0;
+  left: 0;
+  width: 100vw;            
+  height: 100vh;          
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;           
+  align-items: end;
+  justify-content: center;
+  z-index: 10000;          
+  overflow: hidden; 
+}
+
 .success-container {
   background: #fff;
   border-radius: 12px;
@@ -550,6 +564,8 @@
   text-align: center;
   overflow: hidden; 
 }
+
+
 
 @keyframes popupScale {
   from {

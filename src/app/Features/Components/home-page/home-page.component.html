@@ -35,7 +35,7 @@
     <div *ngIf="customerStatus === 2" class="main-container">
       <div class="outer-frame">
         <div class="content-frame">
-          <div class="button-container" (click)="sendInstallmentRequest()">
+          <div class="button-container" (click)="createNewPurchaseOrder()">
             <div class="button-text">ارسال طلب</div>
           </div>
           <div class="text-frame">
@@ -44,9 +44,15 @@
         </div>
       </div>
     </div>
-    <!-- Gray user warning -->
 
-    <!-- <div *ngIf="userType === 'gray'" class="warning-container">
+        @if(showNewPurchaseOrderPopup){
+    <div class="popup-overlay-end">
+      <app-new-purchase-order (closed)="onNewPuschaseOrderPopupClosed()"></app-new-purchase-order>
+    </div>
+    }
+    <!-- Gray user warning -->
+    <!-- @if(userType === 'gray'){
+    <div class="warning-container">
       <div class="content-frame">
         <div class="main-content">
           <button class="complete-button" (click)="completeDocs()">
@@ -62,7 +68,16 @@
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
+    }
+
+    @if(showUploadBankStatementPopup){
+    <div class="popup-overlay-end">
+      <app-upload-bank-statement (closed)="onUploadBankStatementPopupClosed()"></app-upload-bank-statement>
+    </div>
+    } -->
+
+
 
     <!-- Services Section -->
     <div class="services-section">

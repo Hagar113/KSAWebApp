@@ -3,19 +3,27 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
+import { UploadBankStatementComponent } from "../upload-bank-statement/upload-bank-statement.component";
+import { NewPurchaseOrderComponent } from "../new-purchase-order/new-purchase-order.component";
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [ReactiveFormsModule, NgIf],
+  imports: [ReactiveFormsModule, NgIf, NewPurchaseOrderComponent,UploadBankStatementComponent],
   templateUrl: './home-page.component.html',
   styleUrls: ['./home-page.component.css'],
 })
 export class HomePageComponent implements OnInit {
+
+
   /** Data from API */
   couponCode: string | null = null;
   customerStatus: number | null = null;
   customerName: string | null = null;
+
+  userType: 'gray' | 'regular' = 'gray';
+  showUploadBankStatementPopup: boolean = false;
+  showNewPurchaseOrderPopup: boolean = false;
 
   /** UI State */
   showSuccessPopup = false;
@@ -24,7 +32,7 @@ export class HomePageComponent implements OnInit {
     private router: Router,
     private cdr: ChangeDetectorRef,
     private loanService: LoanService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.getCoupon();
@@ -111,9 +119,11 @@ export class HomePageComponent implements OnInit {
   }
 
   /** Installment */
-  sendInstallmentRequest() {
-    alert('سيتم إرسال طلب التقسيط');
-    // TODO: Replace with backend API call
+
+  createNewPurchaseOrder() {
+    this.showNewPurchaseOrderPopup = true;
+    this.cdr.detectChanges();
+
   }
 
   onBack(): void {
@@ -124,20 +134,24 @@ export class HomePageComponent implements OnInit {
     this.router.navigate(['/HowToInstallment']);
   }
 
-  onDownloadApp(): void {}
+  onDownloadApp(): void {
+
+  }
 
   /** Documents Popup */
   completeDocs() {
-    this.showSuccessPopup = true;
+    this.showUploadBankStatementPopup = true;
     this.cdr.detectChanges();
   }
 
-  closePopup() {
-    this.showSuccessPopup = false;
+  onUploadBankStatementPopupClosed() {
+    this.showUploadBankStatementPopup = false;
     this.cdr.detectChanges();
   }
 
-  goToCoupon() {
-    this.router.navigate(['/CouponApproval']);
+  onNewPuschaseOrderPopupClosed() {
+    this.showNewPurchaseOrderPopup = false;
+    throw new Error('Method not implemented.');
   }
+
 }
