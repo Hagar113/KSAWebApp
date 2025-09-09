@@ -29,40 +29,40 @@
   <main class="main-content">
     <!-- Summary Card -->
     <div class="summary-card">
-<div class="logo-section">
-    <img src="images/AmanLogo.svg" alt="Aman Logo" class="logo" />
-  </div>
+      <div class="logo-section">
+        <img src="images/AmanLogo.svg" alt="Aman Logo" class="logo" />
+      </div>
       <div class="divider"></div>
 
       <div class="detail-row">
-        <span class="detail-value">21/10/2024</span>
+        <span class="detail-value">{{ currentDate | date : "dd/MM/yyy" }}</span>
 
         <span class="detail-label">تاريخ الطلب</span>
       </div>
 
       <div class="detail-row">
-        <span class="detail-value">21:56 م</span>
+        <span class="detail-value">{{ currentDate | date : "hh:mm a" }}</span>
 
         <span class="detail-label">التوقيت</span>
       </div>
 
       <div class="detail-row">
         <div class="detail-value">
-          <span>400</span>
+          <span>{{ totalMonthly | number }}</span>
         </div>
         <span class="detail-label">القسط الشهري</span>
       </div>
 
       <div class="detail-row">
         <div class="detail-value">
-          <span>3,000</span>
+          <span>{{ installmentLimit | number }}</span>
         </div>
         <span class="detail-label">الحد الائتماني للتقسيط</span>
       </div>
 
       <div class="detail-row">
         <div class="detail-value">
-          <span>2,000</span>
+          <span>{{ totalDownPayment || 0 | number }}</span>
         </div>
         <span class="detail-label">الدفعة المقدمة</span>
       </div>
@@ -71,7 +71,7 @@
 
       <div class="detail-row">
         <div class="detail-value">
-          <span>5,000</span>
+          <span>{{ installmentAmount | number }}</span>
         </div>
         <span class="detail-label">المبلغ المطلوب</span>
       </div>

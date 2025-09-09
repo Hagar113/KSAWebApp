@@ -31,9 +31,14 @@
           <input
             type="number"
             [(ngModel)]="response.items[0].downPayment"
-            (input)="onDownPaymentChange(response.items[0].downPayment || 0)"
+            (blur)="
+              onDownPaymentChangeForItem(
+                response.items[currentIndex].downPayment || 0,
+                currentIndex
+              )
+            "
             [min]="response.items[0].minDownPayment"
-            [max]="response.items[0].InstallmentAmount"
+            [max]="response.items[0].installmentAmount"
             class="downpayment-input"
           />
         </div>
@@ -56,7 +61,7 @@
         <div class="amoun">
           <img src="icons/vector.svg" class="currency-icon" />
           <span class="price-value">{{
-            response.items[0].InstallmentAmount
+            response.items[0].installmentAmount
           }}</span>
         </div>
         <span class="info-label">سعر المنتج</span>
@@ -98,7 +103,9 @@
                 <div class="payment-column">
                   <span class="label-text">القسط الشهري</span>
                   <div class="payment-amount">
-                    <span class="amount-text">{{ plan.monthlyPaid }}</span>
+                    <span class="amount-text">{{
+                      plan.monthlyPaid.toFixed(2)
+                    }}</span>
                     <img src="icons/vector.svg" class="currency-icon" />
                   </div>
                 </div>
@@ -137,6 +144,7 @@
             *ngFor="let item of response.items; let i = index"
             class="item-name-label"
             [ngClass]="{ 'selected-item': currentIndex === i }"
+            (click)="currentIndex = i"
           >
             {{ item.itemName }}
           </span>
@@ -144,23 +152,21 @@
       </div>
 
       <div class="down-payment-section">
-        <label class="section-label">
-          الدفعة المقدمة لـ {{ response.items[currentIndex].itemName }}
-        </label>
+        <label class="section-label"> الدفعة المقدمة </label>
         <div class="input-container">
           <div class="input-wrapper">
             <span class="currency-label">SAR</span>
             <input
               type="number"
               [(ngModel)]="response.items[currentIndex].downPayment"
-              (input)="
+              (blur)="
                 onDownPaymentChangeForItem(
                   response.items[currentIndex].downPayment || 0,
                   currentIndex
                 )
               "
-              [min]="(currentIndex === 0 ? response.minDownPayment : 0) + ''"
-              [max]="response.items[currentIndex].InstallmentAmount"
+              [min]="response.items[currentIndex].minDownPayment"
+              [max]="response.items[currentIndex].maxDownPayment"
               class="downpayment-input"
             />
           </div>
@@ -181,7 +187,7 @@
           <label class="amountlabel">المبلغ المراد تقسيطه</label>
           <div class="amoun">
             <span>{{
-              response.items[currentIndex].InstallmentAmount | number
+              response.items[currentIndex].installmentAmount | number
             }}</span>
             <img src="icons/vector.svg" class="currency-icon" />
           </div>
@@ -215,7 +221,9 @@
                   <div class="payment-column">
                     <span class="label-text">القسط الشهري</span>
                     <div class="payment-amount">
-                      <span class="amount-text">{{ plan.monthlyPaid }}</span>
+                      <span class="amount-text">{{
+                        plan.monthlyPaid.toFixed(2)
+                      }}</span>
                       <img src="icons/vector.svg" class="currency-icon" />
                     </div>
                   </div>

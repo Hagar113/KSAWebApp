@@ -5,12 +5,13 @@
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   overflow: hidden;
-  min-height: 30vh; 
+  min-height: 30vh;
+  padding: 0;
 }
 
 .header {
-  background: #FFFFFF;
-  border-bottom: 1px solid #EFEFEF;
+  background: #ffffff;
+  border-bottom: 1px solid #efefef;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -21,7 +22,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between; 
+  justify-content: space-between;
   direction: rtl;
   width: 100%;
   gap: 12px;
@@ -29,7 +30,7 @@
 
 .header-bottom {
   text-align: center;
-  margin-top: 12px; 
+  margin-top: 12px;
 }
 
 .main-title {
@@ -43,12 +44,8 @@
 }
 
 .down-payment-section {
-  padding: 20px;
   border-radius: 12px;
-  text-align: right;
   direction: rtl;
-  margin: -30px 16px 20px;
-
 }
 .down-payment-itemsection {
   padding: 20px;
@@ -56,7 +53,6 @@
   text-align: right;
   direction: rtl;
   margin: -10px 16px 20px;
-
 }
 .section-title {
   font-weight: bold;
@@ -68,16 +64,14 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 16px;        
+  /* padding: 12px 16px; */
   border-radius: 8px;
-  margin-bottom: 12px;      
-  height: 55px;              
-  box-sizing: border-box;    
+  /* margin-bottom: 12px; */
+  height: 51px;
+  box-sizing: border-box;
   width: 100%;
-  max-width: 100%; /* يخلي الـ wrapper يوسع براحة */
-  margin: 10px auto 0;
-    justify-content: center; /* عشان البوكس يفضل في النص */
-
+  max-width: 343px; /* يخلي الـ wrapper يوسع براحة */
+  /* margin: 10px auto 0; */
 }
 
 .copy-icon {
@@ -96,27 +90,25 @@
 }
 
 .info-card {
-  background: #FFFFFF;
+  background: #ffffff;
   padding: 16px;
   border-radius: 12px;
   width: 100%;
-  max-width: 370px; 
+  max-width: 370px;
   margin: 16px auto;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  border: 1px solid #E5E7EB;
-
+  border: 1px solid #e5e7eb;
 }
 .info-itemcard {
-  background: #FFFFFF;
+  background: #ffffff;
   padding: 16px;
   border-radius: 12px;
   width: 100%;
-  max-width: 320px; 
+  max-width: 320px;
   margin: 16px auto;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  border: 1px solid #E5E7EB;
+  border: 1px solid #e5e7eb;
   margin: -20px auto 18px; /* auto يخليها في النص */
-
 }
 .info-row {
   display: flex;
@@ -131,14 +123,14 @@
   font-size: 16px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #697B7E;
+  color: #697b7e;
   padding-right: 0;
 }
 .info-tex {
   display: flex;
-  align-items: center; 
-  gap: 6px;            
-  direction: rtl;      
+  align-items: center;
+  gap: 6px;
+  direction: rtl;
 }
 
 .currency-label {
@@ -148,7 +140,7 @@
   line-height: 100%;
   letter-spacing: 0%;
   vertical-align: bottom;
-  color: #0F434B;
+  color: #0f434b;
   background: transparent;
 }
 
@@ -158,7 +150,7 @@
   font-size: 14px;
   line-height: 100%;
   letter-spacing: 0%;
-  margin-top: 12px;   
+  /* margin-top: 8px; */
   margin-left: 0;
   padding: 8px;
   border-radius: 6px;
@@ -169,24 +161,21 @@
 }
 
 .plans-section {
-  margin: 20px 16px;
-  padding: 20px;
+  /* margin: 20px 16px;
+  padding: 20px; */
   direction: rtl;
   text-align: right;
-  margin: -30px 16px 20px;
-
+  /* margin: -30px 16px 20px; */
 }
 
 .card-container {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-height: 400px; 
-  padding: 8px;
-  margin-top: 16px;
+  gap: 16px;
+  max-height: 400px;
+  /* padding: 8px; */
+  /* margin-top: 16px; */
   background-color: transparent; /* مفيش لون */
-
-
 }
 
 .card-container::-webkit-scrollbar {
@@ -194,7 +183,7 @@
 }
 
 .card-container::-webkit-scrollbar-thumb {
-  background-color: #24ABC0;
+  background-color: #24abc0;
   border-radius: 3px;
 }
 
@@ -209,22 +198,21 @@
   max-width: 370px;
   border-radius: 12px;
   cursor: pointer;
-  border: 2px solid #E5E7EB;
+  border: 2px solid #e5e7eb;
   transition: all 0.3s ease;
-    background-color: #fff; /* أبيض من جوه */
-
+  background-color: #fff; /* أبيض من جوه */
 }
 
 .installment-card:hover {
-  border-color: #24ABC0;
+  border-color: #24abc0;
   box-shadow: 0 4px 12px rgba(36, 171, 192, 0.15);
   transform: translateY(-2px);
 }
 
 .installment-card.highlighted {
-  border: 2px solid #24ABC0;
+  border: 2px solid #24abc0;
   box-shadow: 0 4px 16px rgba(36, 171, 192, 0.2);
-  background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
 }
 
 .card-content {
@@ -232,18 +220,17 @@
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  
 }
 
 .promo-label {
   display: flex;
   align-items: center;
-  justify-content: center; 
+  justify-content: center;
   padding: 6px 12px;
   gap: 6px;
-  background: linear-gradient(135deg, #F25C19 0%, #FF7A3D 100%);
+  background: linear-gradient(135deg, #f25c19 0%, #ff7a3d 100%);
   border-radius: 40px;
-  max-width: 150px;
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -253,13 +240,13 @@
 
 .installment-card.highlighted .promo-label,
 .installment-card .promo-label {
-  align-self: flex-end; 
+  align-self: flex-end;
 }
 
 .promo-text {
   font-weight: 700;
   font-size: 12px;
-  color: #FFFFFF;
+  color: #ffffff;
   text-align: center;
 }
 
@@ -287,7 +274,7 @@
 .label-text {
   font-weight: 500;
   font-size: 16px;
-  color: #697B7E;
+  color: #697b7e;
 }
 
 .payment-amount {
@@ -297,23 +284,22 @@
 }
 
 .currency-icon {
-  margin-right: 4px; 
+  margin-right: 4px;
   font-size: 14px;
   color: #020202;
-
 }
 
 .amount-text,
 .months-text {
   font-weight: 700;
   font-size: 16px;
-  color: #0F434B;
+  color: #0f434b;
 }
 
 .divider-line {
   width: 1px;
   height: 50px;
-  background: linear-gradient(to bottom, transparent, #3C3C3C, transparent);
+  background: linear-gradient(to bottom, transparent, #3c3c3c, transparent);
   opacity: 0.3;
 }
 
@@ -324,26 +310,27 @@
   border-radius: 12px;
 }
 .continue-itemsection {
-  width: 100%;        
-  text-align: center; 
+  width: 100%;
+  text-align: center;
   margin: 20px 0;
   padding: 16px;
   border-radius: 12px;
-  box-sizing: border-box; 
+  box-sizing: border-box;
 }
 .continue-itemsection button {
   width: 100%;
 }
 
-.continue-btn, .continueitem-btn {
+.continue-btn,
+.continueitem-btn {
   width: 100%;
   max-width: 370px;
   height: 51px;
-  background: linear-gradient(135deg, #24ABC0 0%, #1e9ab0 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #24abc0 0%, #1e9ab0 100%);
+  color: #ffffff;
   border: none;
   border-radius: 8px;
-  font-family: 'Tajawal', sans-serif;
+  font-family: "Tajawal", sans-serif;
   font-weight: 600;
   font-size: 16px;
   cursor: pointer;
@@ -352,34 +339,35 @@
   margin: 0 auto;
 }
 
-.continue-btn:hover, .continueitem-btn:hover {
+.continue-btn:hover,
+.continueitem-btn:hover {
   background: linear-gradient(135deg, #1e9ab0 0%, #189bb3 100%);
   box-shadow: 0 6px 16px rgba(36, 171, 192, 0.4);
   transform: translateY(-2px);
 }
 
-.continue-btn:disabled, .continueitem-btn:disabled {
+.continue-btn:disabled,
+.continueitem-btn:disabled {
   cursor: not-allowed;
   box-shadow: none;
   transform: none;
-  background: #24ABC080;
-
+  background: #24abc080;
 }
 
 .download-btn {
-  background: linear-gradient(135deg, #24ABC0 0%, #1e9ab0 100%);
+  background: linear-gradient(135deg, #24abc0 0%, #1e9ab0 100%);
   border-radius: 100px;
   padding: 8px 16px;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #FFFFFF;
+  color: #ffffff;
   font-weight: 700;
   font-size: 14px;
   border: none;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-  width: 160px; 
+  width: 160px;
   justify-content: center;
   box-shadow: 0 2px 8px rgba(36, 171, 192, 0.3);
 }
@@ -396,8 +384,8 @@
 }
 
 .back-btn {
-  background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 100px;
   width: 34px;
   height: 34px;
@@ -410,8 +398,8 @@
 }
 
 .back-btn:hover {
-  background: #F8FAFC;
-  border-color: #CBD5E0;
+  background: #f8fafc;
+  border-color: #cbd5e0;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
 }
 
@@ -419,73 +407,72 @@
   width: 18px;
   height: 18px;
   background: #333333;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12l-4.58 4.59z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12l-4.58 4.59z'/%3E%3C/svg%3E")
+    center/contain no-repeat;
 }
 
 .page-title {
-  font-family: 'Tajawal';
+  font-family: "Tajawal";
   font-weight: 800;
   font-size: 18px;
   line-height: 22px;
-  color: #0F434B;
+  color: #0f434b;
   margin: 0;
   text-align: center;
   flex: 1;
 }
 
 .page-subtitle {
-  font-family: 'Tajawal';
+  font-family: "Tajawal";
   font-weight: 500;
   font-size: 14px;
   line-height: 17px;
   text-align: right;
-  color: #697B7E;
+  color: #697b7e;
 }
 
 .input-wrapper {
- 
-   width: 100%;
+  width: 100%;
   max-width: 600px; /* بدلي الرقم حسب اللي عايزاه */
-  height: 55px; 
+  height: 51px;
   border-radius: 12px;
-  padding: 8px 16px; 
+  padding: 8px 16px;
   display: flex;
   align-items: center;
-  justify-content: space-between; 
-  margin: -12px auto; /* بدل 16px */
+  justify-content: space-between;
   gap: 10px;
   font-weight: 600;
   font-size: 16px;
-  color: #0F434B; 
+  color: #0f434b;
   box-sizing: border-box;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 }
 
 .section-label {
-  font-family: 'Tajawal', sans-serif;
+  font-family: "Tajawal", sans-serif;
   font-weight: 500;
-  font-style: normal; 
+  font-style: normal;
   font-size: 16px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #697B7E;
+  color: #697b7e;
   display: inline-block;
   margin-bottom: 8px;
 }
 
 .downpayment-input {
-  text-align: right; 
-  border: none;       
-  outline: none;     
-  padding: 4px 8px;   
-  font-size: 16px;    
+  text-align: right;
+  border: none;
+  outline: none;
+  padding: 4px 8px;
+  font-size: 16px;
   font-family: Tajawal;
   font-weight: 500;
   line-height: 100%;
   letter-spacing: 0%;
   vertical-align: bottom;
-  color: #0F434B;
-background-color: #FFFFFF;
+  color: #0f434b;
+  background-color: #ffffff;
   flex: 1;
 }
 
@@ -493,17 +480,17 @@ background-color: #FFFFFF;
   margin-top: 8px;
   padding: 8px 12px;
   font-size: 13px;
-  color: #DC2626;
+  color: #dc2626;
   font-weight: 500;
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
   border-radius: 6px;
-  border-left: 3px solid #DC2626;
+  border-left: 3px solid #dc2626;
 }
 
 .items-names {
-  margin: 20px 16px;
-  padding: 16px;
+  /* margin: 20px 16px;
+  padding: 16px; */
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -513,89 +500,86 @@ background-color: #FFFFFF;
 
 .items-list {
   display: flex;
-  flex-wrap: wrap;        
-  gap: 8px;                
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .item-name-label {
-  background-color: #FFFFFF;
-
-  padding: 8px 16px;                     
-  border-radius: 8px;                      
+  background-color: #ffffff;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
   font-size: 14px;
-  color: #021E27;                         
-  cursor: default; 
+  color: #021e27;
   direction: rtl;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   transition: all 0.2s ease;
 }
 
 .item-name-label.selected-item {
-  border: 2px solid #24ABC0; 
+  border: 2px solid #24abc0;
   box-shadow: 0px 4px 25px 0px #00000026;
-  background: #F0F9FF;
+  background: #f0f9ff;
 }
 
 .item-name-label:hover {
   transform: translateY(-2px);
   box-shadow: 0px 4px 25px 0px #00000026;
-  background: #F0F9FF;
+  background: #f0f9ff;
 }
 
 .product-label .section-label {
-  color: #697B7E;
+  color: #697b7e;
   font-weight: 500;
   font-size: 16px;
 }
 
 .installment-amount {
   width: 100%;
-  max-width: 370px; 
-  height: 55px; 
+  max-width: 345px;
+  height: 63px;
   border-radius: 12px;
-  padding: 8px 16px; 
+  padding: 8px 16px;
   display: flex;
   align-items: center;
-  justify-content: space-between; 
-  margin: 16px auto;
+  justify-content: space-between;
+  margin: 24px 0;
   gap: 10px;
   font-weight: 600;
   font-size: 16px;
-  color: #0F434B; 
+  color: #0f434b;
   box-sizing: border-box;
-  background-color: #FFFFFF;
-;
+  background-color: #ffffff;
 }
 
 .amountlabel {
-  font-family: 'Tajawal', sans-serif;
+  font-family: "Tajawal", sans-serif;
   font-weight: 500;
   font-style: normal;
   font-size: 16px;
   line-height: 100%;
   text-align: right;
-  color: #697B7E;
+  color: #697b7e;
   direction: rtl;
-  background-color: #FFFFFF;
-;
+  background-color: #ffffff;
 }
 
 .plans-label {
   font-family: Tajawal;
   font-weight: 500;
   font-size: 16px;
-  color: #697B7E;
+  color: #697b7e;
   margin-bottom: 8px;
   display: block;
 }
 
 .scrollable-template {
-  max-height: 500px; 
+  max-height: 500px;
   overflow-y: auto;
-  padding: 0 8px;
+  padding: 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 24px;
 }
 
 .scrollable-template::-webkit-scrollbar {
@@ -603,14 +587,15 @@ background-color: #FFFFFF;
 }
 
 .scrollable-template::-webkit-scrollbar-thumb {
-  background-color: #24ABC0;
+  background-color: #24abc0;
   border-radius: 3px;
 }
 
 .scrollable-plans {
-  max-height: 300px; 
+  max-height: 300px;
   overflow-y: auto;
-  padding-right: 8px; 
+  padding-right: 8px;
+  padding-top: 8px;
 }
 .installment-card.disabled {
   opacity: 0.5;
@@ -619,4 +604,5 @@ background-color: #FFFFFF;
 .amount {
   display: flex;
   align-items: center;
-  gap: 10px;           }
+  gap: 10px;
+}

@@ -11,7 +11,7 @@ import { NewPurchaseOrderComponent } from "../new-purchase-order/new-purchase-or
   standalone: true,
   imports: [ReactiveFormsModule, NgIf, NewPurchaseOrderComponent,UploadBankStatementComponent],
   templateUrl: './home-page.component.html',
-  styleUrls: ['./home-page.component.css']
+  styleUrls: ['./home-page.component.css'],
 })
 export class HomePageComponent implements OnInit {
 
@@ -58,7 +58,7 @@ export class HomePageComponent implements OnInit {
         console.error('Error fetching coupon:', err);
         this.customerStatus = null;
         this.couponCode = null;
-      }
+      },
     });
   }
 
@@ -88,6 +88,7 @@ export class HomePageComponent implements OnInit {
     navigator.clipboard.writeText(this.couponCode).then(() => {
       this.showToast('تم نسخ الكوبون');
     });
+    this.goToCoupon();
   }
 
   /** Toast */
@@ -110,7 +111,7 @@ export class HomePageComponent implements OnInit {
     `;
     document.body.appendChild(toast);
 
-    setTimeout(() => toast.style.transform = 'translateX(0)', 100);
+    setTimeout(() => (toast.style.transform = 'translateX(0)'), 100);
     setTimeout(() => {
       toast.style.transform = 'translateX(100%)';
       setTimeout(() => document.body.removeChild(toast), 300);

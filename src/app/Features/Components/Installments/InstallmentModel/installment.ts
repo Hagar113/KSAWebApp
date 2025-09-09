@@ -7,8 +7,10 @@ export interface Plan {
 
 export interface Item {
   itemName: string;
+  itemCode: string;
   minDownPayment: number;
-  InstallmentAmount: number;
+  maxDownPayment: number;
+  installmentAmount: number;
   downPayment?: number; // ⬅️ علشان تربطيه بالـ ngModel
   plans: Plan[];
 }
@@ -26,6 +28,7 @@ export interface SelectedChoice {
   itemName: string;
   plan: Plan;
   downPayment?: number;
+  installmentAmount: number;
 }
 
 export interface SelectedChoice {

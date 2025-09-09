@@ -64,7 +64,7 @@ export class InstallmentPlansComponent {
       this.loan.submitTransaction(submitModel).subscribe({
         next: (resp) => {
           this.router.navigate(['/SuccessRequest'], {
-            state: { transactionId: this.transactionId },
+            state: { transactionId: this.transactionId},
           });
         },
       });

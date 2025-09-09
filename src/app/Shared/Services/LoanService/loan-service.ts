@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../Environment/environment';
 import { Isubmitplans } from '../../Models/isubmitplans';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpInterceptorFn } from '@angular/common/http';
 import { ApiResponse } from '../../Models/api-response';
 import { IGetCustomerTrx } from './../../Models/iget-customer-trx';
 import { InstallmentPlans } from '../../Models/installment-plan';
 import { ISubmitWebTransaction } from '../../Models/isubmit-web-transaction';
+import { IRecalculateOptions } from '../../Models/i-recalculate-options';
 
 @Injectable({
   providedIn: 'root',
@@ -132,6 +133,13 @@ export class LoanService {
     );
   }
   //#endregion
+  //#region Calculate Options
+  reCalculateOptions(model: IRecalculateOptions) {
+    return this.http.post<ApiResponse<any>>(
+      `${environment.LoanUrl}/Transactions/CalculateItemOptions`,
+      model
+    );
+  }
 
   getPlans(merchant: number, price: number) {
     return this.http.post<ApiResponse<InstallmentPlans>>(
@@ -142,4 +150,5 @@ export class LoanService {
       }
     );
   }
+  //#endregion
 }
