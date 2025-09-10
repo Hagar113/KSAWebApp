@@ -67,7 +67,7 @@ export class ForgetPasswordComponent implements OnInit {
   onInputChange(): void {
     this.phoneNumber = this.phoneNumber.replace(/[^0-9]/g, '').slice(0, 9);
   }
-  goBack() {
+  onBack() {
     this.router.navigate(['/login']);
   }
   // ---------- Private Helpers ----------

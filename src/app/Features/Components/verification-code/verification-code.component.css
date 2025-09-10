@@ -183,7 +183,7 @@ button:disabled {
   position: fixed;
   bottom: 0;
   background-color: white;
-  width: 100%; /* أو 80% أو قيمة ثابتة مثل 300px */
+  width: 100%; 
   max-width: 400px;
   border-radius: 16px 16px 0 0;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
@@ -318,26 +318,181 @@ button:disabled {
 }
 
 
-.timer {
-  color: #000; /* أسود */
-  font-size: 16px;
-  font-weight: 500;
-  margin: 0;
-}
-.timer-text {
-  color: #000; /* أسود */
-  font-size: 16px;
-  font-weight: 500;
-  margin: 0 0 4px 0; /* مسافة صغيرة تحت */
-}
-
-.resend-otp p {
-  color: var(--CTA-Color, #24abc0);
-}
-
+/* التايمر */
 .resend-otp .timer-text {
-  color: #000;
+  font-size: 16px;
+  font-family: 'Tajawal';
+  font-weight: 500;
+  text-align: center;
+  color: #0F434B !important;
+  margin-bottom: 8px;
 }
-.timer-text {
-  color: #000 !important; /* أسود */
+
+.resend-otp .resend-text {
+  font-size: 14px;
+  text-align: center;
+  font-family: 'Tajawal';
+  color: #24ABC0; 
+}
+
+.resend-otp .resend-text.disabled {
+  color: #00ABC440;
+  cursor: not-allowed;
+}
+
+.resend-otp .resend-text.active {
+  color: #24ABC0;
+  cursor: pointer;
+}
+
+.resend-otp .tst {
+  color: #697B7E;
+}
+
+
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 1000;
+}
+
+/* Main popup container */
+.popup-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0 32px;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 393px;
+
+  background: #FBFBFB;
+  border-radius: 20px 20px 0 0;
+
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+/* Top handle bar */
+.popup-handle {
+  width: 66px;
+  height: 5px;
+  background: #697B7E;
+  border-radius: 100px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+/* Content container */
+.popup-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 24px;
+  gap: 24px;
+  width: 393px;
+  height: 202px;
+  overflow-y: scroll;
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Icon container */
+.popup-icon {
+  width: 122px;
+height: 122px;
+aspect-ratio: 1/1;
+}
+
+
+/* Text container */
+.popup-text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  width: 345px;
+  height: 52px;
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.popup-text-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 16px;
+  width: 345px;
+  height: 30px;
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Title styling */
+.popup-title {
+  align-self: stretch;
+  color: #3C3C3C;
+  text-align: center;
+
+  font-family: 'Tajawal', Arial, sans-serif;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 30px; /* 166.667% */
+  margin: 0; 
+}
+
+
+/* Message styling */
+.popup-message {
+  align-self: stretch;
+  color: var(--Text-color-2, #6B7280);
+text-align: center;
+font-family: "Helvetica Neue LT Arabic";
+font-size: 14px;
+font-style: normal;
+font-weight: 400;
+line-height: 160%; /* 22.4px */
+
+}
+
+/* Button styling */
+/* Button styling */
+.popup-button {
+display: flex;
+width: 345px;
+height: 51px;
+padding: 16px 0;
+justify-content: center;
+align-items: center;
+border-radius: 8px;
+background: #0FB0C0;
+}
+
+.popup-button:hover {
+  background: #0da0b0;
+}
+
+.popup-button:active {
+  background: #0b8a97;
 }

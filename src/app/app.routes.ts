@@ -40,7 +40,7 @@ export const routes: Routes = [
     path: '',
     component: LayoutComponent,
     children: [
-      { path: '', redirectTo: 'login', pathMatch: 'full' }, 
+      { path: '', redirectTo: 'Register', pathMatch: 'full' }, 
       { path: 'login', component:LoginComponent },
 
       { path: 'Register', component: RegisterComponent },

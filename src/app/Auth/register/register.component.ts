@@ -168,7 +168,9 @@ onDownloadApp(): void {
   private getFullMobile(): string {
     return '966' + this.phone?.value;
   }
-
+   onLogin(): void {
+    this.router.navigate(['/login']);
+  }
   // =================== Getters ===================
   get nationalId() {
     return this.form.get('nationalId');

@@ -40,7 +40,7 @@ export class VerificationCodeComponent implements OnInit, AfterViewInit {
 
   nationalId: any;
   showPopup = false;
-  popupType: 'nafath' | 'expired' = 'nafath';
+popupType: 'nafath' | 'expired' | 'wrong' = 'nafath';
   errorMessage = '';
   phoneNumber: string;
   flow: 'register' | 'forget' = 'register';
@@ -62,6 +62,7 @@ export class VerificationCodeComponent implements OnInit, AfterViewInit {
       this.phoneNumber = this.phone;
       this.nationalId = this.nid;
     }
+  this.startTimer();
 
     // if (!this.nationalId || !this.phoneNumber) {
     //   this.router.navigate(['/Register']);
@@ -122,11 +123,19 @@ verifyOtp() {
         });
       }
     },
-    error: (err) => {
-      this.showPopup = true;
-      this.popupType = 'expired';
-      this.errorMessage = err.error?.message || 'حدث خطأ أثناء التحقق';
-    },
+    error: (err) => {   
+      const msg = err.error?.message || 'حدث خطأ أثناء التحقق';
+
+      if (msg.includes('expired') || msg.includes('انتهت') || err.status === 410) {
+        this.showPopup = true;
+        this.popupType = 'expired';
+        this.errorMessage = 'تأكد من إدخال رمز التحقق قبل إنتهاء الوقت المحدد.';
+      } else {
+        this.showPopup = true;
+        this.popupType = 'wrong';
+        this.errorMessage = 'رمز التحقق غير صحيح، حاول مرة أخرى.';
+      }
+    }
   });
 }
 
@@ -141,6 +150,21 @@ formatTime(seconds: number): string {
   const s = seconds % 60;
   return `${m}:${s < 10 ? '0' + s : s}`;
 }
+startTimer() {
+  this.resendDisabled = true;
+  this.resendTimer = 120;
+
+  if (this.intervalId) clearInterval(this.intervalId);
+
+  this.intervalId = setInterval(() => {
+    this.resendTimer--;
+    if (this.resendTimer === 0) {
+      clearInterval(this.intervalId);
+      this.resendDisabled = false;
+    }
+  }, 1000);
+}
+
 
   reSendOtp() {
     if (this.resendDisabled) return;
