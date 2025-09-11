@@ -15,413 +15,405 @@
             overflow: hidden; 
         } */
 
-        .menu-container {
-            position: relative;
-            width: 393px;
-            height: 852px;
-            background: #FBFBFB;
-            border-radius: 20px;
-            /* display: flex; */
-            flex-direction: column;
-            overflow: hidden;
-            display: inline-flex;
-            /* height: 852px; */
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-                    }
+.menu-container {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  background: #fbfbfb;
+  border-radius: 20px;
+  /* display: flex; */
+  flex-direction: column;
+  overflow: hidden;
+  display: inline-flex;
+  /* height: 852px; */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 
+.header {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 48px 24px 24px;
+  gap: 8px;
+  width: 100%;
+  height: 104px;
+  background: #ffffff;
+  border-bottom: 1px solid #efefef;
+}
 
-            
+.header-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+}
 
+.header-title-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+}
 
-        .header {
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-end;
-            padding: 48px 24px 24px;
-            gap: 8px;
-            width: 100%;
-            height: 104px;
-            background: #FFFFFF;
-            border-bottom: 1px solid #EFEFEF;
-        }
+.download-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  gap: 10px;
+  width: 140px;
+  height: 32px;
+  background: #24abc0;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
 
-        .header-content {
-            display: flex;
-            flex-direction: row;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            height: 32px;
-        }
+.download-btn:hover {
+  background: #1e9ab0;
+  transform: translateY(-1px);
+}
 
-        .header-title-container {
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: center;
-            flex-grow: 1;
-        }
+.download-btn-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-        .download-btn {
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
-            gap: 10px;
-            width: 140px;
-            height: 32px;
-            background: #24ABC0;
-            border-radius: 100px;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
+.download-text {
+  font-family: "Tajawal";
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 17px;
+  color: #ffffff;
+}
 
-        .download-btn:hover {
-            background: #1e9ab0;
-            transform: translateY(-1px);
-        }
+.download-icon {
+  width: 18px;
+  height: 18px;
+  fill: #ffffff;
+}
 
-        .download-btn-content {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .download-text {
-            font-family: 'Tajawal';
-            font-weight: 700;
-            font-size: 12px;
-            line-height: 17px;
-            color: #FFFFFF;
-        }
-
-        .download-icon {
-            width: 18px;
-            height: 18px;
-            fill: #FFFFFF;
-        }
-
-        .main-title {
-            font-family: 'Tajawal';
-            font-weight: 700;
-            font-size: 24px;
-            line-height: 29px;
-            text-align: right;
-            color: #0F434B;
-        }
+.main-title {
+  font-family: "Tajawal";
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 29px;
+  text-align: right;
+  color: #0f434b;
+}
 
 .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px 24px 0px;
-    gap: 24px;
-    flex: 1;
-    overflow-y: auto; 
-    overflow-x: hidden; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 24px 0px;
+  gap: 24px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .content::-webkit-scrollbar {
-    width: 6px; 
-    display: block; 
+  width: 6px;
+  display: block;
 }
 
 .content::-webkit-scrollbar-track {
-    background: #f1f1f1; 
-    border-radius: 10px;
+  background: #f1f1f1;
+  border-radius: 10px;
 }
 
 .content::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 10px;
-    transition: background 0.3s ease;
+  background: #c1c1c1;
+  border-radius: 10px;
+  transition: background 0.3s ease;
 }
 
 .content::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
+  background: #a8a8a8;
 }
 
 .content {
-    scrollbar-width: thin;
-    scrollbar-color: #c1c1c1 #f1f1f1; 
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
 }
 
 .menu-container {
-    position: relative;
-    width: 393px;
-    height: 800px;
-    background: #FBFBFB;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden; 
+  position: relative;
+  width: 393px;
+  height: 800px;
+  background: #fbfbfb;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .content > *:last-child {
-    margin-bottom: 24px;
+  margin-bottom: 24px;
 }
 
 .content {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 .content::before {
-    content: '';
-    position: sticky;
-    top: 0;
-    height: 10px;
-    background: linear-gradient(to bottom, #FBFBFB, transparent);
-    z-index: 1;
-    pointer-events: none;
+  content: "";
+  position: sticky;
+  top: 0;
+  height: 10px;
+  background: linear-gradient(to bottom, #fbfbfb, transparent);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .content::after {
-    content: '';
-    position: sticky;
-    bottom: 0;
-    height: 10px;
-    background: linear-gradient(to top, #FBFBFB, transparent);
-    z-index: 1;
-    pointer-events: none;
+  content: "";
+  position: sticky;
+  bottom: 0;
+  height: 10px;
+  background: linear-gradient(to top, #fbfbfb, transparent);
+  z-index: 1;
+  pointer-events: none;
 }
 
-        .hero-card {
-            width: 100%;
-            height: 140px;
-            background: linear-gradient(135deg, #24ABC0 0%, #1e9ab0 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: flex-end;
-            padding: 16px;
-            position: relative;
-            overflow: hidden;
-        }
+.hero-card {
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(135deg, #24abc0 0%, #1e9ab0 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
 
-        .hero-content {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 16px;
-            width: 100%;
-            z-index: 2;
-        }
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  width: 100%;
+  z-index: 2;
+}
 
-        .hero-text {
-            font-family: 'Tajawal';
-            font-weight: 500;
-            font-size: 16px;
-            line-height: 140%;
-            text-align: right;
-            color: #FFFFFF;
-            max-width: 201px;
-        }
+.hero-text {
+  font-family: "Tajawal";
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 140%;
+  text-align: right;
+  color: #ffffff;
+  max-width: 201px;
+}
 
-        .hero-btn {
-            display: flex;
-            align-items: center;
-            padding: 8px 16px;
-            background: #FFFFFF;
-            box-shadow: 0px 0px 4px rgba(219, 219, 219, 0.25);
-            border-radius: 8px;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
+.hero-btn {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: #ffffff;
+  box-shadow: 0px 0px 4px rgba(219, 219, 219, 0.25);
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
 
-        .hero-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0px 2px 8px rgba(219, 219, 219, 0.4);
-        }
+.hero-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0px 2px 8px rgba(219, 219, 219, 0.4);
+}
 
-        .hero-btn-text {
-            font-family: 'Tajawal';
-            font-weight: 700;
-            font-size: 14px;
-            line-height: 17px;
-            color: #0F434B;
-        }
+.hero-btn-text {
+  font-family: "Tajawal";
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 17px;
+  color: #0f434b;
+}
 
-        .hero-illustration {
-            position: absolute;
-            left: 21px;
-            top: 48px;
-            width: 78px;
-            height: 73px;
-        }
+.hero-illustration {
+  position: absolute;
+  left: 21px;
+  top: 48px;
+  width: 78px;
+  height: 73px;
+}
 
-        .purchase-section {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 8px;
-            width: 100%;
-        }
+.purchase-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+}
 
-        .purchase-label {
-            font-family: 'Tajawal';
-            font-weight: 500;
-            font-size: 14px;
-            line-height: 18px;
-            color: #3C3C3C;
-        }
+.purchase-label {
+  font-family: "Tajawal";
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+  color: #3c3c3c;
+}
 
-        .purchase-input {
-            width: 100%;
-            height: 51px;
-            background: #FFFFFF;
-            border-radius: 8px;
-            border: none;
-            padding: 16px 20px;
-            font-family: 'Tajawal';
-            font-size: 16px;
-            color: #C1B9B9;
-            text-align: right;
-            position: relative;
-
-        }
+.purchase-input {
+  width: 100%;
+  height: 51px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: none;
+  padding: 16px 20px;
+  font-family: "Tajawal";
+  font-size: 16px;
+  color: #c1b9b9;
+  text-align: right;
+  position: relative;
+}
 .icon-wrapper {
-   position: absolute;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-            opacity: 0.6;
-            transition: opacity 0.3s ease;
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
 }
-        .copy-icon {
-            position: absolute;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-            opacity: 0.6;
-            transition: opacity 0.3s ease;
-        }
-
-        .copy-icon:hover {
-            opacity: 1;
-        }
-
-        .services-section {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 16px;
-            gap: 16px;
-            width: 100%;
-            background: #FFFFFF;
-            border-radius: 12px;
-        }
-
-        .services-title {
-            font-family: 'Tajawal';
-            font-weight: 500;
-            font-size: 18px;
-            line-height: 22px;
-            text-align: right;
-            color: #3C3C3C;
-            width: 100%;
-        }
-
-        .service-card {
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 10px;
-            gap: 7px;
-            width: 100%;
-            height: 96px;
-            background: rgba(36, 171, 192, 0.2);
-            border: 0.5px solid #D1D5DB;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .service-card:hover {
-            background: rgba(36, 171, 192, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .service-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .service-icon-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 4px;
-            width: 33px;
-            height: 33px;
-            background: rgba(0, 171, 196, 0.15);
-            border-radius: 20px;
-        }
-
-        .service-icon {
-            width: 23px;
-            height: 23px;
-            fill: #24ABC0;
-        }
-
-        .service-text {
-            font-family: 'Tajawal';
-            font-weight: 500;
-            font-size: 16px;
-            line-height: 19px;
-            text-align: center;
-            color: #0F434B;
-        }
-
-        .logout-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 16px 24px;
-    gap: 4px;
-    width: 100%;
-    height: 51px;
-    background: transparent;
-    cursor: pointer;
-    border: none;       
-    outline: none;      
+.copy-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
 }
 
-       
-        .logout-text {
-            font-family: 'Tajawal';
-            font-weight: 700;
-            font-size: 16px;
-            line-height: 19px;
-            color: #DB3939;
-        }
+.copy-icon:hover {
+  opacity: 1;
+}
 
-        .input-container {
-            position: relative;
-            width: 100%;
-              gap: 8px; 
+.services-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  gap: 16px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+}
 
-        }
+.services-title {
+  font-family: "Tajawal";
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 22px;
+  text-align: right;
+  color: #3c3c3c;
+  width: 100%;
+}
 
+.service-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  gap: 7px;
+  width: 100%;
+  height: 96px;
+  background: rgba(36, 171, 192, 0.2);
+  border: 0.5px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
 
-        .warning-container {
+.service-card:hover {
+  background: rgba(36, 171, 192, 0.3);
+  transform: translateY(-2px);
+}
+
+.service-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.service-icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+  width: 33px;
+  height: 33px;
+  background: rgba(0, 171, 196, 0.15);
+  border-radius: 20px;
+}
+
+.service-icon {
+  width: 23px;
+  height: 23px;
+  fill: #24abc0;
+}
+
+.service-text {
+  font-family: "Tajawal";
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+  text-align: center;
+  color: #0f434b;
+}
+
+.logout-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 24px;
+  gap: 4px;
+  width: 100%;
+  height: 51px;
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.logout-text {
+  font-family: "Tajawal";
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 19px;
+  color: #db3939;
+}
+
+.input-container {
+  position: relative;
+  width: 100%;
+  gap: 8px;
+}
+
+.warning-container {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -429,7 +421,7 @@
   gap: 10px;
   width: 345px;
   height: 64px;
-  background: #FFF8E9;
+  background: #fff8e9;
   border-radius: 12px;
   position: relative;
   box-sizing: border-box;
@@ -462,7 +454,7 @@
   gap: 10px;
   width: 106px;
   height: 32px;
-  background: #F25D19;
+  background: #f25d19;
   border-radius: 10px;
   border: none;
   cursor: pointer;
@@ -474,21 +466,21 @@
 }
 
 .button-text {
-  font-family: 'Tajawal';
+  font-family: "Tajawal";
   font-weight: 700;
   font-size: 14px;
   line-height: 150%;
-  color: #FFF;
+  color: #fff;
 }
 
 .warning-text {
   width: 170px;
-  font-family: 'Tajawal';
+  font-family: "Tajawal";
   font-weight: 500;
   font-size: 12px;
   line-height: 160%;
   text-align: right;
-  color: #E68C00;
+  color: #e68c00;
 }
 
 .info-icon {
@@ -497,16 +489,16 @@
 }
 
 .info-circle {
-  fill: #E68C00;
+  fill: #e68c00;
 }
 
 .info-dot {
-  fill: #FFFFFF;
+  fill: #ffffff;
 }
 
 .info-line {
-  fill: #FFFFFF;
-  stroke: #FFFFFF;
+  fill: #ffffff;
+  stroke: #ffffff;
   stroke-width: 1.5px;
 }
 .popup-overlay {
@@ -515,51 +507,54 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5);
-  display: none; 
-  align-items: flex-end; 
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: flex-end;
   justify-content: center;
   z-index: 1000;
-  overflow: hidden; 
+  overflow: hidden;
 }
 
 .success-container {
   animation: slideUp 0.3s ease-out;
-  overflow: hidden; 
+  overflow: hidden;
 }
 
 @keyframes slideUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
-
 .popup-overlay {
-  position: fixed;         
+  position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;            
-  height: 100vh;          
+  width: 100vw;
+  height: 100vh;
   background: rgba(0, 0, 0, 0.5);
-  display: flex;           
+  display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10000;          
-  overflow: hidden; 
+  z-index: 10000;
+  overflow: hidden;
 }
 
 .popup-overlay-end {
-  position: fixed;         
+  position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;            
-  height: 100vh;          
+  width: 100vw;
+  height: 100vh;
   background: rgba(0, 0, 0, 0.5);
-  display: flex;           
+  display: flex;
   align-items: end;
   justify-content: center;
-  z-index: 10000;          
-  overflow: hidden; 
+  z-index: 10000;
+  overflow: hidden;
 }
 
 .success-container {
@@ -567,14 +562,12 @@
   border-radius: 12px;
   padding: 20px;
   max-width: 400px;
-  width: 90%;              /* responsive */
+  width: 90%; /* responsive */
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   animation: popupScale 0.3s ease;
   text-align: center;
-  overflow: hidden; 
+  overflow: hidden;
 }
-
-
 
 @keyframes popupScale {
   from {
@@ -587,7 +580,8 @@
   }
 }
 
-.close-icon, .close-button {
+.close-icon,
+.close-button {
   cursor: pointer;
 }
 .main-container {
@@ -632,7 +626,7 @@
   gap: 10px;
   width: 120px;
   height: 35px;
-  background: #0FB0C0;
+  background: #0fb0c0;
   border-radius: 10px;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -647,8 +641,7 @@
   font-weight: 700;
   font-size: 14px;
   line-height: 150%;
-  color: #FFFFFF;
-  
+  color: #ffffff;
 }
 
 .text-frame {
@@ -667,96 +660,98 @@
   color: #444444;
 }
 
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #efefef;
+  /* padding: 48px 24px 24px; */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
+  direction: rtl;
+
+  flex-direction: row;
+}
+
+.download-btn {
+  background: #24abc0;
+  border-radius: 100px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  min-width: 160px;
+  justify-content: center;
+}
+
+.download-icon {
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 16l-6-6h4V4h4v6h4l-6 6zm-6 4h12v2H6v-2z'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+
+.back-btn {
+  background: #ffffff;
+  border: 1px solid #efefef;
+  border-radius: 100px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.back-icon {
+  width: 18px;
+  height: 18px;
+  background: #333333;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12l-4.58 4.59z'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+
+.page-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: #0f434b;
+  margin-top: 16px;
+  text-align: right;
+  line-height: 1;
+  margin: 0;
+  margin-left: 80px;
+}
+
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+*::-webkit-scrollbar {
+  width: 0; /* Chrome, Safari, Edge */
+  height: 0;
+  display: none;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
 
 
-         .header {
-            background: #FFFFFF;
-            border-bottom: 1px solid #EFEFEF;
-            /* padding: 48px 24px 24px; */
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 8px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            gap: 8px;
-            justify-content: space-between; 
-            gap: 12px;
-            direction: rtl;        
-
-            flex-direction: row; 
-        }
-
-        .download-btn {
-            background: #24ABC0;
-            border-radius: 100px;
-            padding: 8px 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: #FFFFFF;
-            font-weight: 700;
-            font-size: 14px;
-            border: none;
-            cursor: pointer;
-            min-width: 160px; 
-    justify-content: center; 
-        }
-
-        .download-icon {
-            width: 18px;
-            height: 18px;
-            background: #FFFFFF;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 16l-6-6h4V4h4v6h4l-6 6zm-6 4h12v2H6v-2z'/%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .back-btn {
-            background: #FFFFFF;
-            border: 1px solid #EFEFEF;
-            border-radius: 100px;
-            width: 34px;
-            height: 34px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .back-icon {
-            width: 18px;
-            height: 18px;
-            background: #333333;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12l-4.58 4.59z'/%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .page-title {
-            font-weight: 700;
-            font-size: 20px;
-            color: #0F434B;
-            margin-top: 16px;
-            text-align: right;
-            line-height: 1;          
-            margin: 0;        
-                margin-left: 80px; 
-  
-        }
-
-        * {
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* Internet Explorer 10+ */
-        }
-
-        *::-webkit-scrollbar {
-            width: 0; /* Chrome, Safari, Edge */
-            height: 0;
-            display: none;
-        }
-
-        html, body {
-            overflow-x: hidden; 
-        }

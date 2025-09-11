@@ -3,19 +3,22 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
-import { UploadBankStatementComponent } from "../upload-bank-statement/upload-bank-statement.component";
-import { NewPurchaseOrderComponent } from "../new-purchase-order/new-purchase-order.component";
+import { UploadBankStatementComponent } from '../upload-bank-statement/upload-bank-statement.component';
+import { NewPurchaseOrderComponent } from '../new-purchase-order/new-purchase-order.component';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [ReactiveFormsModule, NgIf, NewPurchaseOrderComponent,UploadBankStatementComponent],
+  imports: [
+    ReactiveFormsModule,
+    NgIf,
+    NewPurchaseOrderComponent,
+    UploadBankStatementComponent,
+  ],
   templateUrl: './home-page.component.html',
   styleUrls: ['./home-page.component.css'],
 })
 export class HomePageComponent implements OnInit {
-
-
   /** Data from API */
   couponCode: string | null = null;
   customerStatus: number | null = null;
@@ -32,7 +35,7 @@ export class HomePageComponent implements OnInit {
     private router: Router,
     private cdr: ChangeDetectorRef,
     private loanService: LoanService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.getCoupon();
@@ -43,7 +46,7 @@ export class HomePageComponent implements OnInit {
     this.loanService.getCoupon().subscribe({
       next: (res) => {
         if (res?.data) {
-          this.customerStatus = res.data.customerStatus;
+          this.customerStatus = 2; // res.data.customerStatus;
           this.customerName = res.data.customerName;
 
           if (this.customerStatus === 1) {
@@ -80,7 +83,7 @@ export class HomePageComponent implements OnInit {
       this.router.navigate(['/login']);
     }
   }
- goToCoupon() {
+  goToCoupon() {
     this.router.navigate(['/CouponApproval']);
   }
   /** Clipboard */
@@ -125,7 +128,6 @@ export class HomePageComponent implements OnInit {
   createNewPurchaseOrder() {
     this.showNewPurchaseOrderPopup = true;
     this.cdr.detectChanges();
-
   }
 
   onBack(): void {
@@ -136,9 +138,7 @@ export class HomePageComponent implements OnInit {
     this.router.navigate(['/HowToInstallment']);
   }
 
-  onDownloadApp(): void {
-
-  }
+  onDownloadApp(): void {}
 
   /** Documents Popup */
   completeDocs() {
@@ -155,5 +155,4 @@ export class HomePageComponent implements OnInit {
     this.showNewPurchaseOrderPopup = false;
     throw new Error('Method not implemented.');
   }
-
 }
