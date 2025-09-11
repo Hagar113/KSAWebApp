@@ -1,4 +1,4 @@
-* {
+/* * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -13,18 +13,27 @@
             align-items: center;
             min-height: 100vh;
             overflow: hidden; 
-        }
+        } */
 
         .menu-container {
             position: relative;
             width: 393px;
-            height: 800px;
+            height: 852px;
             background: #FBFBFB;
             border-radius: 20px;
-            display: flex;
+            /* display: flex; */
             flex-direction: column;
             overflow: hidden;
-        }
+            display: inline-flex;
+            /* height: 852px; */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+                    }
+
+
+            
+
 
         .header {
             box-sizing: border-box;
@@ -663,7 +672,7 @@
          .header {
             background: #FFFFFF;
             border-bottom: 1px solid #EFEFEF;
-            padding: 48px 24px 24px;
+            /* padding: 48px 24px 24px; */
             display: flex;
             flex-direction: column;
             align-items: flex-end;
@@ -675,7 +684,7 @@
             align-items: center;
             width: 100%;
             gap: 8px;
-            justify-content: flex-start;
+            justify-content: space-between; 
             gap: 12px;
             direction: rtl;        
 

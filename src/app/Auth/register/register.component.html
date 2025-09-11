@@ -2,24 +2,14 @@
 <html lang="ar" dir="rtl">
   <body>
     <div class="Registration">
-      <div class="Frame211">
-        <div class="Frame362">
-          <div class="Frame363">
-            <div class="Frame306 header-actions">
-              <div class="title">طلب تقسيط</div>
+      <div class="header-actions">
+        <div class="title">طلب تقسيط</div>
 
-              <button
-                class="download-btn"
-                type="button"
-                (click)="onDownloadApp()"
-              >
-                <img src="icons/download.svg" />
+        <button class="download-btn" type="button" (click)="onDownloadApp()">
+          <img src="icons/download.svg" />
 
-                <span>حمل التطبيق</span>
-              </button>
-            </div>
-          </div>
-        </div>
+          <span>حمل التطبيق</span>
+        </button>
       </div>
 
       <div class="Frame302">
@@ -154,6 +144,10 @@
             >
               <div class="submit-button-text">متابعة</div>
             </button>
+            <div class="signup-text">
+              تمتلك حساب؟
+              <a (click)="onLogin()" class="signup-link">تسجيل دخول</a>
+            </div>
           </div>
         </form>
       </div>
