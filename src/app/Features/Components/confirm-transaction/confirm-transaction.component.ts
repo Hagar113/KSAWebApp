@@ -106,18 +106,15 @@ export class ConfirmTransactionComponent implements OnInit {
 
   //#region API Integrations
   submit() {
-    let submitModel: Isubmitplans = {
-      transactionId: this.transactionId,
-      interestRate: 0,
-      monthlyPaid: 0,
-      months: 0,
-    };
-    this.loan.submitTransaction(submitModel).subscribe({
-      next: (response) => {
-        console.log(response);
-        this.router.navigate(['/ContractSignature']);
-      },
-    });
+    // let submitModel: Isubmitplans = {
+    //   transactionId: this.transactionId,
+    // };
+    // this.loan.submitTransaction(submitModel).subscribe({
+    //   next: (response) => {
+    //     console.log(response);
+    //     this.router.navigate(['/ContractSignature']);
+    //   },
+    // });
   }
   //#endregion
 }

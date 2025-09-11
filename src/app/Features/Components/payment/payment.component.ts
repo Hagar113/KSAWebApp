@@ -75,20 +75,17 @@ export class PaymentComponent implements OnInit {
 
   //#region API Integrations
   submit() {
-    let submitModel: Isubmitplans = {
-      transactionId: this.transactionId,
-      interestRate: 0,
-      monthlyPaid: 0,
-      months: 0,
-    };
-    this.loan.submitTransaction(submitModel).subscribe({
-      next: (response) => {
-        console.log(response);
-        if (this.selectedMethod) {
-          this.router.navigate(['/FinanceConfirmationCall']);
-        }
-      },
-    });
+    // let submitModel: Isubmitplans = {
+    //   transactionId: this.transactionId,
+    // };
+    // this.loan.submitTransaction(submitModel).subscribe({
+    //   next: (response) => {
+    //     console.log(response);
+    //     if (this.selectedMethod) {
+    //       this.router.navigate(['/FinanceConfirmationCall']);
+    //     }
+    //   },
+    // });
   }
   //#endregion
   //#endregion
