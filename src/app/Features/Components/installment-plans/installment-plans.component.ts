@@ -53,21 +53,21 @@ export class InstallmentPlansComponent {
   }
 
   nextStep() {
-    if (this.selectedPlan) {
-      // Submit Transaction Navigate To The Imda2
-      let submitModel: Isubmitplans = {
-        months: this.selectedPlan.months,
-        interestRate: this.selectedPlan.interestRate,
-        monthlyPaid: this.selectedPlan.monthlyPaid,
-        transactionId: this.transactionId,
-      };
-      this.loan.submitTransaction(submitModel).subscribe({
-        next: (resp) => {
-          this.router.navigate(['/SuccessRequest'], {
-            state: { transactionId: this.transactionId},
-          });
-        },
-      });
-    }
+    this.router.navigate(['/SuccessRequest'], {
+      state: { transactionId: this.transactionId },
+    });
+    // if (this.selectedPlan) {
+    //   // Submit Transaction Navigate To The Imda2
+    //   let submitModel: Isubmitplans = {
+    //     transactionId: this.transactionId,
+    //   };
+    //   this.loan.submitTransaction(submitModel).subscribe({
+    //     next: (resp) => {
+    //       this.router.navigate(['/SuccessRequest'], {
+    //         state: { transactionId: this.transactionId},
+    //       });
+    //     },
+    //   });
+    // }
   }
 }
