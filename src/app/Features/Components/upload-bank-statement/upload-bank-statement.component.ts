@@ -32,4 +32,8 @@ export class UploadBankStatementComponent {
     this.uploadImageUrl = '';
     this.closed.emit();
   }
+  uploadFile(){
+    // var formData = new FormData();
+    // formData.append()
+  }
 }

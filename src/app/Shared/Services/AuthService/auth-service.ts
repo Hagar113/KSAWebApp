@@ -100,8 +100,10 @@ export class AuthService {
     console.log(userPayload);
     if (userPayload) return userPayload['Name'];
   }
-  newLoanRequest() {
-    return this.http.post(`${this.baseUrl}/Customers/LoanForExistCustomer`, {});
+  newLoanRequest(amount: number) {
+    return this.http.post(`${this.baseUrl}/Customers/LoanForExistCustomer`, {
+      amount: amount,
+    });
   }
 
   saveIntoSession(key: string, value: string) {
@@ -116,38 +118,35 @@ export class AuthService {
     sessionStorage.clear();
   }
 
-existUserPin(nid: string, mobile: string) {
-  return this.http.post(`${this.baseUrl}/Users/ExistUserPIN`, {
-    nid,
-    mobileNumber: mobile
-  });
-}
-
-
-
-createPin(newPIN: string, confirmPIN: string, userId: number) {
-  return this.http.post<CreatePinResponse>(`${this.baseUrl}/Passwords/CreatePIN`, {
-    userID: userId, // 🟢 لازم تطابق الـ Swagger
-    pin: newPIN,
-    confirmPIN: confirmPIN
-  });
-}
-
-
-mobileAppLogin(mobile: string, pin: string) {
-  return this.http.post<ApiResponse<any>>(
-    `${this.baseUrl}/Authentication/MobileAppLogin`,
-    {
+  existUserPin(nid: string, mobile: string) {
+    return this.http.post(`${this.baseUrl}/Users/ExistUserPIN`, {
+      nid,
       mobileNumber: mobile,
-      pin: pin,
-    }
-  );
-}
+    });
+  }
 
+  createPin(newPIN: string, confirmPIN: string, userId: number) {
+    return this.http.post<CreatePinResponse>(
+      `${this.baseUrl}/Passwords/CreatePIN`,
+      {
+        userID: userId, // 🟢 لازم تطابق الـ Swagger
+        pin: newPIN,
+        confirmPIN: confirmPIN,
+      }
+    );
+  }
 
+  mobileAppLogin(mobile: string, pin: string) {
+    return this.http.post<ApiResponse<any>>(
+      `${this.baseUrl}/Authentication/MobileAppLogin`,
+      {
+        mobileNumber: mobile,
+        pin: pin,
+      }
+    );
+  }
 
-
-    SendOtpForChangePIN(mobile: string) {
+  SendOtpForChangePIN(mobile: string) {
     return this.http.post<ApiResponse<OtpData>>(
       `${this.baseUrl}/Otps/CreateSendOtp`,
       {
@@ -158,18 +157,24 @@ mobileAppLogin(mobile: string, pin: string) {
     );
   }
 
-resetPin(payload: {
-  mobileNumber: string;
-  otpCode: string;
-  newPIN: string;
-  confirmNewPIN: string;
-}) {
-  return this.http.post<ResetPinResponse>(
-    `${this.baseUrl}/Passwords/ResetPIN`,
-    payload
-  );
-}
+  resetPin(payload: {
+    mobileNumber: string;
+    otpCode: string;
+    newPIN: string;
+    confirmNewPIN: string;
+  }) {
+    return this.http.post<ResetPinResponse>(
+      `${this.baseUrl}/Passwords/ResetPIN`,
+      payload
+    );
+  }
 
-
-
+  //#region Upload Documents
+  uploadDocuments(model: any) {
+    return this.http.post<ApiResponse<any>>(
+      `${this.baseUrl}/Customers/UploadCustomerDocument`,
+      model
+    );
+  }
+  //#endregion
 }

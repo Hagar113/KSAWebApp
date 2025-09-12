@@ -78,7 +78,7 @@ export class CouponApprovalComponent implements OnInit {
         this.handleCouponResponse(res);
       },
       error: () => {
-        this.auth.newLoanRequest().subscribe({
+        this.auth.newLoanRequest(10000).subscribe({
           next: () => {
             this.loan.getCoupon().subscribe({
               next: (res) => {

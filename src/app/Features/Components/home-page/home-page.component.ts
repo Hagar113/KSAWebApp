@@ -46,7 +46,7 @@ export class HomePageComponent implements OnInit {
     this.loanService.getCoupon().subscribe({
       next: (res) => {
         if (res?.data) {
-          this.customerStatus = 2; // res.data.customerStatus;
+          this.customerStatus = 2;//res.data.customerStatus;
           this.customerName = res.data.customerName;
 
           if (this.customerStatus === 1) {

@@ -51,7 +51,7 @@ export class MenuComponent implements OnInit {
     console.log(this.newLoanActive);
     if (this.newLoanActive) {
       this.newLoanActive = false;
-      this.auth.newLoanRequest().subscribe({
+      this.auth.newLoanRequest(1000).subscribe({
         next: (Response) => {
           this.router.navigate(['/CouponApproval']);
         },
