@@ -91,7 +91,10 @@
                     alt=""
                   />
                 </div>
-                <div class="price">{{ item.amount }} SAR</div>
+                <div class="price">
+                  <img src="icons/vector.svg" alt="" />
+                  {{ item.amount }}
+                </div>
               </div>
 
               <div class="divider"></div>
@@ -137,11 +140,14 @@
                 *ngFor="let transaction of purchases"
                 (click)="selectedTransaction = transaction"
               >
-                <h2>Iphone 15Pro</h2>
+                <h2>{{ transaction.itemName }}</h2>
                 <div class="logo">
                   <img [src]="transaction.logoPath" alt="" />
                 </div>
-                <p>{{ transaction.totalAmount }} SAR</p>
+                <p>
+                  <img src="icons/vector.svg" alt="" />
+                  {{ transaction.totalAmount }}
+                </p>
               </div>
 
               <button

@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { UploadBankStatementComponent } from '../upload-bank-statement/upload-bank-statement.component';
 import { NewPurchaseOrderComponent } from '../new-purchase-order/new-purchase-order.component';
+import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
 
 @Component({
   selector: 'app-home-page',
@@ -34,7 +35,8 @@ export class HomePageComponent implements OnInit {
   constructor(
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private loanService: LoanService
+    private loanService: LoanService,
+    private auth: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -46,7 +48,7 @@ export class HomePageComponent implements OnInit {
     this.loanService.getCoupon().subscribe({
       next: (res) => {
         if (res?.data) {
-          this.customerStatus = 2;//res.data.customerStatus;
+          this.customerStatus = res.data.customerStatus;
           this.customerName = res.data.customerName;
 
           if (this.customerStatus === 1) {
@@ -127,6 +129,11 @@ export class HomePageComponent implements OnInit {
 
   createNewPurchaseOrder() {
     this.showNewPurchaseOrderPopup = true;
+    this.auth.newLoanRequest(1000).subscribe({
+      next: (res) => {
+        console.log(res);
+      },
+    });
     this.cdr.detectChanges();
   }
 

@@ -3,7 +3,10 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SelectedChoice } from '../Installments/InstallmentModel/installment';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
-import { Isubmitplans } from '../../../Shared/Models/isubmitplans';
+import {
+  Isubmitplans,
+  SelectedPlan,
+} from '../../../Shared/Models/isubmitplans';
 
 @Component({
   selector: 'app-payment',
@@ -75,6 +78,25 @@ export class PaymentComponent implements OnInit {
 
   //#region API Integrations
   submit() {
+    console.log(this.choicedPlans);
+    this.router.navigate(['/FinanceConfirmationCall'], {
+      state: {
+        transactionId: this.transactionId,
+      },
+    });
+    let submitModel: Isubmitplans = {
+      transactionId: this.transactionId,
+      plans: this.choicedPlans.map(
+        (x): SelectedPlan => ({
+          downPayment: x.downPayment ?? 0,
+          months: x.plan.months,
+          itemCode: x.itemCode,
+        })
+      ),
+    };
+
+    console.log(submitModel);
+
     // let submitModel: Isubmitplans = {
     //   transactionId: this.transactionId,
     // };

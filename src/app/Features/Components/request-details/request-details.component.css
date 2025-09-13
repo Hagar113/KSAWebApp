@@ -344,3 +344,61 @@ body {
   background: #24abc0; /* اختياري: أخضر غامق */
   color: white;
 }
+
+.detail-items {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+  align-items: start;
+}
+
+.detail-items .deposit-items {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.detail-items .deposit-items::-webkit-scrollbar {
+  display: none;
+}
+
+.detail-items .deposit-items .deposit-item {
+  height: 40px;
+  padding: 8px;
+  gap: 12px;
+  text-align: center;
+  vertical-align: middle;
+  border-radius: 10px;
+  border: 1px solid rgba(2, 30, 39, 0.08);
+  background: #fff;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.early-settlement button {
+  width: 337px;
+  height: 45px;
+  padding: 16px 16px 16px 24px;
+  gap: 16px;
+  border-radius: 8px;
+  background: #24abc0;
+  color: #fff;
+  text-align: center;
+  font-feature-settings: "liga" off, "clig" off;
+  font-family: "Tajawal";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 140%; /* 19.6px */
+  vertical-align: middle;
+  border: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

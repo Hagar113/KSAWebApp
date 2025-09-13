@@ -118,13 +118,66 @@
   gap: 8px;
   display: inline-flex;
 }
+
 .Frame421 {
-  align-self: stretch;
-  justify-content: flex-end;
-  align-items: flex-start;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
   gap: 8px;
-  display: inline-flex;
 }
+
+.Frame421 .deposit-items {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.Frame421 .deposit-items::-webkit-scrollbar {
+  display: none;
+}
+
+.Frame421 .deposit-items .deposit-item {
+  height: 40px;
+  padding: 8px;
+  gap: 12px;
+  text-align: center;
+  vertical-align: middle;
+  border-radius: 10px;
+  border: 1px solid rgba(2, 30, 39, 0.08);
+  background: #fff;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .Frame421 .deposit-items {
+    cursor: grab;
+    user-select: none;
+  }
+
+  .Frame421 .deposit-items.dragging {
+    cursor: grabbing;
+  }
+
+  .Frame421 .deposit-items .deposit-item {
+    pointer-events: none;
+  }
+
+  .Frame421 .deposit-items:not(.dragging) .deposit-item {
+    pointer-events: auto;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .Frame421 .deposit-items {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 .AirpodsPro {
   color: #0f434b;
   font-size: 16px;

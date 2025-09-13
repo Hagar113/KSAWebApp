@@ -1,23 +1,31 @@
 import { Component, OnDestroy } from '@angular/core';
+import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-contract-signature',
   templateUrl: './contract-signature.component.html',
-  styleUrls: ['./contract-signature.component.css']
+  styleUrls: ['./contract-signature.component.css'],
 })
 export class ContractSignatureComponent implements OnDestroy {
   showNafathPopup = false;
   showSuccessPopup = false;
   nafathTimer = 5;
+  transactionId!: number;
   private timerInterval: any;
 
+  constructor(private loan: LoanService, private router: Router) {
+    const navigation = this.router.getCurrentNavigation();
+    const transaction = navigation?.extras?.state?.['transactionId'];
+    this.transactionId = transaction;
+  }
+
   handleAccept() {
-    this.showNafathPopup = true;
-    this.startNafathTimer();
+    this.signContract(true);
   }
 
   handleReject() {
-    alert('تم رفض عقد التمويل');
+    this.signContract(false);
   }
 
   closePopup() {
@@ -42,6 +50,9 @@ export class ContractSignatureComponent implements OnDestroy {
         clearInterval(this.timerInterval);
         this.showNafathPopup = false;
         this.showSuccessPopup = true;
+        setTimeout(() => {
+          this.activateTransaction();
+        }, 1000);
       }
     }, 1000);
   }
@@ -54,5 +65,29 @@ export class ContractSignatureComponent implements OnDestroy {
     if (this.timerInterval) {
       clearInterval(this.timerInterval);
     }
+  }
+
+  signContract(sign: boolean) {
+    this.loan.signContract(this.transactionId, sign).subscribe({
+      next: (resp) => {
+        if (sign) {
+          this.showNafathPopup = true;
+          this.startNafathTimer();
+        } else {
+          this.router.navigate(['/HomePage']);
+        }
+      },
+    });
+  }
+
+  activateTransaction() {
+    this.loan.activateTransaction(this.transactionId).subscribe({
+      next: (resp) => {
+        console.log(resp);
+        this.router.navigate(['/PurchaseAndPickupSuccess'], {
+          state: { data: resp.data },
+        });
+      },
+    });
   }
 }

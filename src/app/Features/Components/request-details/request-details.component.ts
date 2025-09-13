@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
+import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
 
 @Component({
   selector: 'app-request-details',
@@ -38,7 +39,8 @@ export class RequestDetailsComponent implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private loan: LoanService
+    private loan: LoanService,
+    private auth: AuthService
   ) {
     this.route.queryParams.subscribe((params) => {
       console.log(params['id']);
@@ -112,5 +114,15 @@ export class RequestDetailsComponent implements OnInit {
       });
     }
     console.log(deposit);
+  }
+
+  earlyPayment() {
+    if (this.transactionId) {
+      this.auth.saveIntoSession('PaymentType', 'earyl');
+      this.auth.saveIntoSession('PaymentId', this.transactionId.toString());
+      this.router.navigate(['/InstallmentPayment'], {
+        state: { transaction: { id: this.transactionId } },
+      });
+    }
   }
 }

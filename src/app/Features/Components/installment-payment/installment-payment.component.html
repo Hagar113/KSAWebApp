@@ -74,17 +74,16 @@
 
         <div class="Frame422">
           <div class="Sar">
-            {{ price - couponamount | number : "1.2-2" }} SAR
+            <img src="icons/vector.svg" alt="" />
+            {{ price - couponamount | number : "1.2-2" }}
           </div>
           <div class="amount">المبلغ المطلوب</div>
         </div>
       </div>
       <div class="Frame333" *ngIf="installment && !source">
-        <div class="Frame424"></div>
-
-        <!-- <div class="Frame437">
+        <div class="Frame437">
           <img
-            [src]="installment.imageUrl"
+            [src]="installment.logoPath"
             alt="{{ installment.productName }}"
             style="
               width: 70px;
@@ -93,12 +92,18 @@
               border-radius: 8px;
             "
           />
-        </div> -->
+        </div>
+        <div class="Frame424"></div>
 
         <div class="Frame421">
-          <div class="AirpodsPro">{{ installment.productName }}</div>
           <div class="prudact">اسم المنتج</div>
+          <div class="deposit-items">
+            <div class="deposit-item" *ngFor="let item of installment.items">
+              {{ item.itemName }}
+            </div>
+          </div>
         </div>
+        <div class="Frame424"></div>
 
         <div class="Frame432" *ngIf="depositDetails">
           <div class="hh102024">
@@ -114,10 +119,13 @@
           <div class="hhgfs">تاريخ القسط المدفوع</div>
         </div>
 
-        <div class="Frame427"></div>
+        <div class="Frame427" *ngIf="depositDetails"></div>
 
         <div class="Frame422">
-          <div class="Sar">{{ amount | number : "1.2-2" }} SAR</div>
+          <div class="Sar">
+            <img src="icons/vector.svg" alt="" />
+            {{ amount | number : "1.2-2" }}
+          </div>
           <div class="amount">المبلغ المطلوب</div>
         </div>
       </div>

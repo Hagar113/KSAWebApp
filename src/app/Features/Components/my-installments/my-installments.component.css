@@ -208,7 +208,7 @@ body {
 }
 
 .product-name {
-  /* width: 78px; */
+  width: 78px;
   color: #0f434b;
   font-size: 15px;
   font-family: Tajawal;
@@ -381,6 +381,7 @@ body {
   font-style: normal;
   font-weight: 500;
   line-height: normal;
+  width: 79px;
 }
 
 .transaction-container p {
