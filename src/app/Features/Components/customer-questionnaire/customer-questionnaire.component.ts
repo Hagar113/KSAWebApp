@@ -2,9 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
 import { CommonModule } from '@angular/common';
-import {Question} from '../../../Shared/Models/question';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {QuestionService} from '../../../Shared/Services/QuestionService/question.service';
+import { Question } from '../../../Shared/Models/question';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { QuestionService } from '../../../Shared/Services/QuestionService/question.service';
 
 type PopupType = 'nafath' | 'expired' | null;
 
@@ -12,10 +17,9 @@ type PopupType = 'nafath' | 'expired' | null;
   selector: 'app-customer-questionnaire',
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './customer-questionnaire.component.html',
-  styleUrls: ['./customer-questionnaire.component.css']
+  styleUrls: ['./customer-questionnaire.component.css'],
 })
 export class CustomerQuestionnaireComponent implements OnInit {
-
   // -------------------------
   // Properties
   // -------------------------
@@ -27,7 +31,7 @@ export class CustomerQuestionnaireComponent implements OnInit {
   nationalId = '';
   source: string | null = null;
   allQuestions: Question[] = [];
-  categories: { id: number, name: string }[] = [];
+  categories: { id: number; name: string }[] = [];
   activeCategoryId = 1;
   form: FormGroup;
   submittedAnswers: any[] = [];
@@ -37,7 +41,8 @@ export class CustomerQuestionnaireComponent implements OnInit {
   // -------------------------
   constructor(
     private auth: AuthService,
-    private router: Router,private fb: FormBuilder,
+    private router: Router,
+    private fb: FormBuilder,
     private questionsService: QuestionService
   ) {
     this.form = this.fb.group({});
@@ -49,29 +54,37 @@ export class CustomerQuestionnaireComponent implements OnInit {
   ngOnInit(): void {
     this.loadSessionData();
     this.questionsService.getQuestions().subscribe({
-      next: (qs) => {
-        this.allQuestions = qs.sort((a, b) => a.displayOrder - b.displayOrder);
+      next: (qs: any) => {
+        this.allQuestions = qs.data.sort(
+          (a: any, b: any) => a.displayOrder - b.displayOrder
+        );
 
         // extract categories
-        this.categories = [...new Map(
-          this.allQuestions.map(q => [q.questionCategoryID, { id: q.questionCategoryID, name: q.questionCategory }])
-        ).values()];
+        this.categories = [
+          ...new Map(
+            this.allQuestions.map((q) => [
+              q.questionCategoryID,
+              { id: q.questionCategoryID, name: q.questionCategory },
+            ])
+          ).values(),
+        ];
 
         this.buildForm();
       },
       error: (err) => {
         alert(err.message);
-      }
-
+      },
     });
   }
   get currentQuestions(): Question[] {
-    return this.allQuestions.filter(q => q.questionCategoryID === this.activeCategoryId);
+    return this.allQuestions.filter(
+      (q) => q.questionCategoryID === this.activeCategoryId
+    );
   }
 
   buildForm() {
     const group: any = {};
-    this.allQuestions.forEach(q => {
+    this.allQuestions.forEach((q) => {
       const validators = [];
       if (q.isRequired) validators.push(Validators.required);
 
@@ -86,7 +99,9 @@ export class CustomerQuestionnaireComponent implements OnInit {
   }
   onNext() {
     // move to next category
-    const currentIndex = this.categories.findIndex(c => c.id === this.activeCategoryId);
+    const currentIndex = this.categories.findIndex(
+      (c) => c.id === this.activeCategoryId
+    );
     if (currentIndex < this.categories.length - 1) {
       this.activeCategoryId = this.categories[currentIndex + 1].id;
     } else {
@@ -97,31 +112,29 @@ export class CustomerQuestionnaireComponent implements OnInit {
   onSubmit() {
     if (!this.form.valid) {
       this.form.markAllAsTouched();
-      alert("Form is not valid!")
+      alert('Form is not valid!');
       return;
     }
-    const answers = this.allQuestions.map(q => ({
+    const answers = this.allQuestions.map((q) => ({
       questionId: q.questionId,
-      answerValue: this.form.get(q.questionId.toString())?.value
+      answerValue: this.form.get(q.questionId.toString())?.value,
     }));
 
     const payload = {
       mobileNumber: this.phoneNumber,
       nationalId: this.nationalId,
-      answers
+      answers,
     };
 
     this.questionsService.submitAnswers(payload).subscribe({
       next: (res) => {
-        if(res.isSuccess)
-          this.openPopup('nafath');
+        if (res.isSuccess) this.openPopup('nafath');
         alert(res.message);
       },
       error: (err) => {
-        console.log(err)
+        console.log(err);
         alert(err.message);
-      }
-
+      },
     });
   }
 
@@ -136,73 +149,73 @@ export class CustomerQuestionnaireComponent implements OnInit {
   }
 
   /** Show popup by type */
-openPopup(type: PopupType): void {
-  this.popupType = type;
-  this.showPopup = true;
+  openPopup(type: PopupType): void {
+    this.popupType = type;
+    this.showPopup = true;
 
-  if (type === 'nafath') {
-    this.startTimer();
+    if (type === 'nafath') {
+      this.startTimer();
 
-    setTimeout(() => {
-      this.nafathVerified();
-    }, 5000);
+      setTimeout(() => {
+        this.nafathVerified();
+      }, 5000);
+    }
   }
-}
-
 
   /** Handle Nafath verification */
-nafathVerified(): void {
-  console.log('Source:', this.source);
+  nafathVerified(): void {
+    console.log('Source:', this.source);
 
-  this.auth.evaluateCustomer(this.phoneNumber, 1, this.nationalId).subscribe({
-    next: (resp) => {
-      this.auth.storeToken(resp.data.token);
+    this.auth.evaluateCustomer(this.phoneNumber, 1, this.nationalId).subscribe({
+      next: (resp) => {
+        this.auth.storeToken(resp.data.token);
 
-      this.router.navigate(['/CreatePassword']);
-      this.showPopup = false;
+        this.router.navigate(['/CreatePassword']);
+        this.showPopup = false;
 
-      console.log('Evaluate response:', resp);
-    },
-    error: (err) => {
-      console.error('Evaluation error:', err);
+        console.log('Evaluate response:', resp);
+      },
+      error: (err) => {
+        console.error('Evaluation error:', err);
 
-      this.openPopup('expired');
-      this.errorMessage = err.error?.message || 'حصل خطأ أثناء التحقق';
-    }
-  });
-}
+        this.openPopup('expired');
+        this.errorMessage = err.error?.message || 'حصل خطأ أثناء التحقق';
+      },
+    });
+  }
 
-resendTimer = 120;
-resendDisabled = true;
-intervalId: any;
-startTimer() {
-  this.resendDisabled = true;
-  this.resendTimer = 120;
+  resendTimer = 120;
+  resendDisabled = true;
+  intervalId: any;
+  startTimer() {
+    this.resendDisabled = true;
+    this.resendTimer = 120;
 
-  this.intervalId = setInterval(() => {
-    this.resendTimer--;
-    if (this.resendTimer === 0) {
-      clearInterval(this.intervalId);
-      this.resendDisabled = false;
-    }
-  }, 1000);
-}
+    this.intervalId = setInterval(() => {
+      this.resendTimer--;
+      if (this.resendTimer === 0) {
+        clearInterval(this.intervalId);
+        this.resendDisabled = false;
+      }
+    }, 1000);
+  }
 
-formatTime(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-  return `${m}:${s < 10 ? '0' + s : s}`;
-}
+  formatTime(seconds: number): string {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${s < 10 ? '0' + s : s}`;
+  }
   openNafathApp() {
-  console.log('فتح تطبيق نفاذ');
-}
+    console.log('فتح تطبيق نفاذ');
+  }
   onBack() {
     //add functionality for going back
   }
 
-
-  checkSubmitBtnDisabled():boolean {
-    const currentIndex = this.categories.findIndex(c => c.id === this.activeCategoryId);
+  checkSubmitBtnDisabled(): boolean {
+    const currentIndex = this.categories.findIndex(
+      (c) => c.id === this.activeCategoryId
+    );
     return !this.form.valid && currentIndex == this.categories.length - 1;
   }
 }

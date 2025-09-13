@@ -129,7 +129,7 @@ export class AuthService {
     return this.http.post<CreatePinResponse>(
       `${this.baseUrl}/Passwords/CreatePIN`,
       {
-        userID: userId, // 🟢 لازم تطابق الـ Swagger
+        userID: userId, 
         pin: newPIN,
         confirmPIN: confirmPIN,
       }

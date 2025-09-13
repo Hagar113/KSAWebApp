@@ -91,7 +91,7 @@ export class MyInstallmentsComponent {
 
           return {
             ...item,
-            productName: item.product?.name ?? 'iPhone 15Pro', // fallback if product is missing
+            productName: item.productName ?? 'iPhone 15Pro', // fallback if product is missing
             leftDays: leftDays,
             selected: false,
           };

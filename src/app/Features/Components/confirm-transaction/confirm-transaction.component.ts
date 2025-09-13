@@ -2,7 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SelectedChoice } from '../Installments/InstallmentModel/installment';
 import { CommonModule } from '@angular/common';
-import { Isubmitplans } from '../../../Shared/Models/isubmitplans';
+import {
+  Isubmitplans,
+  SelectedPlan,
+} from '../../../Shared/Models/isubmitplans';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 
 @Component({
@@ -71,8 +74,7 @@ export class ConfirmTransactionComponent implements OnInit {
         },
       });
     } else {
-      this.router.navigate(['/ContractSignature']);
-      // this.submit();
+      this.submit();
     }
   }
 
@@ -106,15 +108,30 @@ export class ConfirmTransactionComponent implements OnInit {
 
   //#region API Integrations
   submit() {
-    // let submitModel: Isubmitplans = {
-    //   transactionId: this.transactionId,
-    // };
-    // this.loan.submitTransaction(submitModel).subscribe({
-    //   next: (response) => {
-    //     console.log(response);
-    //     this.router.navigate(['/ContractSignature']);
-    //   },
-    // });
+    console.log(this.choicedPlans);
+
+    let submitModel: Isubmitplans = {
+      transactionId: this.transactionId,
+      plans: this.choicedPlans.map(
+        (x): SelectedPlan => ({
+          downPayment: x.downPayment ?? 0,
+          months: x.plan.months,
+          itemCode: x.itemCode,
+        })
+      ),
+    };
+
+    console.log(submitModel);
+    this.loan.submitTransaction(submitModel).subscribe({
+      next: (response) => {
+        console.log(response);
+        this.router.navigate(['/FinanceConfirmationCall'], {
+          state: {
+            transactionId: this.transactionId,
+          },
+        });
+      },
+    });
   }
   //#endregion
 }

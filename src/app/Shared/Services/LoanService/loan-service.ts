@@ -42,6 +42,17 @@ export class LoanService {
       model
     );
   }
+
+  // Contract Signture
+  signContract(transactionId: number, sign: boolean) {
+    return this.http.post<ApiResponse<any>>(
+      `${this.baseUrl}/Transactions/SignContract`,
+      {
+        transactionId: transactionId,
+        sign: sign,
+      }
+    );
+  }
   // Activate Transaction
   activateTransaction(transactionId: number) {
     return this.http.post<ApiResponse<any>>(
