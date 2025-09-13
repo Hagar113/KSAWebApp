@@ -14,7 +14,7 @@ export const authenticationInterceptor: HttpInterceptorFn = (req, next) => {
     authReq = req.clone({
       setHeaders: {
         Authorization: `Bearer ${authToken}`,
-        'Content-Type': 'application/json',
+        // 'Content-Type': 'application/json',
       },
     });
   }

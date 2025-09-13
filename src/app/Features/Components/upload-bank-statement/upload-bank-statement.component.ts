@@ -6,17 +6,16 @@ import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
   selector: 'app-upload-bank-statement',
   standalone: true,
   templateUrl: './upload-bank-statement.component.html',
-  styleUrl: './upload-bank-statement.component.css'
+  styleUrl: './upload-bank-statement.component.css',
 })
 export class UploadBankStatementComponent {
   uploadImageUrl: string = '';
   bankStatementUploaded: boolean = false;
   selectedFile: File | null = null;
-  
+
   @Output() closed = new EventEmitter<void>();
-  @Output() uploaded = new EventEmitter<void>(); 
-  constructor(private http: HttpClient,    private auth: AuthService
-) {}
+  @Output() uploaded = new EventEmitter<void>();
+  constructor(private http: HttpClient, private auth: AuthService) {}
 
   onFileSelected(event: Event): void {
     this.bankStatementUploaded = false;
@@ -32,11 +31,11 @@ export class UploadBankStatementComponent {
     }
   }
 
-   uploadFile() {
+  uploadFile() {
     if (!this.selectedFile) return;
 
     const formData = new FormData();
-    formData.append('file', this.selectedFile);
+    formData.append('File', this.selectedFile, this.selectedFile.name);
 
     this.auth.uploadDocuments(formData).subscribe({
       next: (res) => {

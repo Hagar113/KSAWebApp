@@ -129,7 +129,7 @@ export class AuthService {
     return this.http.post<CreatePinResponse>(
       `${this.baseUrl}/Passwords/CreatePIN`,
       {
-        userID: userId, 
+        userID: userId,
         pin: newPIN,
         confirmPIN: confirmPIN,
       }
@@ -170,7 +170,7 @@ export class AuthService {
   }
 
   //#region Upload Documents
-  uploadDocuments(model: any) {
+  uploadDocuments(model: FormData) {
     return this.http.post<ApiResponse<any>>(
       `${this.baseUrl}/Customers/UploadCustomerDocument`,
       model
