@@ -44,28 +44,29 @@ export class HomePageComponent implements OnInit {
   }
 
   /** Fetch Coupon from API */
-  private getCoupon(): void {
-    this.loanService.getCoupon().subscribe({
-      next: (res) => {
-        if (res?.data) {
-          this.customerStatus = res.data.customerStatus;
-          this.customerName = res.data.customerName;
+ getCoupon(): void {
+  this.loanService.getCoupon().subscribe({
+    next: (res) => {
+      if (res?.data) {
+        this.customerStatus = res.data.customerStatus; 
+        this.customerName = res.data.customerName;
 
-          if (this.customerStatus === 1) {
-            this.couponCode = res.data.couponCode;
-          } else {
-            this.couponCode = null;
-          }
+        if (this.customerStatus === 1) {
+          this.couponCode = res.data.couponCode;
+        } else {
+          this.couponCode = null;
         }
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        console.error('Error fetching coupon:', err);
-        this.customerStatus = null;
-        this.couponCode = null;
-      },
-    });
-  }
+      }
+      this.cdr.detectChanges();
+    },
+    error: (err) => {
+      console.error('Error fetching coupon:', err);
+      this.customerStatus = null;
+      this.couponCode = null;
+    },
+  });
+}
+
 
   /** Navigation / Actions */
   handleServiceClick(service: string) {
@@ -153,13 +154,16 @@ export class HomePageComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
-  onUploadBankStatementPopupClosed() {
-    this.showUploadBankStatementPopup = false;
-    this.cdr.detectChanges();
-  }
+onUploadBankStatementPopupClosed() {
+  this.showUploadBankStatementPopup = false;
+
+  this.getCoupon();
+
+  this.cdr.detectChanges();
+}
 
   onNewPuschaseOrderPopupClosed() {
     this.showNewPurchaseOrderPopup = false;
-    throw new Error('Method not implemented.');
+    // throw new Error('Method not implemented.');
   }
 }

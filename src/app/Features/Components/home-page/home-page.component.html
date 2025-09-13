@@ -48,8 +48,11 @@
     @if(showNewPurchaseOrderPopup){
     <div class="popup-overlay-end">
       <app-new-purchase-order
+        *ngIf="showNewPurchaseOrderPopup"
         (closed)="onNewPuschaseOrderPopupClosed()"
-      ></app-new-purchase-order>
+        (success)="getCoupon()"
+      >
+      </app-new-purchase-order>
     </div>
     }
     <!-- Gray user warning -->
