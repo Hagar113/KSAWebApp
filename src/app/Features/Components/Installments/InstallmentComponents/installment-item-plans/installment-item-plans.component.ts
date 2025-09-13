@@ -167,6 +167,7 @@ export class InstallmentItemPlansComponent implements OnInit {
       plan,
       installmentAmount: item.installmentAmount,
       downPayment: (item as any).downPayment || 0,
+      itemCode: item.itemCode,
     };
 
     this.selectedChoices = this.selectedChoices.filter(

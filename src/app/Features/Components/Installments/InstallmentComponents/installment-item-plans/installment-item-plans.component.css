@@ -108,7 +108,7 @@
   margin: 16px auto;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   border: 1px solid #e5e7eb;
-  margin: -20px auto 18px; 
+  margin: -20px auto 18px;
 }
 .info-row {
   display: flex;
@@ -180,7 +180,7 @@
   max-height: 400px;
   /* padding: 8px; */
   /* margin-top: 16px; */
-  background-color: transparent; 
+  background-color: transparent;
 }
 
 .card-container::-webkit-scrollbar {
@@ -205,7 +205,7 @@
   cursor: pointer;
   border: 2px solid #e5e7eb;
   transition: all 0.3s ease;
-  background-color: #fff; 
+  background-color: #fff;
 }
 .installment-cardItem {
   display: flex;
@@ -220,7 +220,7 @@
   cursor: pointer;
   border: 2px solid #e5e7eb;
   transition: all 0.3s ease;
-  background-color: #fff; 
+  background-color: #fff;
   margin-inline: auto;
 }
 
@@ -230,7 +230,8 @@
   transform: translateY(-2px);
 }
 
-.installment-card.highlighted {
+.installment-card.highlighted,
+.installment-cardItem.highlighted {
   border: 2px solid #24abc0;
   box-shadow: 0 4px 16px rgba(36, 171, 192, 0.2);
   background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
@@ -271,9 +272,8 @@
   text-overflow: ellipsis;
   margin-left: 0;
   box-shadow: 0 2px 8px rgba(242, 92, 25, 0.3);
-    justify-content: flex-start; 
-  margin-right: auto; 
-
+  justify-content: flex-start;
+  margin-right: auto;
 }
 .installment-card.highlighted .promo-label,
 .installment-card .promo-label {
@@ -642,7 +642,8 @@
   padding-right: 8px;
   padding-top: 8px;
 }
-.installment-card.disabled {
+.installment-card.disabled,
+.installment-cardItem.disabled {
   opacity: 0.5;
   pointer-events: none;
 }

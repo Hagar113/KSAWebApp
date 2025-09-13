@@ -21,6 +21,6 @@ export class PurchaseAndPickupSuccessComponent {
   }
 
   finishProcess() {
-    this.router.navigate(['/Menu']);
+    this.router.navigate(['/HomePage']);
   }
 }

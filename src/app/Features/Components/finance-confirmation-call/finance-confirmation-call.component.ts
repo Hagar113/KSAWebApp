@@ -4,22 +4,29 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-finance-confirmation-call',
   templateUrl: './finance-confirmation-call.component.html',
-  styleUrls: ['./finance-confirmation-call.component.css']
+  styleUrls: ['./finance-confirmation-call.component.css'],
 })
 export class FinanceConfirmationCallComponent implements OnInit, OnDestroy {
-
-  timeRemaining = 119;       
-  timerValue = '1:59';       
+  timeRemaining = 119;
+  timerValue = '1:59';
   private intervalId: any;
   private timeoutId: any;
-
-  constructor(private router: Router) {}
+  transactionId!: number;
+  constructor(private router: Router) {
+    const navigation = this.router.getCurrentNavigation();
+    const transaction = navigation?.extras?.state?.['transactionId'];
+    this.transactionId = transaction;
+  }
 
   ngOnInit(): void {
     this.startTimer();
 
     this.timeoutId = setTimeout(() => {
-      this.router.navigate(['/ContractSignature']);
+      this.router.navigate(['/ContractSignature'], {
+        state: {
+          transactionId: this.transactionId,
+        },
+      });
     }, 5000);
   }
 

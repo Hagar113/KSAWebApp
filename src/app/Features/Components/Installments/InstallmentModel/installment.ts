@@ -26,6 +26,7 @@ export interface TransactionResponse {
 export interface SelectedChoice {
   itemIndex: number;
   itemName: string;
+  itemCode: string;
   plan: Plan;
   downPayment?: number;
   installmentAmount: number;

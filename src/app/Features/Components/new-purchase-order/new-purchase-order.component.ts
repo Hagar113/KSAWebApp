@@ -1,17 +1,23 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-new-purchase-order',
-  imports: [FormsModule, ReactiveFormsModule],
+  standalone: true,
+  imports: [FormsModule, ReactiveFormsModule, CommonModule],
   templateUrl: './new-purchase-order.component.html',
-  styleUrl: './new-purchase-order.component.css'
+  styleUrls: ['./new-purchase-order.component.css'] 
 })
 export class NewPurchaseOrderComponent {
-  requiredAmount: number | null = null;
   purchaseForm!: FormGroup;
   @Output() closed = new EventEmitter<void>();
+@Output() success = new EventEmitter<void>();
 
+constructor(private http: HttpClient,    private auth: AuthService
+) {}
 
   ngOnInit(): void {
     this.initializeForm();
@@ -19,15 +25,27 @@ export class NewPurchaseOrderComponent {
 
   private initializeForm() {
     this.purchaseForm = new FormGroup({
-      'requiredAmount': new FormControl(null, [Validators.required, Validators.min(1)]),
-    })
+      requiredAmount: new FormControl(null, [Validators.required, Validators.min(1)]),
+    });
   }
+
   close() {
     this.purchaseForm.reset();
     this.closed.emit();
   }
-  sendPurchaseRequest() {
-    throw new Error('Method not implemented.');
-  }
 
+sendPurchaseRequest() {
+  if (this.purchaseForm.valid) {
+    const amount = this.purchaseForm.get('requiredAmount')?.value;
+
+    this.auth.newLoanRequest(amount).subscribe({
+      next: (res) => {
+        this.success.emit();  
+        this.close();
+      },
+      error: (err) => {
+      }
+    });
+  }
+}
 }

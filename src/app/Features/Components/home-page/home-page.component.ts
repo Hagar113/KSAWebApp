@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { UploadBankStatementComponent } from '../upload-bank-statement/upload-bank-statement.component';
 import { NewPurchaseOrderComponent } from '../new-purchase-order/new-purchase-order.component';
+import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
 
 @Component({
   selector: 'app-home-page',
@@ -34,7 +35,8 @@ export class HomePageComponent implements OnInit {
   constructor(
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private loanService: LoanService
+    private loanService: LoanService,
+    private auth: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -42,28 +44,29 @@ export class HomePageComponent implements OnInit {
   }
 
   /** Fetch Coupon from API */
-  private getCoupon(): void {
-    this.loanService.getCoupon().subscribe({
-      next: (res) => {
-        if (res?.data) {
-          this.customerStatus = 2;//res.data.customerStatus;
-          this.customerName = res.data.customerName;
+ getCoupon(): void {
+  this.loanService.getCoupon().subscribe({
+    next: (res) => {
+      if (res?.data) {
+        this.customerStatus = res.data.customerStatus; 
+        this.customerName = res.data.customerName;
 
-          if (this.customerStatus === 1) {
-            this.couponCode = res.data.couponCode;
-          } else {
-            this.couponCode = null;
-          }
+        if (this.customerStatus === 1) {
+          this.couponCode = res.data.couponCode;
+        } else {
+          this.couponCode = null;
         }
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        console.error('Error fetching coupon:', err);
-        this.customerStatus = null;
-        this.couponCode = null;
-      },
-    });
-  }
+      }
+      this.cdr.detectChanges();
+    },
+    error: (err) => {
+      console.error('Error fetching coupon:', err);
+      this.customerStatus = null;
+      this.couponCode = null;
+    },
+  });
+}
+
 
   /** Navigation / Actions */
   handleServiceClick(service: string) {
@@ -127,6 +130,11 @@ export class HomePageComponent implements OnInit {
 
   createNewPurchaseOrder() {
     this.showNewPurchaseOrderPopup = true;
+    this.auth.newLoanRequest(1000).subscribe({
+      next: (res) => {
+        console.log(res);
+      },
+    });
     this.cdr.detectChanges();
   }
 
@@ -146,13 +154,16 @@ export class HomePageComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
-  onUploadBankStatementPopupClosed() {
-    this.showUploadBankStatementPopup = false;
-    this.cdr.detectChanges();
-  }
+onUploadBankStatementPopupClosed() {
+  this.showUploadBankStatementPopup = false;
+
+  this.getCoupon();
+
+  this.cdr.detectChanges();
+}
 
   onNewPuschaseOrderPopupClosed() {
     this.showNewPurchaseOrderPopup = false;
-    throw new Error('Method not implemented.');
+    // throw new Error('Method not implemented.');
   }
 }
