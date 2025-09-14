@@ -16,6 +16,9 @@ export class FinanceConfirmationCallComponent implements OnInit, OnDestroy {
     const navigation = this.router.getCurrentNavigation();
     const transaction = navigation?.extras?.state?.['transactionId'];
     this.transactionId = transaction;
+    if (!this.transactionId) {
+      this.router.navigate(['/CouponApproval']);
+    }
   }
 
   ngOnInit(): void {

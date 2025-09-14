@@ -72,7 +72,7 @@ export class CustomerQuestionnaireComponent implements OnInit {
         this.buildForm();
       },
       error: (err) => {
-        alert(err.message);
+        // alert(err.message);
       },
     });
   }
@@ -112,7 +112,7 @@ export class CustomerQuestionnaireComponent implements OnInit {
   onSubmit() {
     if (!this.form.valid) {
       this.form.markAllAsTouched();
-      alert('Form is not valid!');
+      // alert('Form is not valid!');
       return;
     }
     const answers = this.allQuestions.map((q) => ({
@@ -129,11 +129,11 @@ export class CustomerQuestionnaireComponent implements OnInit {
     this.questionsService.submitAnswers(payload).subscribe({
       next: (res) => {
         if (res.isSuccess) this.openPopup('nafath');
-        alert(res.message);
+        // alert(res.message);
       },
       error: (err) => {
         console.log(err);
-        alert(err.message);
+        // alert(err.message);
       },
     });
   }
@@ -169,7 +169,7 @@ export class CustomerQuestionnaireComponent implements OnInit {
     this.auth.evaluateCustomer(this.phoneNumber, 1, this.nationalId).subscribe({
       next: (resp) => {
         this.auth.storeToken(resp.data.token);
-
+        this.auth.saveIntoSession("existUser", resp.data.isExistUser);
         this.router.navigate(['/CreatePassword']);
         this.showPopup = false;
 

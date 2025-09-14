@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 export const authenticationInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const authToken = authService.getToken();
-
+  const router = inject(Router);
   // Clone request and add authorization header
   let authReq = req;
   if (authToken) {
@@ -33,7 +33,8 @@ export const authenticationInterceptor: HttpInterceptorFn = (req, next) => {
       if (error.status === 401) {
         // Handle unauthorized - you can inject router if needed
         console.log('Unauthorized access detected');
-        const router = inject(Router);
+        // authService.clearSession();
+        authService.clearToken();
         router.navigate(['/login']);
       }
 
