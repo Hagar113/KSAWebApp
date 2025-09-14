@@ -58,42 +58,19 @@ export class CouponApprovalComponent implements OnInit {
   getCouponData() {
     this.loan.getCoupon().subscribe({
       next: (res) => {
-        console.log(res);
-        this.totalAmount = res.data.amount;
-        this.couponId = res.data.couponCode;
-        if (this.source) {
-          this.getcouponAmount.emit(this.totalAmount);
-          this.getcoupon.emit(this.couponId);
+        if (res.data.customerStatus == 1) {
+          console.log(res);
+          this.totalAmount = res.data.amount;
+          this.couponId = res.data.couponCode;
+          if (this.source) {
+            this.getcouponAmount.emit(this.totalAmount);
+            this.getcoupon.emit(this.couponId);
+          }
+        } else {
+          this.router.navigate(['/HomePage']);
         }
       },
-      error: (err) => {
-        this.retryGetCouponData();
-      },
-    });
-  }
-
-  retryGetCouponData() {
-    this.loan.getCoupon().subscribe({
-      next: (res) => {
-        this.handleCouponResponse(res);
-      },
-      error: () => {
-        this.auth.newLoanRequest(10000).subscribe({
-          next: () => {
-            this.loan.getCoupon().subscribe({
-              next: (res) => {
-                this.handleCouponResponse(res);
-              },
-              error: () => {
-                this.showError('فشل في جلب رقم الشراء الجديد بعد إنشائه.');
-              },
-            });
-          },
-          error: () => {
-            this.showError('فشل في إنشاء رقم شراء جديد.');
-          },
-        });
-      },
+      error: (err) => {},
     });
   }
 
@@ -135,8 +112,15 @@ export class CouponApprovalComponent implements OnInit {
   acceptTransaction(transactionId: number) {
     this.auth.saveIntoSession('trxId', transactionId.toString());
     if (this.transactionStatus && this.transactionStatus == 3) {
-      this.router.navigate(['/SuccessRequest'], {
+      this.router.navigate(['/FinanceConfirmationCall'], {
         state: { transactionId: transactionId },
+      });
+    } else if (this.transactionStatus && this.transactionStatus == 8) {
+      this.router.navigate(['/ContractSignature'], {
+        state: {
+          transactionId: transactionId,
+          transactionStatus: this.transactionStatus,
+        },
       });
     } else {
       this.loan.ConfirmTransaction(transactionId, true).subscribe({
@@ -196,9 +180,7 @@ export class CouponApprovalComponent implements OnInit {
         state: { transactionId: this.transactionId },
       });
     } else {
-      this.router.navigate(['/Menu']);
+      this.router.navigate(['/HomePage']);
     }
   }
-
-
 }

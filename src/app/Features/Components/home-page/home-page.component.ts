@@ -130,11 +130,6 @@ export class HomePageComponent implements OnInit {
 
   createNewPurchaseOrder() {
     this.showNewPurchaseOrderPopup = true;
-    this.auth.newLoanRequest(1000).subscribe({
-      next: (res) => {
-        console.log(res);
-      },
-    });
     this.cdr.detectChanges();
   }
 

@@ -127,7 +127,12 @@ export class ConfirmPinComponent {
           next: (res) => {
             this.popupState = 'success';
             this.auth.storeToken(res.data);
-            this.router.navigate(['/HomePage']);
+
+            if (this.auth.getFromSession("existUser") === 'false') {
+              this.router.navigate(['/CouponApproval']);
+            } else {
+              this.router.navigate(['/HomePage']);
+            }
           },
           error: (err) => {
             console.error('CreatePIN failed:', err);

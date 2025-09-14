@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { Router } from '@angular/router';
 
@@ -7,17 +7,30 @@ import { Router } from '@angular/router';
   templateUrl: './contract-signature.component.html',
   styleUrls: ['./contract-signature.component.css'],
 })
-export class ContractSignatureComponent implements OnDestroy {
+export class ContractSignatureComponent implements OnInit, OnDestroy {
   showNafathPopup = false;
   showSuccessPopup = false;
   nafathTimer = 5;
   transactionId!: number;
   private timerInterval: any;
-
+  transactionStatus!: number;
   constructor(private loan: LoanService, private router: Router) {
     const navigation = this.router.getCurrentNavigation();
     const transaction = navigation?.extras?.state?.['transactionId'];
+    const transactionStatus = navigation?.extras?.state?.['transactionStatus'];
     this.transactionId = transaction;
+    this.transactionStatus = transactionStatus;
+    if (!this.transactionId) {
+      this.router.navigate(['/CouponApproval']);
+    }
+  }
+  ngOnInit(): void {
+    if (this.transactionStatus && this.transactionStatus == 8) {
+      this.showSuccessPopup = true;
+      setTimeout(() => {
+        this.activateTransaction();
+      }, 5000);
+    }
   }
 
   handleAccept() {
