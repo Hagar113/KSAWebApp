@@ -52,11 +52,7 @@ export class PaymentComponent implements OnInit {
   }
 
   processPayment() {
-    if (this.selectedMethod) {
-      this.router.navigate(['/FinanceConfirmationCall']);
-    }
-
-    // this.submit();
+    this.submit();
   }
 
   onBack(): void {
@@ -100,14 +96,18 @@ export class PaymentComponent implements OnInit {
     // let submitModel: Isubmitplans = {
     //   transactionId: this.transactionId,
     // };
-    // this.loan.submitTransaction(submitModel).subscribe({
-    //   next: (response) => {
-    //     console.log(response);
-    //     if (this.selectedMethod) {
-    //       this.router.navigate(['/FinanceConfirmationCall']);
-    //     }
-    //   },
-    // });
+    this.loan.submitTransaction(submitModel).subscribe({
+      next: (response) => {
+        console.log(response);
+        if (this.selectedMethod) {
+          this.router.navigate(['/FinanceConfirmationCall'], {
+            state: {
+              transactionId: this.transactionId,
+            },
+          });
+        }
+      },
+    });
   }
   //#endregion
   //#endregion
