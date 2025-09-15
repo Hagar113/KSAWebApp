@@ -210,7 +210,7 @@
                     type="checkbox"
                     id="privacyTerms"
                     class="checkbox"
-                    checked
+                    [(ngModel)]="privacyTerms"
                   />
                 </div>
                 <div class="TextAndSupportingText">
@@ -226,7 +226,7 @@
                     type="checkbox"
                     id="thirdParty"
                     class="checkbox"
-                    checked
+                    [(ngModel)]="thirdParty"
                   />
                 </div>
                 <div class="TextAndSupportingText">
@@ -242,7 +242,7 @@
                     type="checkbox"
                     id="financialRecords"
                     class="checkbox"
-                    checked
+                    [(ngModel)]="financialRecords"
                   />
                 </div>
                 <div class="TextAndSupportingText">
@@ -259,8 +259,8 @@
                     type="checkbox"
                     id="selectAll"
                     class="checkbox"
-                    checked
-                    onclick="toggleAll(this)"
+                    [checked]="allChecked"
+                    (change)="toggleAll($event)"
                   />
                 </div>
                 <div class="TextAndSupportingText">
@@ -272,6 +272,7 @@
                 class="custom-submit-button"
                 id="continueButton"
                 (click)="goToRegister()"
+                [disabled]="!allChecked"
               >
                 <span class="continue-text">متابعة</span>
               </button>
