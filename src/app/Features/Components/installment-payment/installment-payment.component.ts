@@ -68,9 +68,6 @@ export class InstallmentPaymentComponent implements OnInit {
           next: (Response) => {
             console.log(Response);
             this.installment = Response.data;
-            for (let i = 0; i < 8; i++) {
-              this.installment.items.push(this.installment.items[0]);
-            }
             this.amount = Response.data.totalAmount;
             this.installmentDueDate = this.depositDetails.dueDate;
           },

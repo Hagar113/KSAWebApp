@@ -11,3 +11,4 @@ export const environment = {
   // wsUrl: 'ws://localhost:8051',
   // production: false,
 };
+
