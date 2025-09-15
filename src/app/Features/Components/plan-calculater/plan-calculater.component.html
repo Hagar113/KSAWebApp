@@ -1,14 +1,17 @@
 <div class="mobile-container">
-  <header class="header">
-    <div class="header-controls">
-      <button class="download-button" (click)="onDownload()">
-        <span>حمل التطبيق</span>
-        <div class="download-icon"></div>
+ 
+
+   <header class="header">
+    <div class="header-actions">
+      <button class="back-btn" type="button" (click)="onBack()">
+        <div class="back-icon"></div>
       </button>
-      <h1 class="page-title">خطط التقسيط</h1>
-      <div class="back-button" (click)="onBack()">
-        <div class="back-arrow"></div>
-      </div>
+      <h1 class="page-title">خطط تقسيط</h1>
+      <button class="download-btn" type="button">
+        <img src="icons/download.svg" />
+
+        <span>حمل التطبيق</span>
+      </button>
     </div>
   </header>
 
