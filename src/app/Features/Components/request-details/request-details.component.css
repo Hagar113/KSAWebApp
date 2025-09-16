@@ -341,7 +341,7 @@ body {
 }
 
 .badge-payable {
-  background: #24abc0; /* اختياري: أخضر غامق */
+  background: #24abc0; 
   color: white;
 }
 
@@ -356,12 +356,13 @@ body {
 .detail-items .deposit-items {
   display: flex;
   gap: 8px;
-  justify-content: flex-start;
+  justify-content: flex-start; 
   overflow-x: auto;
   overflow-y: hidden;
-  max-width: 100%; 
+  max-width: 100%;
   scrollbar-width: none; 
   -ms-overflow-style: none;
+}
 
 .detail-items .deposit-items::-webkit-scrollbar {
   display: none; 
@@ -375,9 +376,10 @@ body {
   border-radius: 10px;
   border: 1px solid rgba(2, 30, 39, 0.08);
   background: #fff;
-  flex-shrink: 0;
+  flex-shrink: 0; 
   white-space: nowrap; 
 }
+
 
 .early-settlement button {
   width: 337px;
