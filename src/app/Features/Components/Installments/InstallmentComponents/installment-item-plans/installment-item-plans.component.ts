@@ -112,12 +112,18 @@ export class InstallmentItemPlansComponent implements OnInit {
       this.selectedChoices.push({
         itemIndex: index,
         itemName: item.itemName,
-        plan: {} as Plan, 
+        plan: null as any, 
         installmentAmount: item.installmentAmount,
         downPayment: downPayment,
         itemCode: item.itemCode,
       });
     }
+  }
+
+  isAllItemsSelected(): boolean {
+    return this.response.items.every((_, i) =>
+      this.selectedChoices.some((c) => c.itemIndex === i && c.plan)
+    );
   }
 
   //#region  API Integrations
@@ -140,18 +146,20 @@ export class InstallmentItemPlansComponent implements OnInit {
   // Plan Selection
   // -------------------------------
   isItemSelected(index: number): boolean {
-    return this.selectedChoices.some((c) => c.itemIndex === index);
+    return this.selectedChoices.some(
+      (c) => c.itemIndex === index && c.plan
+    );
   }
 
   isSelected(plan: Plan, itemIndex: number): boolean {
     return this.selectedChoices.some(
-      (c) => c.itemIndex === itemIndex && c.plan.months === plan.months
+      (c) => c.itemIndex === itemIndex && c.plan?.months === plan.months
     );
   }
 
   isPlanDisabled(plan: Plan, itemIndex: number): boolean {
     const otherSelected = this.selectedChoices
-      .filter((c) => c.itemIndex !== itemIndex)
+      .filter((c) => c.itemIndex !== itemIndex && c.plan)
       .reduce((sum, c) => sum + c.plan.monthlyPaid, 0);
 
     return otherSelected + plan.monthlyPaid > this.response.dbr;
@@ -176,7 +184,7 @@ export class InstallmentItemPlansComponent implements OnInit {
     this.selectedChoices.push(choice);
 
     const totalMonthly = this.selectedChoices.reduce(
-      (sum, c) => sum + c.plan.monthlyPaid,
+      (sum, c) => sum + (c.plan?.monthlyPaid ?? 0),
       0
     );
     this.remainingDBR = this.response.dbr - totalMonthly;
@@ -201,14 +209,16 @@ export class InstallmentItemPlansComponent implements OnInit {
       this.validationMessage = null;
       this.currentIndex++;
     } else {
-      this.router.navigate(['/ConfirmTransaction'], {
-        state: {
-          choices: this.selectedChoices,
-          transactionId: this.response.transactionId,
-          limit: this.response.limit,
-          plans: this.response,
-        },
-      });
+      if (this.isAllItemsSelected()) {
+        this.router.navigate(['/ConfirmTransaction'], {
+          state: {
+            choices: this.selectedChoices,
+            transactionId: this.response.transactionId,
+            limit: this.response.limit,
+            plans: this.response,
+          },
+        });
+      }
     }
   }
 
