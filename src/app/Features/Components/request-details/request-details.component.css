@@ -356,28 +356,27 @@ body {
 .detail-items .deposit-items {
   display: flex;
   gap: 8px;
-  justify-content: flex-end;
+  justify-content: flex-start;
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: none;
+  max-width: 100%; 
+  scrollbar-width: none; 
   -ms-overflow-style: none;
-}
 
 .detail-items .deposit-items::-webkit-scrollbar {
-  display: none;
+  display: none; 
 }
 
 .detail-items .deposit-items .deposit-item {
   height: 40px;
-  padding: 8px;
-  gap: 12px;
+  padding: 8px 16px;
   text-align: center;
   vertical-align: middle;
   border-radius: 10px;
   border: 1px solid rgba(2, 30, 39, 0.08);
   background: #fff;
   flex-shrink: 0;
-  white-space: nowrap;
+  white-space: nowrap; 
 }
 
 .early-settlement button {
