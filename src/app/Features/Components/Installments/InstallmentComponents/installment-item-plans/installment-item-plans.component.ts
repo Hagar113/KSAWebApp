@@ -4,13 +4,11 @@ import {
   TransactionResponse,
   SelectedChoice,
   Plan,
-  Item,
 } from '../../InstallmentModel/installment';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoanService } from '../../../../../Shared/Services/LoanService/loan-service';
 import { IRecalculateOptions } from '../../../../../Shared/Models/i-recalculate-options';
-import { RecursiveAstVisitor } from '@angular/compiler';
 
 @Component({
   selector: 'app-installment-item-plans',
@@ -28,12 +26,13 @@ export class InstallmentItemPlansComponent implements OnInit {
 
   creditLimit: number = 0;
   remainingDBR: number = 0; // Remaining DBR
-
   //#endregion
+
   constructor(private router: Router, private loan: LoanService) {
     const navigation = this.router.getCurrentNavigation();
     const plans = navigation?.extras?.state?.['plans'];
     const choices = navigation?.extras?.state?.['choices'];
+
     if (!plans) {
       this.router.navigate(['/CouponApproval']);
     }
@@ -46,7 +45,16 @@ export class InstallmentItemPlansComponent implements OnInit {
 
   ngOnInit(): void {
     this.response.items.forEach((item, i) => {
-      (item as any).downPayment = i === 0 ? this.response.minDownPayment : 0;
+      const existingChoice = this.selectedChoices.find(
+        (c) => c.itemIndex === i
+      );
+
+      if (existingChoice) {
+        (item as any).downPayment = existingChoice.downPayment;
+      } else {
+        (item as any).downPayment =
+          i === 0 ? this.response.minDownPayment : 0;
+      }
     });
 
     this.creditLimit = this.response.limit;
@@ -64,33 +72,52 @@ export class InstallmentItemPlansComponent implements OnInit {
     }
 
     this.validationMessage = null;
-    // this.mockApiGetPlans(0, downPayment);
   }
 
   onDownPaymentChangeForItem(downPayment: number, index: number) {
     if (!this.response) return;
-    console.log(downPayment);
     const item = this.response.items[index];
-    if (downPayment < (this.response.items[index].minDownPayment ?? 0)) {
-      this.validationMessage = `الحد الأدنى للدفعة المقدمة هو ${this.response.minDownPayment}`;
+
+    if (downPayment < (item.minDownPayment ?? 0)) {
+      this.validationMessage = `الحد الأدنى للدفعة المقدمة هو ${item.minDownPayment}`;
       return;
     }
 
-    if (this.response.items[index].maxDownPayment < downPayment) {
-      this.validationMessage = `الحد الأقصي للدفعة المقدمة هو ${this.response.items[index].maxDownPayment}`;
-      this.response.items[index].downPayment =
-        this.response.items[index].maxDownPayment;
-      this.reCalculateOptions(this.response.items[index].maxDownPayment, index);
-
+    if (item.maxDownPayment < downPayment) {
+      this.validationMessage = `الحد الأقصى للدفعة المقدمة هو ${item.maxDownPayment}`;
+      item.downPayment = item.maxDownPayment;
+      this.updateChoice(index, item.maxDownPayment);
+      this.reCalculateOptions(item.maxDownPayment, index);
       return;
     }
 
     this.validationMessage = null;
-    if (this.selectedChoices[index])
-      this.selectedChoices[index].downPayment = downPayment;
+    item.downPayment = downPayment;
+
+    this.updateChoice(index, downPayment);
 
     this.reCalculateOptions(downPayment, index);
-    // this.mockApiGetPlans(index, downPayment);
+  }
+
+  private updateChoice(index: number, downPayment: number) {
+    const item = this.response.items[index];
+
+    const existingChoice = this.selectedChoices.find(
+      (c) => c.itemIndex === index
+    );
+
+    if (existingChoice) {
+      existingChoice.downPayment = downPayment;
+    } else {
+      this.selectedChoices.push({
+        itemIndex: index,
+        itemName: item.itemName,
+        plan: {} as Plan, 
+        installmentAmount: item.installmentAmount,
+        downPayment: downPayment,
+        itemCode: item.itemCode,
+      });
+    }
   }
 
   //#region  API Integrations
@@ -108,33 +135,6 @@ export class InstallmentItemPlansComponent implements OnInit {
     });
   }
   //#endregion
-
-  // -------------------------------
-  // Mock API Simulation
-  // -------------------------------
-  // mockApiGetPlans(index: number, downPayment: number) {
-  //   const item = this.response.items[index];
-
-  //   const mockResponse = {
-  //     installmentAmount: item.installmentAmount - downPayment,
-  //     plans: [
-  //       {
-  //         months: 3,
-  //         monthlyPaid: 700,
-  //         promo: true,
-  //         promoMessage: 'عرض 3 شهور',
-  //       },
-  //       { months: 6, monthlyPaid: 400 },
-  //       { months: 9, monthlyPaid: 300 },
-  //       { months: 12, monthlyPaid: 250 },
-  //     ],
-  //   };
-
-  //   this.response.items[index].plans = mockResponse.plans;
-  //   this.response.items[index].InstallmentAmount =
-  //     mockResponse.installmentAmount;
-  //   (item as any).downPayment = downPayment;
-  // }
 
   // -------------------------------
   // Plan Selection
@@ -197,8 +197,6 @@ export class InstallmentItemPlansComponent implements OnInit {
   }
 
   nextItem() {
-    console.log('Seleted Choices', this.selectedChoices);
-
     if (this.currentIndex < this.response.items.length - 1) {
       this.validationMessage = null;
       this.currentIndex++;
@@ -221,5 +219,6 @@ export class InstallmentItemPlansComponent implements OnInit {
       this.router.navigate(['/CouponApproval']);
     }
   }
+
   onDownloadApp() {}
 }
