@@ -359,12 +359,13 @@ body {
   justify-content: flex-start;
   overflow-x: auto;
   overflow-y: hidden;
-  max-width: 100%; 
-  scrollbar-width: none; 
+  max-width: 100%;
+  scrollbar-width: none;
   -ms-overflow-style: none;
+}
 
 .detail-items .deposit-items::-webkit-scrollbar {
-  display: none; 
+  display: none;
 }
 
 .detail-items .deposit-items .deposit-item {
@@ -376,7 +377,7 @@ body {
   border: 1px solid rgba(2, 30, 39, 0.08);
   background: #fff;
   flex-shrink: 0;
-  white-space: nowrap; 
+  white-space: nowrap;
 }
 
 .early-settlement button {
