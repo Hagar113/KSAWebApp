@@ -34,6 +34,8 @@ import { InstallmentItemPlansComponent } from './Features/Components/Installment
 import { ConfirmTransactionComponent } from './Features/Components/confirm-transaction/confirm-transaction.component';
 import { PaymentComponent } from './Features/Components/payment/payment.component';
 import { PlanCalculaterComponent } from './Features/Components/plan-calculater/plan-calculater.component';
+import { authorizeGuard } from './Shared/Guards/authorize-guard';
+import { unAuthGuardGuard } from './Shared/Guards/un-auth-guard-guard';
 
 export const routes: Routes = [
   {
@@ -41,16 +43,16 @@ export const routes: Routes = [
     component: LayoutComponent,
     children: [
       { path: '', redirectTo: 'Register', pathMatch: 'full' }, 
-      { path: 'login', component:LoginComponent },
+      { path: 'login', component:LoginComponent, canActivate:[authorizeGuard]},
 
-      { path: 'Register', component: RegisterComponent },
-      { path: 'TermsAndConditions', component: TermsAndConditionsComponent },
-      { path: 'CreatePassword', component: CreatePasswordComponent },
-      { path: 'confirmPin', component: ConfirmPinComponent },
-      { path: 'ForgetPassword', component: ForgetPasswordComponent },
-      { path: 'CustomerQuestionnaire', component: CustomerQuestionnaireComponent },
+      { path: 'Register', component: RegisterComponent, canActivate:[authorizeGuard]},
+      { path: 'TermsAndConditions', component: TermsAndConditionsComponent, canActivate:[authorizeGuard]},
+      { path: 'CreatePassword', component: CreatePasswordComponent ,canActivate:[authorizeGuard]},
+      { path: 'confirmPin', component: ConfirmPinComponent,canActivate:[authorizeGuard]},
+      { path: 'ForgetPassword', component: ForgetPasswordComponent ,canActivate:[authorizeGuard]},
+      { path: 'CustomerQuestionnaire', component: CustomerQuestionnaireComponent ,canActivate:[authorizeGuard]},
 
-      { path: 'HomePage', component: HomePageComponent },
+      { path: 'HomePage', component: HomePageComponent },// canActivate:[authorizeGuard]},
       { path: 'HowToInstallment', component: HowToInstallmentComponent },
 
 
