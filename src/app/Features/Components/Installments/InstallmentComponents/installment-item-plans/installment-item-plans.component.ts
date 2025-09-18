@@ -127,19 +127,57 @@ export class InstallmentItemPlansComponent implements OnInit {
   }
 
   //#region  API Integrations
-  reCalculateOptions(downPayment: number, index: number) {
-    let reCalculateModel: IRecalculateOptions = {
-      transactionId: this.response.transactionId,
-      itemCode: this.response.items[index].itemCode,
+ reCalculateOptions(downPayment: number, index: number) {
+  let reCalculateModel: IRecalculateOptions = {
+    transactionId: this.response.transactionId,
+    itemCode: this.response.items[index].itemCode,
+    downPayment: downPayment,
+  };
+  this.loan.reCalculateOptions(reCalculateModel).subscribe({
+    next: (resp) => {
+      this.response.items[index] = resp.data;
+      this.response.items[index].downPayment = downPayment;
+
+      this.updateChoiceAfterRecalculate(index, downPayment, resp.data);
+    },
+  });
+}
+
+private updateChoiceAfterRecalculate(index: number, downPayment: number, updatedItem: any) {
+  const existingChoice = this.selectedChoices.find(
+    (c) => c.itemIndex === index
+  );
+
+  if (existingChoice) {
+    existingChoice.downPayment = downPayment;
+    existingChoice.installmentAmount = updatedItem.installmentAmount;
+
+    if (existingChoice.plan) {
+      const newPlan = updatedItem.plans.find(
+        (p: Plan) => p.months === existingChoice.plan.months
+      );
+      if (newPlan) {
+        existingChoice.plan = newPlan;
+      } else {
+        existingChoice.plan = null as any;
+      }
+    }
+  } else {
+    this.selectedChoices.push({
+      itemIndex: index,
+      itemName: updatedItem.itemName,
+      plan: null as any,
+      installmentAmount: updatedItem.installmentAmount,
       downPayment: downPayment,
-    };
-    this.loan.reCalculateOptions(reCalculateModel).subscribe({
-      next: (resp) => {
-        this.response.items[index] = resp.data;
-        this.response.items[index].downPayment = downPayment;
-      },
+      itemCode: updatedItem.itemCode,
     });
   }
+}
+
+
+
+
+  
   //#endregion
 
   // -------------------------------
