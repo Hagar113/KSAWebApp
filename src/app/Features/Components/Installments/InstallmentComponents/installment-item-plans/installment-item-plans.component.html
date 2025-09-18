@@ -236,21 +236,13 @@
     </div>
 
     <div class="continue-section">
-     <button
-  class="continue-btn"
-  [disabled]="
-    !isItemSelected(currentIndex) ||
-    (currentIndex === response.items.length - 1 && !isAllItemsSelected())
-  "
-  (click)="nextItem()"
->
-  {{ currentIndex < response.items.length - 1 ? "التالي" : "إنهاء" }}
-</button>
-
-    </div>
-
-
-
-    
+      <button
+        class="continue-btn"
+        [disabled]="!isItemSelected(currentIndex)"
+        (click)="nextItem()"
+      >
+        {{ currentIndex < response.items.length - 1 ? "التالي" : "إنهاء" }}
+      </button>
+    </div>    
   </ng-template>
 </div>

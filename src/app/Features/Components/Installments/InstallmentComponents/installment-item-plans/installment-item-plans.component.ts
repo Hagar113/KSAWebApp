@@ -52,8 +52,7 @@ export class InstallmentItemPlansComponent implements OnInit {
       if (existingChoice) {
         (item as any).downPayment = existingChoice.downPayment;
       } else {
-        (item as any).downPayment =
-          i === 0 ? this.response.minDownPayment : 0;
+        (item as any).downPayment = i === 0 ? this.response.minDownPayment : 0;
       }
     });
 
@@ -112,7 +111,7 @@ export class InstallmentItemPlansComponent implements OnInit {
       this.selectedChoices.push({
         itemIndex: index,
         itemName: item.itemName,
-        plan: null as any, 
+        plan: null as any,
         installmentAmount: item.installmentAmount,
         downPayment: downPayment,
         itemCode: item.itemCode,
@@ -146,14 +145,12 @@ export class InstallmentItemPlansComponent implements OnInit {
   // Plan Selection
   // -------------------------------
   isItemSelected(index: number): boolean {
-    return this.selectedChoices.some(
-      (c) => c.itemIndex === index && c.plan
-    );
+    return this.selectedChoices.some((c) => c.itemIndex === index && c.plan);
   }
 
   isSelected(plan: Plan, itemIndex: number): boolean {
     return this.selectedChoices.some(
-      (c) => c.itemIndex === itemIndex && c.plan?.months === plan.months
+      (c) => c.itemIndex === itemIndex && c.plan.months === plan.months
     );
   }
 
