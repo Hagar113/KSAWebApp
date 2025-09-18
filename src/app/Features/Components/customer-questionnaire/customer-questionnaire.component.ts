@@ -54,22 +54,22 @@ export class CustomerQuestionnaireComponent implements OnInit {
   ngOnInit(): void {
     this.loadSessionData();
     this.questionsService.getQuestions().subscribe({
-      next: (qs: any) => {
-        this.allQuestions = qs.data.sort(
-          (a: any, b: any) => a.displayOrder - b.displayOrder
-        );
+      next: (qr) => {
+        if(qr.isSuccess){
+          let qs = qr.data;
+          this.allQuestions = qs.sort((a, b) => a.displayOrder - b.displayOrder);
 
-        // extract categories
-        this.categories = [
-          ...new Map(
-            this.allQuestions.map((q) => [
-              q.questionCategoryID,
-              { id: q.questionCategoryID, name: q.questionCategory },
-            ])
-          ).values(),
-        ];
+          // extract categories
+          this.categories = [...new Map(
+            this.allQuestions.map(q => [q.questionCategoryID, { id: q.questionCategoryID, name: q.questionCategory }])
+          ).values()];
 
-        this.buildForm();
+          this.buildForm();
+        }
+        else{
+          alert(qr.message);
+        }
+
       },
       error: (err) => {
         // alert(err.message);
@@ -91,6 +91,10 @@ export class CustomerQuestionnaireComponent implements OnInit {
       if (q.inputType === 4) {
         // Currency: allow numbers only
         validators.push(Validators.pattern(/^\d+(\.\d{1,2})?$/));
+      }
+      else if (q.inputType === 5) {
+        // integers only
+        validators.push(Validators.pattern(/^\d+$/));
       }
 
       group[q.questionId] = ['', validators];

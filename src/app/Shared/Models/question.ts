@@ -19,3 +19,10 @@ export interface Question {
   displayOrder: number;
   options: QuestionOption[];
 }
+export interface QuestionResponse {
+  data:Question[];
+  code:number;
+  isSuccess: boolean;
+  message: string;
+  exception?: string;
+}
