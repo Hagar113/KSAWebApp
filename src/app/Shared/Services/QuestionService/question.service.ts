@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {Observable, of} from 'rxjs';
-import {Question} from '../../Models/question';
+import {Question, QuestionResponse} from '../../Models/question';
 import {ApiResponse} from '../../Models/api-response';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../Environment/environment';
@@ -12,9 +12,9 @@ import {OtpData} from '../../Models/otp-data';
 export class QuestionService {
   baseUrl = environment.auth;
   constructor(private http: HttpClient) { }
-  getQuestions(): Observable<Question[]> {
+  getQuestions(): Observable<QuestionResponse> {
     //return of(this.questionsList); // simulate API
-    return this.http.get<Question[]>(
+    return this.http.get<QuestionResponse>(
       `${this.baseUrl}/Questions/GetPersonalQuestions`
     );
   }
