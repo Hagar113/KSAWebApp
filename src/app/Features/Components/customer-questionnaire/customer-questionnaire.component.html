@@ -85,7 +85,7 @@
         <!-- Dropdown -->
         <div *ngIf="q.typeID === 2" class="col pb-2">
           <label class="input-label">{{ q.text }}</label>
-          <select class="custom-select" [formControlName]="q.questionId">
+          <select class="custom-select" [formControlName]="q.questionId" [ngClass]="{ 'placeholder-selected': !form.get(q.questionId.toString())?.value }">
             <option value="" disabled selected hidden>{{ q.hint }}</option>
             <option *ngFor="let o of q.options" [value]="o.value">
               {{ o.text }}
@@ -129,12 +129,14 @@
         </div>
       </ng-container>
     </div>
-
+<!--    <div *ngIf="showSubmitBtn() && !this.form.valid" class="error-msg my-3">-->
+<!--      {{errors}}-->
+<!--    </div>-->
     <button
       class="mb-4"
       type="button"
-      (click)="onNext()"
-      [disabled]="checkSubmitBtnDisabled()"
+      (click)="onSubmit()"
+      *ngIf="showSubmitBtn()"
     >
       متابعه
     </button>

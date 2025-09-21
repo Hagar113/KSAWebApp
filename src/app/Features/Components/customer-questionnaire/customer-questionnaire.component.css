@@ -355,22 +355,13 @@ h1{
   background-repeat: no-repeat;
   background-position: left 12px center;
   background-size: 35px;
-}
-
-.custom-select option {
   color: #000;
 }
-
-.custom-select option[value=""] {
-  color: #8F8B81;
+.custom-select.placeholder-selected {
+  color: #8F8B81; /* Placeholder */
 }
-
-.custom-select {
-  color: #8F8B81;
-}
-
-.custom-select:required:invalid {
-  color: #8F8B81;
+.custom-select option {
+  color: #000;
 }
 
 /* ===== Button ===== */
