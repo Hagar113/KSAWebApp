@@ -135,8 +135,8 @@
     <button
       class="mb-4"
       type="button"
-      (click)="onSubmit()"
-      *ngIf="showSubmitBtn()"
+      (click)="onNext()"
+      [disabled]="checkSubmitBtnDisabled()"
     >
       متابعه
     </button>
