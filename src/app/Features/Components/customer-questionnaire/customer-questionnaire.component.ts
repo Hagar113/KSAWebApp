@@ -35,6 +35,7 @@ export class CustomerQuestionnaireComponent implements OnInit {
   activeCategoryId = 1;
   form: FormGroup;
   submittedAnswers: any[] = [];
+  errors:string="";
 
   // -------------------------
   // Constructor
@@ -101,22 +102,25 @@ export class CustomerQuestionnaireComponent implements OnInit {
     });
     this.form = this.fb.group(group);
   }
-  onNext() {
-    // move to next category
-    const currentIndex = this.categories.findIndex(
-      (c) => c.id === this.activeCategoryId
-    );
-    if (currentIndex < this.categories.length - 1) {
-      this.activeCategoryId = this.categories[currentIndex + 1].id;
-    } else {
-      this.onSubmit();
-    }
-  }
+  // onNext() {
+  //   // move to next category
+  //   const currentIndex = this.categories.findIndex(
+  //     (c) => c.id === this.activeCategoryId
+  //   );
+  //   if (currentIndex < this.categories.length - 1) {
+  //     this.activeCategoryId = this.categories[currentIndex + 1].id;
+  //   } else {
+  //     this.onSubmit();
+  //   }
+  // }
 
   onSubmit() {
     if (!this.form.valid) {
       this.form.markAllAsTouched();
-      // alert('Form is not valid!');
+      const errors = this.getFormValidationErrors();
+      console.log(errors);
+      this.errors = errors.join('\n');
+      alert("الرجاء التحقق من الحقول التالية:\n" + errors.join('\n'));
       return;
     }
     const answers = this.allQuestions.map((q) => ({
@@ -216,10 +220,29 @@ export class CustomerQuestionnaireComponent implements OnInit {
     //add functionality for going back
   }
 
-  checkSubmitBtnDisabled(): boolean {
+  showSubmitBtn(): boolean {
     const currentIndex = this.categories.findIndex(
       (c) => c.id === this.activeCategoryId
     );
-    return !this.form.valid && currentIndex == this.categories.length - 1;
+    return currentIndex == this.categories.length - 1;
+  }
+  getFormValidationErrors(): string[] {
+    const errorMessages: string[] = [];
+
+    this.allQuestions.forEach((q) => {
+      const control = this.form.get(q.questionId.toString());
+
+      if (control && control.errors) {
+        if (control.errors['required']) {
+          errorMessages.push(`${q.text}: ${q.errorMessage || 'هذا الحقل مطلوب'}`);
+        }
+
+        if (control.errors['pattern']) {
+          errorMessages.push(`${q.text}: ${q.errorMessage || 'خطأ بالبيانات المدخلة'}`);
+        }
+      }
+    });
+
+    return errorMessages;
   }
 }
