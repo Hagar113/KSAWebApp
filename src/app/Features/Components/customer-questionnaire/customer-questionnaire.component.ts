@@ -102,17 +102,17 @@ export class CustomerQuestionnaireComponent implements OnInit {
     });
     this.form = this.fb.group(group);
   }
-  // onNext() {
-  //   // move to next category
-  //   const currentIndex = this.categories.findIndex(
-  //     (c) => c.id === this.activeCategoryId
-  //   );
-  //   if (currentIndex < this.categories.length - 1) {
-  //     this.activeCategoryId = this.categories[currentIndex + 1].id;
-  //   } else {
-  //     this.onSubmit();
-  //   }
-  // }
+  onNext() {
+    // move to next category
+    const currentIndex = this.categories.findIndex(
+      (c) => c.id === this.activeCategoryId
+    );
+    if (currentIndex < this.categories.length - 1) {
+      this.activeCategoryId = this.categories[currentIndex + 1].id;
+    } else {
+      this.onSubmit();
+    }
+  }
 
   onSubmit() {
     if (!this.form.valid) {
@@ -220,11 +220,12 @@ export class CustomerQuestionnaireComponent implements OnInit {
     //add functionality for going back
   }
 
-  showSubmitBtn(): boolean {
+  checkSubmitBtnDisabled(): boolean {
     const currentIndex = this.categories.findIndex(
       (c) => c.id === this.activeCategoryId
     );
-    return currentIndex == this.categories.length - 1;
+    return !this.form.valid && currentIndex == this.categories.length - 1;
+    //return currentIndex == this.categories.length - 1;
   }
   getFormValidationErrors(): string[] {
     const errorMessages: string[] = [];
