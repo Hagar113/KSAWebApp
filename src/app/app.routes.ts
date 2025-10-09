@@ -43,14 +43,14 @@ export const routes: Routes = [
     component: LayoutComponent,
     children: [
       { path: '', redirectTo: 'Register', pathMatch: 'full' }, 
-      { path: 'login', component:LoginComponent, canActivate:[authorizeGuard]},
+      { path: 'login', component:LoginComponent},
 
-      { path: 'Register', component: RegisterComponent, canActivate:[authorizeGuard]},
-      { path: 'TermsAndConditions', component: TermsAndConditionsComponent, canActivate:[authorizeGuard]},
-      { path: 'CreatePassword', component: CreatePasswordComponent ,canActivate:[authorizeGuard]},
-      { path: 'confirmPin', component: ConfirmPinComponent,canActivate:[authorizeGuard]},
-      { path: 'ForgetPassword', component: ForgetPasswordComponent ,canActivate:[authorizeGuard]},
-      { path: 'CustomerQuestionnaire', component: CustomerQuestionnaireComponent ,canActivate:[authorizeGuard]},
+      { path: 'Register', component: RegisterComponent},
+      { path: 'TermsAndConditions', component: TermsAndConditionsComponent},
+      { path: 'CreatePassword', component: CreatePasswordComponent },
+      { path: 'confirmPin', component: ConfirmPinComponent},
+      { path: 'ForgetPassword', component: ForgetPasswordComponent },
+      { path: 'CustomerQuestionnaire', component: CustomerQuestionnaireComponent},
 
       { path: 'HomePage', component: HomePageComponent },// canActivate:[authorizeGuard]},
       { path: 'HowToInstallment', component: HowToInstallmentComponent },
