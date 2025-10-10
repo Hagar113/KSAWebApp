@@ -17,8 +17,10 @@ export class CreatePasswordComponent {
 
   phoneNumber: string = '';
   otpCode: string = '';
-  flow: 'register' | 'forget' = 'register';
+  flow: 'register' | 'forget' | 'TempPass' = 'register'; 
   userId?: any = 0;
+  isTemporaryPassword: boolean = false;
+oldPIN: string = ''; 
 
   constructor(private router: Router, private auth: AuthService) {
     const nav = this.router.getCurrentNavigation();
@@ -28,6 +30,9 @@ export class CreatePasswordComponent {
     this.otpCode = state?.['otpCode'] ?? '';
     this.flow = state?.['flow'] ?? 'register';
     this.userId = state?.['userId'];
+    this.isTemporaryPassword = state?.['isTemporaryPassword'] ?? false;
+    this.oldPIN = state?.['oldPIN'] ?? '';
+
   }
 
   addDigit(digit: string): void {
@@ -53,37 +58,16 @@ export class CreatePasswordComponent {
     console.log('Flow', this.flow);
     localStorage.setItem('firstPin', this.currentPin);
 
-    this.router.navigate(['/confirmPin'], {
-      state: {
-        flow: this.flow,
-        mobile: this.phoneNumber,
-        otpCode: this.otpCode,
-        userId: this.flow == 'forget' ? 0 : this.userId,
-      },
-    });
-    // if (this.flow == 'forget') {
-    //   console.log('Hello From Forget Flow');
-    //   setTimeout(() => {
-    //     this.router.navigate(['/confirmPin'], {
-    //       state: {
-    //         flow: this.flow,
-    //         mobile: this.phoneNumber,
-    //         otpCode: this.otpCode,
-    //       },
-    //     });
-    //   }, 200);
-    // } else {
-    //   setTimeout(() => {
-    //     this.router.navigate(['/confirmPin'], {
-    //       state: {
-    //         flow: this.flow,
-    //         mobile: this.phoneNumber,
-    //         otpCode: this.otpCode,
-    //         // userId: this.flow == 'forget' ? 0 : this.userId,
-    //       },
-    //     });
-    //   }, 200);
-    // }
+    const targetState: any = {
+      flow: this.flow,
+      mobile: this.phoneNumber,
+      otpCode: this.otpCode,
+      userId: this.flow === 'forget' ? 0 : this.userId,
+      isTemporaryPassword: this.isTemporaryPassword,
+        oldPIN: this.oldPIN  
+    };
+
+    this.router.navigate(['/confirmPin'], { state: targetState });
   }
 
   @HostListener('document:keydown', ['$event'])

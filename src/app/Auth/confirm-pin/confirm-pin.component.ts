@@ -18,11 +18,12 @@ export class ConfirmPinComponent {
   showPopup: boolean = false;
   popupState: 'loading' | 'success' | 'error' | null = null;
 
-  flow: 'register' | 'forget' = 'register';
+  flow: 'register' | 'forget' | 'TempPass' = 'register';
   phoneNumber: string = '';
   otpCode: string = '';
   userId?: number;
-
+  isTemporaryPassword: boolean = false;
+  oldPIN: string = ''; 
   constructor(private router: Router, private auth: AuthService) {
     const nav = this.router.getCurrentNavigation();
     const state = nav?.extras?.state as { [key: string]: any } | undefined;
@@ -30,7 +31,11 @@ export class ConfirmPinComponent {
     this.flow = state?.['flow'] ?? 'register';
     this.phoneNumber = state?.['mobile'] ?? '';
     this.otpCode = state?.['otpCode'] ?? '';
-    if (this.flow == 'register') {
+    this.userId = state?.['userId'];
+    this.isTemporaryPassword = state?.['isTemporaryPassword'] ?? false;
+    this.oldPIN = state?.['oldPIN'] ?? '';
+
+    if (this.flow === 'register') {
       this.userId = this.auth.getuserId();
     }
   }
@@ -38,11 +43,10 @@ export class ConfirmPinComponent {
   goBack() {
     this.router.navigate(['/CreatePassword']);
   }
+
   addDigit(digit: string): void {
     if (this.currentPin.length >= this.maxLength) return;
-
     this.currentPin += digit;
-
     if (this.currentPin.length === this.maxLength) {
       this.validatePin();
     }
@@ -74,8 +78,9 @@ export class ConfirmPinComponent {
     this.popupState = 'loading';
 
     setTimeout(() => {
-      if (this.currentPin === firstPin) this.createPin();
-      else {
+      if (this.currentPin === firstPin) {
+        this.createPin();
+      } else {
         this.popupState = 'error';
         this.currentPin = '';
       }
@@ -108,19 +113,58 @@ export class ConfirmPinComponent {
             this.popupState = 'error';
           }
         },
-
         error: (err) => {
           console.error('ResetPIN failed:', err);
           this.popupState = 'error';
         },
       });
+    } else if (this.flow === 'TempPass') {
+      // TempPass flow
+      if (!this.userId) {
+        console.error('userId is required for TempPass flow');
+        this.popupState = 'error';
+        return;
+      }
+
+      const payload = {
+        oldPIN: this.oldPIN,
+  newPIN: this.currentPin,
+  confirmNewPIN: this.currentPin,
+      };
+
+      this.auth.changePin(payload).subscribe({
+        next: (res) => {
+          if (res.isSuccess) {
+            this.popupState = 'success';
+            this.auth.storeToken(res.data); 
+
+            setTimeout(() => {
+              this.router.navigate(['/HomePage'], {
+                state: {
+                  flow: 'register',
+                  userId: this.userId,
+                  mobile: this.phoneNumber,
+                  isTemporaryPassword: false,
+                },
+              });
+            }, 2000);
+          } else {
+            this.popupState = 'error';
+          }
+        },
+        error: (err) => {
+          console.error('ChangePIN failed:', err);
+          this.popupState = 'error';
+        },
+      });
     } else {
+      // Register flow
       if (!this.userId) {
         console.error('userId is required for CreatePIN/ResetPIN');
         this.popupState = 'error';
         return;
       }
-      // Register flow
+
       this.auth
         .createPin(this.currentPin, this.currentPin, this.userId)
         .subscribe({
@@ -128,7 +172,7 @@ export class ConfirmPinComponent {
             this.popupState = 'success';
             this.auth.storeToken(res.data);
 
-            if (this.auth.getFromSession("existUser") === 'false') {
+            if (this.auth.getFromSession('existUser') === 'false') {
               this.router.navigate(['/CouponApproval']);
             } else {
               this.router.navigate(['/HomePage']);

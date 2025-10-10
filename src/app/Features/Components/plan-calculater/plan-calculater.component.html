@@ -1,7 +1,5 @@
 <div class="mobile-container">
- 
-
-   <header class="header">
+  <header class="header">
     <div class="header-actions">
       <button class="back-btn" type="button" (click)="onBack()">
         <div class="back-icon"></div>
@@ -36,7 +34,10 @@
               <span class="payment-label">القسط الشهري</span>
               <div class="payment-amount">
                 <img src="icons/vector.svg" class="currency-icon" />
-                <span class="amount">{{ plan.monthlyPaid }}</span>
+                <!-- <span class="amount">{{ plan.monthlyPaid }}</span> -->
+                <span class="amount">{{
+                  plan.monthlyPaid | number : "1.0-2"
+                }}</span>
               </div>
             </div>
             <div class="divider"></div>

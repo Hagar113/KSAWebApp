@@ -135,7 +135,16 @@ export class AuthService {
       }
     );
   }
-
+    changePin(payload: {
+        oldPIN: string;
+        newPIN: string;
+        confirmNewPIN: string;
+      }): Observable<ApiResponse<string>> {
+        return this.http.post<ApiResponse<string>>(
+          `${this.baseUrl}/Passwords/ChangePIN`,
+          payload
+        );
+      }
   mobileAppLogin(mobile: string, pin: string) {
     return this.http.post<ApiResponse<any>>(
       `${this.baseUrl}/Authentication/MobileAppLogin`,
