@@ -11,7 +11,7 @@ export class WebSocketService {
 
   Connect(userId: number) {
     return this.CreateConnection(
-      `ws://172.21.40.30:8051?role=client&userId=${userId}`
+      `ws://34.166.85.79/30051?role=client&userId=${userId}`
     );
   }
 
