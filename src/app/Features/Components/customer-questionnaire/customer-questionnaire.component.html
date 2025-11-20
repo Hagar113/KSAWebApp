@@ -1,7 +1,7 @@
 <!-- customer-questionnaire.component.html -->
 <header class="header">
   <div class="header-actions">
-    <button class="back-btn" type="button" (click)="onBack()">
+    <button class="back-btn" (click)="goToFirstCategory()">
       <div class="back-icon"></div>
     </button>
     <h1 class="page-title">طلب تقسيط</h1>
@@ -21,7 +21,7 @@
         <div
           class="step"
           [class.active]="c.id === activeCategoryId || c.id === 1"
-          (click)="activeCategoryId = c.id"
+          [class.disabled]="true"
         >
           <!-- Personal Info -->
           <svg
@@ -85,7 +85,13 @@
         <!-- Dropdown -->
         <div *ngIf="q.typeID === 2" class="col pb-2">
           <label class="input-label">{{ q.text }}</label>
-          <select class="custom-select" [formControlName]="q.questionId" [ngClass]="{ 'placeholder-selected': !form.get(q.questionId.toString())?.value }">
+          <select
+            class="custom-select"
+            [formControlName]="q.questionId"
+            [ngClass]="{
+              'placeholder-selected': !form.get(q.questionId.toString())?.value
+            }"
+          >
             <option value="" disabled selected hidden>{{ q.hint }}</option>
             <option *ngFor="let o of q.options" [value]="o.value">
               {{ o.text }}
@@ -129,14 +135,14 @@
         </div>
       </ng-container>
     </div>
-<!--    <div *ngIf="showSubmitBtn() && !this.form.valid" class="error-msg my-3">-->
-<!--      {{errors}}-->
-<!--    </div>-->
+    <!--    <div *ngIf="showSubmitBtn() && !this.form.valid" class="error-msg my-3">-->
+    <!--      {{errors}}-->
+    <!--    </div>-->
     <button
       class="mb-4"
       type="button"
       (click)="onNext()"
-      [disabled]="checkSubmitBtnDisabled()"
+      [disabled]="isCurrentCategoryInvalid()"
     >
       متابعه
     </button>

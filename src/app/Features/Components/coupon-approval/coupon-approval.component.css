@@ -45,7 +45,11 @@ body {
   gap: 32px;
   width: 100%;
 }
-
+.currency-icon {
+  margin-right: 4px;
+  font-size: 14px;
+  color: #020202;
+}
 .congratulation-text {
   text-align: center;
   color: #0f434b;

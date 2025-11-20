@@ -188,14 +188,14 @@ private updateChoiceAfterRecalculate(index: number, downPayment: number, updated
 
   isSelected(plan: Plan, itemIndex: number): boolean {
     return this.selectedChoices.some(
-      (c) => c.itemIndex === itemIndex && c.plan.months === plan.months
+      (c) => c.itemIndex === itemIndex && c.plan?.months === plan.months
     );
   }
 
   isPlanDisabled(plan: Plan, itemIndex: number): boolean {
     const otherSelected = this.selectedChoices
       .filter((c) => c.itemIndex !== itemIndex && c.plan)
-      .reduce((sum, c) => sum + c.plan.monthlyPaid, 0);
+      .reduce((sum, c) => sum + c.plan?.monthlyPaid, 0);
 
     return otherSelected + plan.monthlyPaid > this.response.dbr;
   }

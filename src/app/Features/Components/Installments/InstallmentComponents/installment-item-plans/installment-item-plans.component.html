@@ -6,8 +6,10 @@
         <button class="back-btn" type="button" (click)="onBack()">
           <div class="back-icon"></div>
         </button>
-
-        <h1 class="page-title">خطط التقسيط</h1>
+        <div class="header-bottom">
+          <h1 class="page-title">خطط التقسيط</h1>
+          <p class="page-subtitle">اختر خطة التقسيط التي تناسبك</p>
+        </div>
 
         <button class="download-btn" type="button" (click)="onDownloadApp()">
           <img src="icons/download.svg" />
@@ -15,9 +17,9 @@
         </button>
       </div>
 
-      <div class="header-bottom">
+      <!-- <div class="header-bottom">
         <p class="page-subtitle">اختر خطة التقسيط التي تناسبك</p>
-      </div>
+      </div> -->
     </div>
   </header>
 
@@ -27,7 +29,7 @@
       <label class="section-label">الدفعة المقدمة</label>
       <div class="input-container">
         <div class="input-wrapper">
-          <span class="currency-label">SAR</span>
+          <img src="icons/vector.svg" class="currency-icon" />
           <input
             type="number"
             [(ngModel)]="response.items[0].downPayment"
@@ -155,7 +157,7 @@
         <label class="section-label"> الدفعة المقدمة </label>
         <div class="input-container">
           <div class="input-wrapper">
-            <span class="currency-label">SAR</span>
+            <img src="icons/vector.svg" class="currency-icon" />
             <input
               type="number"
               [(ngModel)]="response.items[currentIndex].downPayment"
@@ -238,11 +240,14 @@
     <div class="continue-section">
       <button
         class="continue-btn"
-        [disabled]="!isItemSelected(currentIndex)"
+        [disabled]="
+          !isItemSelected(currentIndex) ||
+          (currentIndex === response.items.length - 1 && !isAllItemsSelected())
+        "
         (click)="nextItem()"
       >
-        {{ currentIndex < response.items.length - 1 ? "التالي" : "إنهاء" }}
+        {{ currentIndex < response.items.length - 1 ? "متابعة" : "متابعة" }}
       </button>
-    </div>    
+    </div>
   </ng-template>
 </div>

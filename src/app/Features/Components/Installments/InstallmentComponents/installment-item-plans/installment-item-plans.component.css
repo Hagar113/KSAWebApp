@@ -70,7 +70,7 @@
   height: 51px;
   box-sizing: border-box;
   width: 100%;
-  max-width: 343px; /* يخلي الـ wrapper يوسع براحة */
+  max-width: 343px; 
   /* margin: 10px auto 0; */
 }
 
@@ -188,7 +188,7 @@
 }
 
 .card-container::-webkit-scrollbar-thumb {
-  background-color: #24abc0;
+  /* background-color: #24abc0; */
   border-radius: 3px;
 }
 
@@ -224,17 +224,12 @@
   margin-inline: auto;
 }
 
-.installment-card:hover {
-  border-color: #24abc0;
-  box-shadow: 0 4px 12px rgba(36, 171, 192, 0.15);
-  transform: translateY(-2px);
-}
+
 
 .installment-card.highlighted,
 .installment-cardItem.highlighted {
-  border: 2px solid #24abc0;
-  box-shadow: 0 4px 16px rgba(36, 171, 192, 0.2);
-  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  border: 1.5px solid #24abc0;
+  /* box-shadow: 0 4px 16px rgba(36, 171, 192, 0.2); */
 }
 
 .card-content {
@@ -334,10 +329,10 @@
 }
 
 .divider-line {
-  width: 1px;
-  height: 50px;
-  background: linear-gradient(to bottom, transparent, #3c3c3c, transparent);
-  opacity: 0.3;
+ width: 1px;
+height: 67px;
+ 
+  background: #3C3C3C;
 }
 
 .continue-section {
@@ -404,9 +399,9 @@
   border: none;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-  width: 160px;
+  width: 150px;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(36, 171, 192, 0.3);
+  /* box-shadow: 0 2px 8px rgba(36, 171, 192, 0.3); */
 }
 
 .download-btn:hover {
@@ -449,28 +444,27 @@
 }
 
 .page-title {
-  font-family: "Tajawal";
-  font-weight: 800;
-  font-size: 18px;
-  line-height: 22px;
-  color: #0f434b;
-  margin: 0;
-  text-align: center;
-  flex: 1;
+ color: var(--Text-Color-1, #0F434B);
+font-family: Tajawal;
+font-size: 24px;
+font-style: normal;
+font-weight: 800;
+line-height: normal;
 }
 
 .page-subtitle {
-  font-family: "Tajawal";
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 17px;
-  text-align: right;
-  color: #697b7e;
+  color: var(--Text-Color-2, #697B7E);
+text-align: right;
+font-family: Tajawal;
+font-size: 14px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
 }
 
 .input-wrapper {
   width: 100%;
-  max-width: 600px; /* بدلي الرقم حسب اللي عايزاه */
+  max-width: 600px; 
   height: 51px;
   border-radius: 12px;
   padding: 8px 16px;
@@ -546,24 +540,20 @@
   cursor: pointer;
   padding: 8px 16px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 16px;
   color: #021e27;
   direction: rtl;
   border: 1px solid #e2e8f0;
-  transition: all 0.2s ease;
+  /* transition: all 0.2s ease; */
 }
 
 .item-name-label.selected-item {
-  border: 2px solid #24abc0;
-  box-shadow: 0px 4px 25px 0px #00000026;
-  background: #f0f9ff;
+  border: 1.5px solid #24abc0;
+  /* box-shadow: 0px 4px 25px 0px #00000026; */
+  /* background: #f0f9ff; */
 }
 
-.item-name-label:hover {
-  transform: translateY(-2px);
-  box-shadow: 0px 4px 25px 0px #00000026;
-  background: #f0f9ff;
-}
+
 
 .product-label .section-label {
   color: #697b7e;
@@ -602,21 +592,26 @@
 }
 
 .plans-label {
-  font-family: Tajawal;
-  font-weight: 500;
-  font-size: 16px;
-  color: #697b7e;
-  margin-bottom: 8px;
-  display: block;
+ color: var(--Text-Color-1, #0F434B);
+text-align: right;
+font-family: Tajawal;
+font-size: 16px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
+position: relative;
+  top: -12px;
 }
 .plans-labelItem {
-  font-family: Tajawal;
-  font-weight: 500;
-  font-size: 16px;
-  color: #697b7e;
-  margin-bottom: 8px;
-  margin-right: 17px;
-  display: block;
+ color: var(--Text-Color-1, #0F434B);
+text-align: right;
+font-family: Tajawal;
+font-size: 16px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
+  margin-right: 28px; 
+
 }
 .scrollable-template {
   max-height: 500px;

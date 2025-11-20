@@ -150,17 +150,19 @@
                   {{ formatDateToDMY(installment.dueDate) }}
                 </div>
               </div>
-              <div
-                class="status-badge"
-                (click)="goToPaymentPage(installment)"
-                [ngClass]="{
-                  'badge-active': installment.status === 'نشط',
-                  'badge-ended': installment.status === 2,
-                  'badge-payable': installment.status === 1
-                }"
-              >
-                {{ installment.status == 1 ? "دفع" : "انتهي" }}
-              </div>
+            <div
+  class="status-badge"
+  [class.disabled]="!installment.canPay && installment.status == 1"
+  (click)="installment.canPay && installment.status == 1 ? goToPaymentPage(installment) : null"
+  [ngClass]="{
+    'badge-active': installment.status === 'نشط',
+    'badge-ended': installment.status === 2,
+    'badge-payable': installment.status === 1
+  }"
+>
+  {{ installment.status == 1 ? "دفع" : "انتهي" }}
+</div>
+
             </div>
             <div
               class="divider"

@@ -12,6 +12,11 @@ body {
   align-items: center;
   padding: 20px;
 }
+.status-badge.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
 
 .transaction-details {
   width: 393px;

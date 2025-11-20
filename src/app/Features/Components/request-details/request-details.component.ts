@@ -79,6 +79,8 @@ export class RequestDetailsComponent implements OnInit {
       : this.installments.slice(0, this.maxVisible);
   }
   // =================== Navigation Methods ===================
+  canPay: boolean = true; 
+
   getRequestDetails() {
     this.loan.getTransactionDetails(this.transactionId).subscribe({
       next: (response) => {
@@ -88,6 +90,8 @@ export class RequestDetailsComponent implements OnInit {
           response.data.totalAmount - response.data.restAmount;
         this.installments = response.data.depositsResponses;
         this.product = response.data;
+        this.canPay = response.data.canPay;
+
       },
     });
   }

@@ -82,6 +82,30 @@ export class CustomerQuestionnaireComponent implements OnInit {
       (q) => q.questionCategoryID === this.activeCategoryId
     );
   }
+goToFirstCategory() {
+  this.activeCategoryId = this.categories[0].id;
+}
+isCurrentCategoryInvalid(): boolean {
+  if (!this.categories.length) return true;
+
+  const currentCategoryId = this.activeCategoryId;
+  const currentQuestions = this.allQuestions.filter(
+    q => q.questionCategoryID === currentCategoryId
+  );
+
+  const requiredQuestions = currentQuestions.filter(q => q.isRequired);
+
+  for (const q of requiredQuestions) {
+    const control = this.form.get(q.questionId.toString());
+    if (!control || control.invalid || !control.value) {
+      return true; 
+    }
+  }
+
+  return false; 
+}
+
+
 
   buildForm() {
     const group: any = {};

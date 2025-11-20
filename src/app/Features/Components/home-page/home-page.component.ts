@@ -89,15 +89,15 @@ export class HomePageComponent implements OnInit {
   goToCoupon() {
     this.router.navigate(['/CouponApproval']);
   }
-  /** Clipboard */
-  copyCouponCode() {
-    if (!this.couponCode) return;
+  // /** Clipboard */
+  // copyCouponCode() {
+  //   if (!this.couponCode) return;
 
-    navigator.clipboard.writeText(this.couponCode).then(() => {
-      this.showToast('تم نسخ الكوبون');
-    });
-    this.goToCoupon();
-  }
+  //   navigator.clipboard.writeText(this.couponCode).then(() => {
+  //     this.showToast('تم نسخ الكوبون');
+  //   });
+  //   this.goToCoupon();
+  // }
 
   /** Toast */
   private showToast(message: string) {
