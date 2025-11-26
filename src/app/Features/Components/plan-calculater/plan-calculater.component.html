@@ -34,7 +34,10 @@
               <span class="payment-label">القسط الشهري</span>
               <div class="payment-amount">
                 <img src="icons/vector.svg" class="currency-icon" />
-                <span class="amount">{{ plan.monthlyPaid.toFixed(2) }}</span>
+                <!-- <span class="amount">{{ plan.monthlyPaid }}</span> -->
+                <span class="amount">{{
+                  plan.monthlyPaid | number : "1.0-2"
+                }}</span>
               </div>
             </div>
             <div class="divider"></div>

@@ -354,10 +354,14 @@ input::placeholder {
 }
 
 .popup-btn {
-  background: #1d71b8;
+  background: #24abc0;
   color: #fff;
   border: none;
   padding: 10px 18px;
   border-radius: 8px;
   cursor: pointer;
 }
+
+
+
+

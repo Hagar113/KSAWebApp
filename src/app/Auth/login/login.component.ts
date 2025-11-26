@@ -4,14 +4,25 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AuthService } from '../../Shared/Services/AuthService/auth-service';
 
+// interface LoginResponse {
+//   isSuccess: boolean;
+//   message?: string;
+//   data?:  string;
+  
+//   code?: number;
+//   exception?: any;
+// }
+
 interface LoginResponse {
   isSuccess: boolean;
   message?: string;
-  data?: string;
+  data: {
+    token: string;
+    isTemporaryPassword: boolean;
+  };
   code?: number;
   exception?: any;
 }
-
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -33,50 +44,79 @@ export class LoginComponent {
   lockMinutes: number = 15;
 
   constructor(private router: Router, private auth: AuthService) {
-    this.checkLockStatus();
+    // this.checkLockStatus();
   }
 
   // ================= Public Methods =================
 
-  onSubmit(form: NgForm): void {
-    this.phoneError = '';
-    this.passwordError = '';
+ onSubmit(form: NgForm): void {
+  this.phoneError = '';
+  this.passwordError = '';
 
-    if (!form.valid) {
-      this.markFormAsTouched(form);
-      return;
-    }
+  if (!form.valid) {
+    this.markFormAsTouched(form);
+    return;
+  }
 
-    if (this.isLocked()) return;
+  // if (this.isLocked()) return;
 
   let trimmedPhone = this.phoneNumber.trim();
-    const trimmedPass = this.password.trim();
-if (!/^[0-9]{9}$/.test(trimmedPhone)) {
+  const trimmedPass = this.password.trim();
+
+  if (!/^[0-9]{9}$/.test(trimmedPhone)) {
     this.phoneError = 'رقم الجوال يجب أن يكون 9 أرقام فقط';
     return;
   }
 
   trimmedPhone = `966${trimmedPhone}`;
 
-    this.auth.mobileAppLogin(trimmedPhone, trimmedPass).subscribe({
-      next: (res: LoginResponse) => {
-        if (res.isSuccess && res.data) {
-          this.auth.storeToken(res.data);
-          this.router.navigate(['/HomePage']);
-        } else {
-          this.phoneError = 'تأكد من إدخال رقم جوال صحيح';
-          this.passwordError = 'تأكد من إدخال رقم سري صحيح';
-          this.handleFailedAttempt();
-        }
-      },
-      error: (err) => {
-        console.log('API Error:', err);
-        this.phoneError = 'تأكد من إدخال رقم جوال صحيح';
-        this.passwordError = 'تأكد من إدخال رقم سري صحيح';
-        this.handleFailedAttempt();
-      },
+  this.auth.mobileAppLogin(trimmedPhone, trimmedPass).subscribe({
+    next: (res: LoginResponse) => {
+      if (res.isSuccess && res.data) {
+        this.auth.storeToken(res.data.token);
+
+      this.showPopupMessage(res.message || 'تم تسجيل الدخول بنجاح.', () => {
+      if (res.data!.isTemporaryPassword) {
+      this.router.navigate(['/CreatePassword'], {
+      state: { isTemporaryPassword: res.data!.isTemporaryPassword,
+      userId: this.auth.getuserId(), 
+      mobile: trimmedPhone,
+      flow: 'TempPass',
+      oldPIN: trimmedPass  
+
+      }
     });
+  } else {
+    this.router.navigate(['/HomePage']);
   }
+});
+
+      } else {
+        this.showPopupMessage(res.message || 'تأكد من إدخال رقم الجوال أو كلمة المرور بشكل صحيح.');
+        // this.handleFailedAttempt();
+      }
+    },
+    error: (err) => {
+      console.error('API Error:', err);
+      const message =
+        err.error?.message || 'حدث خطأ أثناء الاتصال بالخادم. حاول لاحقاً.';
+      this.showPopupMessage(message);
+      // this.handleFailedAttempt();
+    }
+  });
+}
+
+
+private popupCallback?: () => void;
+
+showPopupMessage(message: string, callback?: () => void): void {
+  this.popupMessage = message;
+  this.showPopup = true;
+  this.popupCallback = callback;
+}
+
+
+
 
   onSignup(): void {
     this.router.navigate(['/Register']);
@@ -101,59 +141,64 @@ if (!/^[0-9]{9}$/.test(trimmedPhone)) {
     else alert('الرابط متاح فقط على الهواتف المحمولة');
   }
 
-  closePopup(): void {
-    this.showPopup = false;
+ closePopup(): void {
+  this.showPopup = false;
+  if (this.popupCallback) {
+    this.popupCallback();
+    this.popupCallback = undefined;
   }
+}
+
 
   // ================= Private Methods =================
 
-  private handleFailedAttempt(): void {
-    this.attempts++;
-    if (this.attempts >= this.maxAttempts) {
-      const lockUntil = new Date();
-      lockUntil.setMinutes(lockUntil.getMinutes() + this.lockMinutes);
-      localStorage.setItem('loginLockTime', lockUntil.toISOString());
-      this.showError(
-        `لقد تجاوزت الحد الأقصى لمحاولات تسجيل الدخول! حاول مرة أخرى بعد ${this.lockMinutes} دقيقة.`
-      );
-    }
-  }
+  // private handleFailedAttempt(): void {
+  //   this.attempts++;
+  //   if (this.attempts >= this.maxAttempts) {
+  //     const lockUntil = new Date();
+  //     lockUntil.setMinutes(lockUntil.getMinutes() + this.lockMinutes);
+  //     localStorage.setItem('loginLockTime', lockUntil.toISOString());
+  //     this.showError(
+  //       `لقد تجاوزت الحد الأقصى لمحاولات تسجيل الدخول! حاول مرة أخرى بعد ${this.lockMinutes} دقيقة.`
+  //     );
+  //   }
+  // }
 
-  private checkLockStatus(): void {
-    const lockTime = localStorage.getItem('loginLockTime');
-    if (lockTime) {
-      const lockedUntil = new Date(lockTime).getTime();
-      const now = new Date().getTime();
-      if (now < lockedUntil) {
-        const remaining = Math.ceil((lockedUntil - now) / 60000);
-        this.showError(
-          `لقد تجاوزت الحد الأقصى للمحاولات! حاول مرة أخرى بعد ${remaining} دقيقة.`
-        );
-      } else {
-        this.attempts = 0;
-        localStorage.removeItem('loginLockTime');
-      }
-    }
-  }
+  // private checkLockStatus(): void {
+  //   const lockTime = localStorage.getItem('loginLockTime');
+  //   if (lockTime) {
+  //     const lockedUntil = new Date(lockTime).getTime();
+  //     const now = new Date().getTime();
+  //     if (now < lockedUntil) {
+  //       const remaining = Math.ceil((lockedUntil - now) / 60000);
+  //       this.showError(
+  //         `لقد تجاوزت الحد الأقصى للمحاولات! حاول مرة أخرى بعد ${remaining} دقيقة.`
+  //       );
+  //     } else {
+  //       this.attempts = 0;
+  //       localStorage.removeItem('loginLockTime');
+  //     }
+  //   }
+  // }
 
-  private isLocked(): boolean {
-    const lockTime = localStorage.getItem('loginLockTime');
-    if (!lockTime) return false;
+  // private isLocked(): boolean {
+  //   const lockTime = localStorage.getItem('loginLockTime');
+  //   if (!lockTime) return false;
 
-    const lockedUntil = new Date(lockTime).getTime();
-    const now = new Date().getTime();
-    if (now < lockedUntil) {
-      const remaining = Math.ceil((lockedUntil - now) / 60000);
-      this.showError(
-        `لقد تجاوزت الحد الأقصى للمحاولات! حاول مرة أخرى بعد ${remaining} دقيقة.`
-      );
-      return true;
-    } else {
-      this.attempts = 0;
-      localStorage.removeItem('loginLockTime');
-      return false;
-    }
-  }
+  //   const lockedUntil = new Date(lockTime).getTime();
+  //   const now = new Date().getTime();
+  //   if (now < lockedUntil) {
+  //     const remaining = Math.ceil((lockedUntil - now) / 60000);
+  //     this.showError(
+  //       `لقد تجاوزت الحد الأقصى للمحاولات! حاول مرة أخرى بعد ${remaining} دقيقة.`
+  //     );
+  //     return true;
+  //   } else {
+  //     this.attempts = 0;
+  //     localStorage.removeItem('loginLockTime');
+  //     return false;
+  //   }
+  // }
 
   private showError(message: string): void {
     this.popupMessage = message;
