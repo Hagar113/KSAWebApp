@@ -1,6 +1,6 @@
 export const environment = {
-  LoanUrl: 'http://34.166.85.79:30051/api',
-  auth: 'http://34.166.85.79:30071/api',
+  LoanUrl: 'https://apimanager-ksa.eg-aman.com:30070/loans/v1',
+  auth: 'https://apimanager-ksa.eg-aman.com:30070/auth/v1',
   // apiUrl: 'https://localhost:8243',
   wsUrl: 'ws://34.166.85.79:30051',
   production: false,
