@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-verification-code',
@@ -46,8 +47,16 @@ popupType: 'nafath' | 'expired' | 'wrong' = 'nafath';
   flow: 'register' | 'forget' = 'register';
   otpDigits: string[] = ['', '', '', ''];
 
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+
   // =================== Constructor ===================
-  constructor(private router: Router, private renderer: Renderer2, private auth: AuthService) {
+  constructor(
+    private router: Router,
+    private renderer: Renderer2,
+    private auth: AuthService,
+    private cmsService: CMSService
+  ) {
     const nav = this.router.getCurrentNavigation();
     const state = nav?.extras?.state as { [key: string]: any } | undefined;
 
@@ -58,6 +67,9 @@ popupType: 'nafath' | 'expired' | 'wrong' = 'nafath';
 
   // =================== Lifecycle ===================
   ngOnInit(): void {
+    // Load CMS content for OTP screen
+    this.loadCMSContent();
+
     if (this.source) {
       this.phoneNumber = this.phone;
       this.nationalId = this.nid;
@@ -67,6 +79,21 @@ popupType: 'nafath' | 'expired' | 'wrong' = 'nafath';
     // if (!this.nationalId || !this.phoneNumber) {
     //   this.router.navigate(['/Register']);
     // }
+  }
+
+  // =================== CMS Content Loading ===================
+  private loadCMSContent(): void {
+    this.cmsService
+      .getSectionStrings('otp_screen', 'ar')
+      .subscribe({
+        next: (content) => {
+          this.cmsContent = content;
+        },
+        error: (err) => {
+          console.error('Error loading CMS content:', err);
+          this.cmsContent = {};
+        },
+      });
   }
 
   ngAfterViewInit(): void {
@@ -97,6 +124,10 @@ popupType: 'nafath' | 'expired' | 'wrong' = 'nafath';
 
   checkAllInputsFilled(elements: HTMLInputElement[]) {
     this.disable = !elements.every((el) => el.value.trim() !== '');
+    // Clear error message when user starts typing
+    if (this.errorMessage && this.popupType === 'wrong') {
+      this.errorMessage = '';
+    }
   }
 
 verifyOtp() {
@@ -129,11 +160,14 @@ verifyOtp() {
       if (msg.includes('expired') || msg.includes('انتهت') || err.status === 410) {
         this.showPopup = true;
         this.popupType = 'expired';
-        this.errorMessage = 'تأكد من إدخال رمز التحقق قبل إنتهاء الوقت المحدد.';
+        this.errorMessage = this.cmsContent['success_screen_subtitle'] || 'تأكد من إدخال رمز التحقق قبل إنتهاء الوقت المحدد.';
       } else {
-        this.showPopup = true;
+        // Show inline error message instead of popup
+        this.showPopup = false;
         this.popupType = 'wrong';
-        this.errorMessage = 'رمز التحقق غير صحيح، حاول مرة أخرى.';
+        this.errorMessage = this.cmsContent['otp_error_message'] || 'رمز التحقق غير صحيح، حاول مرة أخرى.';
+        // Enable resend button when there's an error
+        this.resendDisabled = false;
       }
     }
   });
@@ -161,16 +195,32 @@ startTimer() {
     if (this.resendTimer === 0) {
       clearInterval(this.intervalId);
       this.resendDisabled = false;
+      // Show expired popup automatically when timer reaches zero
+      // Only show if user hasn't entered a complete OTP
+      const otpValue = this.getValues();
+      if (otpValue.length < 4) {
+        this.showPopup = true;
+        this.popupType = 'expired';
+        this.errorMessage = this.cmsContent['success_screen_subtitle'] || 'تأكد من إدخال رمز التحقق قبل إنتهاء الوقت المحدد';
+      }
     }
   }, 1000);
 }
 
 
   reSendOtp() {
-    if (this.resendDisabled) return;
+    // Clear any existing interval before starting a new timer
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
 
+    // Clear inputs and error state
     this.clearInputs();
     this.otpDigits = ['', '', '', ''];
+    this.errorMessage = '';
+    this.popupType = 'nafath';
+    
+    // Start a new timer from the beginning
     this.resendDisabled = true;
     this.resendTimer = 120;
 
@@ -191,11 +241,17 @@ startTimer() {
   clearInputs() {
     this.inputs.toArray().forEach((ref) => (ref.nativeElement.value = ''));
     this.disable = true;
+    this.errorMessage = ''; // Clear error message when clearing inputs
     this.inputs.first?.nativeElement.focus();
   }
 
   backstep() {
     if (this.source) this.back.emit();
     else this.router.navigate(['/Register']);
+  }
+
+  handleResendFromPopup(): void {
+    this.showPopup = false;
+    this.reSendOtp();
   }
 }

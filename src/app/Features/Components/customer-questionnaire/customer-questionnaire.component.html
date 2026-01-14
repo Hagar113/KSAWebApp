@@ -161,21 +161,21 @@
   <div class="popup-content">
     <!-- Nafath Popup -->
     <ng-container *ngIf="popupType === 'nafath'">
-      <h3 class="popup-title">رمز نفاذ للتحقق</h3>
-      <p class="popup-desc">الرجاء فتح تطبيق نفاذ وتأكيد الطلب بالرقم أدناه</p>
+      <h3 class="popup-title">{{ cmsContent['nafath_verification_code_label'] || 'رمز نفاذ للتحقق' }}</h3>
+      <p class="popup-desc">{{ cmsContent['nafath_success_text'] || 'الرجاء فتح تطبيق نفاذ وتأكيد الطلب بالرقم أدناه' }}</p>
 
       <div class="popup-code-box">
         <span>70</span>
       </div>
 
-      <p class="popup-desc">الرجاء فتح تطبيق نفاذ</p>
+      <p class="popup-desc">{{ cmsContent['nafath_amount_box'] || 'الرجاء فتح تطبيق نفاذ' }}</p>
       <p class="timer-text">{{ formatTime(resendTimer) }}</p>
 
       <button class="popup-button" type="button" (click)="openNafathApp()">
-        الذهاب إلى تطبيق نفاذ
+        {{ cmsContent['nafath_cta_button'] || 'الذهاب إلى تطبيق نفاذ' }}
       </button>
 
-      <button class="popup-retry-button" type="button">اعادة المحاولة</button>
+      <button class="popup-retry-button" type="button">{{ cmsContent['nafath_resend_button'] || 'اعادة المحاولة' }}</button>
     </ng-container>
 
     <!-- Expired Popup

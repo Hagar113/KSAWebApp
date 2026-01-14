@@ -19,7 +19,7 @@
       </svg>
     </button>
 
-    <h1 class="title">إنشاء رمز سري جديد</h1>
+    <h1 class="title">{{ cmsContent['otp_title'] || 'إنشاء رمز سري جديد' }}</h1>
   </div>
 
   <!-- Main Content -->
@@ -64,60 +64,45 @@
 </div>
 
 <!-- Unified Popup -->
-<div *ngIf="showPopup" class="popup">
-  <div
-    style="
-      width: 360px;
-      padding: 24px 0 48px;
-      background: #fbfbfb;
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-    "
-  >
-    <div
-      style="
-        width: 60px;
-        height: 5px;
-        background: #efefef;
-        border-radius: 100px;
-      "
-    ></div>
-
+<div *ngIf="showPopup" class="popup-overlay" (click)="showPopup = false">
+  <div class="popup-container" (click)="$event.stopPropagation()">
     <!-- Loading State -->
     <ng-container *ngIf="popupState === 'loading'">
-      <svg
-        width="151"
-        height="150"
-        viewBox="0 0 151 150"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        xmlns:xlink="http://www.w3.org/1999/xlink"
-      >
-        <rect x="0.5" width="150" height="150" fill="url(#pattern0_343_5235)" />
-        <defs>
-          <pattern
-            id="pattern0_343_5235"
-            patternContentUnits="objectBoundingBox"
-            width="1"
-            height="1"
-          >
-            <use xlink:href="#image0_343_5235" transform="scale(0.00666667)" />
-          </pattern>
-          <image
-            id="image0_343_5235"
-            width="150"
-            height="150"
-            preserveAspectRatio="none"
-            xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAYAAAA8AXHiAAAAAXNSR0IArs4c6QAABLFJREFUeF7tmttu60AMA9v//+hz0IcAQZsLaYterTJ9ZrTa4cAOgn5/8QeBAIHvwExGQuALsZAgQgCxIlgZilg4ECGAWBGsDEUsHIgQQKwIVoYiFg5ECCBWBCtDEQsHIgQQK4KVoYiFAxECiBXBylDEwoEIAcSKYGUoYuFAhABiRbAyFLF0B/49iMLvCT/AvBfrkVDvP/X12f9EiVjPFTkq1LOJH8X6oy6rPGbuMtVi/T5+NPvRlzNFuo+npbo/a2QHIy91QqjbR68U63bmqC5GXaZAqJVijXqKIdZjG1c8sUZ9B0OsvmJt/YpErOt+bjj7pt6qq62WPduM+fkOr8NtX4+I9d42BHvP6E8CsXRo3QRr3V3r5fTOWyWvFLBtf20Xa6XKuWXSorXssOVS53ps/emkZK26bLVMayVql0sJ1qbPNovU9rbNtIRgLTptscQ2GuQWrRZsea/LF8h1teXkKsGW97p8gS3rzy49Qi7EykpyZnqFYMv6XXbwGeIf9Nlt5UKs/pZuKRdi9RfrZ8Ozcl3e8+UH7tFjyy23kguxWjr0dKlt5EKsvcQ6+1q8rO/LDtqvv9Ybn3lyXdL5JYe0rmjf5Y7KdUnnlxyyb3ftN28rF2K1d+flgkfF+hka7T46fO/Ottn+qFzR7qPDt6lm/0XbyYVY+0t15ieIWP+xwTP62uoWR55asf5jg7eqZMayR8SKfYlHrBlS3W5xRK6IA5Ghs7ra6jZHxIo8tRBrK2+kZY/IVe5B+UDp6oSSBBArSffDZ7tylT9gygd+eKFdru+KVf49C7G6qFC7B2LV8mTaHQFXrtKHTOkwam1FALFa1TFnGVes0u9ZPLHmiPT7Jog1t9vlN3PlKnvQlA1ajpAFHhFALLyIEECsCFaGIhYORAggVgQrQ12xyn5y4Mv7bPkQa3a/y26HWMvQzz4YsWb3u+x2iLUM/eyDEWt2v8tuh1jL0M8+GLFm97vsdq5YZT8/lQ1aho6DXxFALPyIEECsCFaGIhYORAggVgQrQxELByIEECuClaGOWKW/EJQOo8d2BBCrXSVzFlLkKn/AlA+c08eom7ySK+JAZOioSmZd5l6waPfR4bM64TYOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQwCxHFpkZQKIJaMi6BBALIcWWZkAYsmoCDoEEMuhRVYmgFgyKoIOAcRyaJGVCSCWjIqgQ+A/Q79Jlw+A5DMAAAAASUVORK5CYII="
+      <!-- Drag Handle -->
+      <div class="popup-handle"></div>
+      
+      <!-- Loading Spinner -->
+      <div class="loading-spinner-container">
+        <img
+          *ngIf="loadingPopupContent['processing_loading_animation']"
+          [src]="loadingPopupContent['processing_loading_animation']"
+          alt="Loading"
+          class="loading-animation"
+        />
+        <svg
+          *ngIf="!loadingPopupContent['processing_loading_animation']"
+          class="loading-spinner"
+          viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle
+            class="spinner-circle"
+            cx="50"
+            cy="50"
+            r="45"
+            fill="none"
+            stroke="#000000"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-dasharray="283"
+            stroke-dashoffset="70"
           />
-        </defs>
-      </svg>
+        </svg>
+      </div>
 
-      <div style="text-align: center; font-size: 18px; font-weight: 700">
-        جاري تنفيذ طلبك
+      <!-- Loading Text -->
+      <div class="loading-text">
+        {{ loadingPopupContent['processing_text'] || 'جاري تنفيذ طلبك' }}
       </div>
     </ng-container>
 
@@ -192,7 +177,7 @@
           font-weight: 700;
         "
       >
-        خطا في انشاء الرمز
+        {{ failPopupContent['request_checking_error_text'] || 'خطا في انشاء الرمز' }}
       </div>
 
       <button
@@ -211,7 +196,7 @@
           width: 80%;
         "
       >
-        حاول مرة اخري
+        {{ failPopupContent['request_checking_retry_text'] || 'حاول مرة اخري' }}
       </button>
     </ng-container>
   </div>

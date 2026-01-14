@@ -15,8 +15,7 @@
                 class="Frme380"
                 data-layer="مبروك يا عادل! تم قبول طلبك والآن أنت مؤهل للحصول على الحد الائتماني بحد أقصى للتقسيط .ويرجى التوجه الكاشير واعطائه الكوبون"
               >
-                مبروك يا عادل! تم قبول طلبك والآن أنت مؤهل للحصول على الحد
-                الائتماني بحد أقصى للتقسيط .ويرجى التوجه الكاشير واعطائه الكوبون
+                {{ cmsContent['coupon_success_message'] || 'مبروك يا عادل! تم قبول طلبك والآن أنت مؤهل للحصول على الحد الائتماني بحد أقصى للتقسيط .ويرجى التوجه الكاشير واعطائه الكوبون' }}
               </div>
             </div>
             <div data-layer="Frame 1984077561" class="Frame1984077561">
@@ -70,7 +69,7 @@
             <div data-layer="Frame 1984079093" class="Frame1984079093">
               <div data-layer="Frame 1984079093" class="Frame1984079093">
                 <div Fra84079093 data-layer="رقم الشراء" class="delivery-code">
-                  رقم الشراء
+                  {{ cmsContent['coupon_purchase_number_label'] || 'رقم الشراء' }}
                 </div>
                 <div data-layer="Frame 1984079091" class="Frame1984079091">
                   <div data-layer="Frame 1984079092" class="Frame1984079092">
@@ -207,7 +206,7 @@
                       font-weight: 700;
                       word-wrap: break-word;
                     "
-                    >ملحوظة</span
+                    >{{ cmsContent['coupon_note_label'] || 'ملحوظة' }}</span
                   ><span
                     style="
                       color: #0f434b;
@@ -217,8 +216,7 @@
                       word-wrap: break-word;
                     "
                   >
-                    : في حالة عدم تحديث الصفحة بعد إعطاء الكاشير رمز الـ QR،
-                    يُرجى الضغط على زر التحديث
+                    : {{ cmsContent['coupon_note_text'] || 'في حالة عدم تحديث الصفحة بعد إعطاء الكاشير رمز الـ QR، يُرجى الضغط على زر التحديث' }}
                   </span>
                 </div>
               </div>
@@ -228,7 +226,7 @@
       </div>
     </div>
     <!-- <button class="continue-button" (click)="goToInstallmentPlans()">
-          الاستمرار
+          {{ cmsContent['coupon_continue_button'] || 'الاستمرار' }}
         </button> -->
 
     <div
@@ -278,7 +276,7 @@
             word-wrap: break-word;
           "
         >
-          الاستمرار
+          {{ cmsContent['coupon_continue_button'] || 'الاستمرار' }}
         </div>
       </div>
 
@@ -307,7 +305,7 @@
             word-wrap: break-word;
           "
         >
-          تحديث الصفحة
+          {{ cmsContent['coupon_refresh_button'] || 'تحديث الصفحة' }}
         </div>
         <div
           data-svg-wrapper
@@ -362,8 +360,8 @@
           </div>
 
           <div class="popup-text">
-            <h3>رمز كود الشراء</h3>
-            <p>برجاء إظهار رمز كود الشراء للكاشير</p>
+            <h3>{{ cmsContent['coupon_qr_title'] || 'رمز كود الشراء' }}</h3>
+            <p>{{ cmsContent['coupon_qr_message'] || 'برجاء إظهار رمز كود الشراء للكاشير' }}</p>
           </div>
 
           <button
@@ -371,7 +369,7 @@
             type="button"
             (click)="showPopup = false"
           >
-            إغلاق
+            {{ cmsContent['coupon_close_button'] || 'إغلاق' }}
           </button>
         </div>
       </div>
@@ -420,12 +418,12 @@
           </div>
 
           <div class="popup-text">
-            <h3>خطأ</h3>
+            <h3>{{ cmsContent['coupon_error_title'] || 'خطأ' }}</h3>
             <p>{{ errorMessage }}</p>
           </div>
 
           <button class="popup-button" type="button" (click)="erroContinue()">
-            إغلاق
+            {{ cmsContent['coupon_close_button'] || 'إغلاق' }}
           </button>
         </div>
       </div>

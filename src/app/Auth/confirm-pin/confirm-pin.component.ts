@@ -1,7 +1,8 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../Shared/Services/AuthService/auth-service';
+import { CMSService } from '../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-confirm-pin',
@@ -10,7 +11,7 @@ import { AuthService } from '../../Shared/Services/AuthService/auth-service';
   templateUrl: './confirm-pin.component.html',
   styleUrls: ['./confirm-pin.component.css'],
 })
-export class ConfirmPinComponent {
+export class ConfirmPinComponent implements OnInit {
   currentPin: string = '';
   readonly maxLength: number = 6;
   dots: number[] = Array(this.maxLength).fill(0);
@@ -18,13 +19,22 @@ export class ConfirmPinComponent {
   showPopup: boolean = false;
   popupState: 'loading' | 'success' | 'error' | null = null;
 
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  loadingPopupContent: Record<string, string> = {};
+  failPopupContent: Record<string, string> = {};
+
   flow: 'register' | 'forget' | 'TempPass' = 'register';
   phoneNumber: string = '';
   otpCode: string = '';
   userId?: number;
   isTemporaryPassword: boolean = false;
   oldPIN: string = ''; 
-  constructor(private router: Router, private auth: AuthService) {
+  constructor(
+    private router: Router,
+    private auth: AuthService,
+    private cmsService: CMSService
+  ) {
     const nav = this.router.getCurrentNavigation();
     const state = nav?.extras?.state as { [key: string]: any } | undefined;
 
@@ -38,6 +48,57 @@ export class ConfirmPinComponent {
     if (this.flow === 'register') {
       this.userId = this.auth.getuserId();
     }
+  }
+
+  ngOnInit(): void {
+    // Load CMS content for confirm password screen
+    this.loadCMSContent();
+    // Load CMS content for loading and fail popups
+    this.loadLoadingPopupContent();
+    this.loadFailPopupContent();
+  }
+
+  // =================== CMS Content Loading ===================
+  private loadCMSContent(): void {
+    this.cmsService
+      .getSectionStrings('confirm_password_screen', 'ar')
+      .subscribe({
+        next: (content) => {
+          this.cmsContent = content;
+        },
+        error: (err) => {
+          console.error('Error loading CMS content:', err);
+          this.cmsContent = {};
+        },
+      });
+  }
+
+  private loadLoadingPopupContent(): void {
+    this.cmsService
+      .getSectionStrings('loading_popup', 'ar')
+      .subscribe({
+        next: (content) => {
+          this.loadingPopupContent = content;
+        },
+        error: (err) => {
+          console.error('Error loading loading popup CMS content:', err);
+          this.loadingPopupContent = {};
+        },
+      });
+  }
+
+  private loadFailPopupContent(): void {
+    this.cmsService
+      .getSectionStrings('fail_popup', 'ar')
+      .subscribe({
+        next: (content) => {
+          this.failPopupContent = content;
+        },
+        error: (err) => {
+          console.error('Error loading fail popup CMS content:', err);
+          this.failPopupContent = {};
+        },
+      });
   }
 
   goBack() {
@@ -74,22 +135,28 @@ export class ConfirmPinComponent {
 
   private validatePin(): void {
     const firstPin = localStorage.getItem('firstPin');
-    this.showPopup = true;
-    this.popupState = 'loading';
-
-    setTimeout(() => {
-      if (this.currentPin === firstPin) {
-        this.createPin();
-      } else {
-        this.popupState = 'error';
-        this.currentPin = '';
-      }
-    }, 500);
+    
+    if (this.currentPin === firstPin) {
+      // Show loading popup immediately
+      this.showPopup = true;
+      this.popupState = 'loading';
+      // Call createPin immediately
+      this.createPin();
+    } else {
+      // Show error popup immediately
+      this.showPopup = true;
+      this.popupState = 'error';
+      this.currentPin = '';
+    }
   }
 
   private createPin(): void {
-    this.showPopup = true;
-    this.popupState = 'loading';
+    // Popup is already shown and in loading state from validatePin()
+    // Just ensure it's still visible
+    if (!this.showPopup) {
+      this.showPopup = true;
+      this.popupState = 'loading';
+    }
 
     if (this.flow === 'forget') {
       // Forget PIN flow

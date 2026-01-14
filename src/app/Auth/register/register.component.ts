@@ -11,6 +11,7 @@ import { AuthService } from '../../Shared/Services/AuthService/auth-service';
 import { IRegister } from '../../Shared/Models/iregister';
 import { RegisterDataService } from '../../Shared/Services/RegisterDataService/register-data.service';
 import { ageRangeValidator } from '../../Validators/age-range.validator';
+import { CMSService } from '../../Shared/Services/CMSService/cms.service';
 
 interface ExistUserPinResponse {
   data?: {
@@ -39,12 +40,17 @@ export class RegisterComponent implements OnInit {
   showPopup: boolean = false;
   errorMessage: string = '';
 
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
   // =================== Constructor ===================
   constructor(
     private fb: FormBuilder,
     private router: Router,
     private auth: AuthService,
-    private registerDataService: RegisterDataService
+    private registerDataService: RegisterDataService,
+    private cmsService: CMSService
   ) {
     this.form = this.fb.group({
       nationalId: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
@@ -56,6 +62,12 @@ export class RegisterComponent implements OnInit {
 
   // =================== Lifecycle ===================
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for registration screen
+    this.loadCMSContent();
+
     if (this.source) {
       this.amount?.setValue(this.price);
     }
@@ -64,6 +76,22 @@ export class RegisterComponent implements OnInit {
     if (savedData) {
       this.form.patchValue(savedData);
     }
+  }
+
+  // =================== CMS Content Loading ===================
+  private loadCMSContent(): void {
+    this.cmsService
+      .getSectionStrings('registration_screen', this.currentLang)
+      .subscribe({
+        next: (content) => {
+          this.cmsContent = content;
+        },
+        error: (err) => {
+          console.error('Error loading CMS content:', err);
+          // Fallback to empty object - component will use empty strings
+          this.cmsContent = {};
+        },
+      });
   }
 
   // =================== Navigation Methods ===================
@@ -102,7 +130,7 @@ onDownloadApp(): void {
       next: (res: ExistUserPinResponse) => this.handleExistUserPinResponse(res),
       error: (err) => {
         console.error('ExistUserPIN error:', err);
-        this.errorMessage = 'حصل خطأ اثناء التحقق من المستخدم';
+        this.errorMessage = this.cmsContent['registration_national_id_error'] || 'حصل خطأ اثناء التحقق من المستخدم';
         this.showPopup = true;
       },
     });
@@ -150,7 +178,7 @@ onDownloadApp(): void {
       },
       error: (err) => {
         this.showPopup = true;
-        this.errorMessage = err.error?.message || 'فشل التسجيل';
+        this.errorMessage = err.error?.message || this.cmsContent['registration_national_id_error'] || 'فشل التسجيل';
       },
     });
   }

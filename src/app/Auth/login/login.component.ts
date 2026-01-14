@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AuthService } from '../../Shared/Services/AuthService/auth-service';
+import { CMSService } from '../../Shared/Services/CMSService/cms.service';
 
 // interface LoginResponse {
 //   isSuccess: boolean;
@@ -30,7 +31,7 @@ interface LoginResponse {
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   phoneNumber: string = '';
   password: string = '';
   showPopup: boolean = false;
@@ -43,8 +44,32 @@ export class LoginComponent {
   maxAttempts: number = 5;
   lockMinutes: number = 15;
 
-  constructor(private router: Router, private auth: AuthService) {
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
+  constructor(
+    private router: Router,
+    private auth: AuthService,
+    private cmsService: CMSService
+  ) {
     // this.checkLockStatus();
+  }
+
+  ngOnInit(): void {
+    this.loadCMSContent(); // Load CMS content
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('login_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+      },
+      error: (err) => {
+        console.error('Error loading Login screen CMS content:', err);
+      },
+    });
   }
 
   // ================= Public Methods =================
@@ -64,7 +89,7 @@ export class LoginComponent {
   const trimmedPass = this.password.trim();
 
   if (!/^[0-9]{9}$/.test(trimmedPhone)) {
-    this.phoneError = 'رقم الجوال يجب أن يكون 9 أرقام فقط';
+    this.phoneError = this.cmsContent['login_mobile_format_error'] || 'رقم الجوال يجب أن يكون 9 أرقام فقط';
     return;
   }
 
@@ -75,7 +100,7 @@ export class LoginComponent {
       if (res.isSuccess && res.data) {
         this.auth.storeToken(res.data.token);
 
-      this.showPopupMessage(res.message || 'تم تسجيل الدخول بنجاح.', () => {
+      this.showPopupMessage(res.message || this.cmsContent['login_success_message'] || 'تم تسجيل الدخول بنجاح.', () => {
       if (res.data!.isTemporaryPassword) {
       this.router.navigate(['/CreatePassword'], {
       state: { isTemporaryPassword: res.data!.isTemporaryPassword,
@@ -92,14 +117,14 @@ export class LoginComponent {
 });
 
       } else {
-        this.showPopupMessage(res.message || 'تأكد من إدخال رقم الجوال أو كلمة المرور بشكل صحيح.');
+        this.showPopupMessage(res.message || this.cmsContent['login_error_message'] || 'تأكد من إدخال رقم الجوال أو كلمة المرور بشكل صحيح.');
         // this.handleFailedAttempt();
       }
     },
     error: (err) => {
       console.error('API Error:', err);
       const message =
-        err.error?.message || 'حدث خطأ أثناء الاتصال بالخادم. حاول لاحقاً.';
+        err.error?.message || this.cmsContent['login_server_error'] || 'حدث خطأ أثناء الاتصال بالخادم. حاول لاحقاً.';
       this.showPopupMessage(message);
       // this.handleFailedAttempt();
     }

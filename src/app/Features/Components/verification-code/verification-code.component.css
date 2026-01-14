@@ -99,6 +99,16 @@
   vertical-align: middle;
 }
 
+.error-message {
+  color: #C40000;
+  font-family: Tajawal;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 12px;
+  direction: rtl;
+}
+
 .main-content .content .resend-otp p {
   color: var(--CTA-Color, #24abc0);
   text-align: center;
@@ -360,19 +370,20 @@ button:disabled {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 0 32px;
+  padding: 16px 24px 32px;
   gap: 24px;
 
   width: 100%;
   max-width: 393px;
 
-  background: #FBFBFB;
+  background: #FFFFFF;
   border-radius: 20px 20px 0 0;
 
   position: fixed;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 1001;
 }
 
 
@@ -405,9 +416,12 @@ button:disabled {
 
 /* Icon container */
 .popup-icon {
-  width: 122px;
-height: 122px;
-aspect-ratio: 1/1;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
 }
 
 
@@ -441,16 +455,28 @@ aspect-ratio: 1/1;
 
 /* Title styling */
 .popup-title {
-  align-self: stretch;
-  color: #3C3C3C;
+  color: #0F434B;
   text-align: center;
-
   font-family: 'Tajawal', Arial, sans-serif;
-  font-size: 18px;
+  font-size: 20px;
   font-style: normal;
-  font-weight: 500;
-  line-height: 30px; /* 166.667% */
-  margin: 0; 
+  font-weight: 700;
+  line-height: normal;
+  margin: 0;
+  width: 100%;
+}
+
+.popup-description {
+  color: #697B7E;
+  text-align: center;
+  font-family: 'Tajawal', Arial, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  width: 100%;
+  padding: 0 24px;
 }
 
 
@@ -468,22 +494,29 @@ line-height: 160%; /* 22.4px */
 }
 
 /* Button styling */
-/* Button styling */
-.popup-button {
-display: flex;
-width: 345px;
-height: 51px;
-padding: 16px 0;
-justify-content: center;
-align-items: center;
-border-radius: 8px;
-background: #0FB0C0;
+.popup-resend-button {
+  display: flex;
+  width: 100%;
+  max-width: 345px;
+  height: 51px;
+  padding: 16px 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background: #24ABC0;
+  color: #FFFFFF;
+  font-family: 'Tajawal', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  margin-top: 8px;
 }
 
-.popup-button:hover {
-  background: #0da0b0;
+.popup-resend-button:hover {
+  background: #1f9aad;
 }
 
-.popup-button:active {
-  background: #0b8a97;
+.popup-resend-button:active {
+  background: #1a8999;
 }

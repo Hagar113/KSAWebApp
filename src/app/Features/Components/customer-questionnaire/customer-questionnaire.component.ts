@@ -10,6 +10,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { QuestionService } from '../../../Shared/Services/QuestionService/question.service';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 type PopupType = 'nafath' | 'expired' | null;
 
@@ -37,6 +38,9 @@ export class CustomerQuestionnaireComponent implements OnInit {
   submittedAnswers: any[] = [];
   errors:string="";
 
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+
   // -------------------------
   // Constructor
   // -------------------------
@@ -44,7 +48,8 @@ export class CustomerQuestionnaireComponent implements OnInit {
     private auth: AuthService,
     private router: Router,
     private fb: FormBuilder,
-    private questionsService: QuestionService
+    private questionsService: QuestionService,
+    private cmsService: CMSService
   ) {
     this.form = this.fb.group({});
   }
@@ -53,6 +58,8 @@ export class CustomerQuestionnaireComponent implements OnInit {
   // Lifecycle
   // -------------------------
   ngOnInit(): void {
+    // Load CMS content for nafath verification screen
+    this.loadCMSContent();
     this.loadSessionData();
     this.questionsService.getQuestions().subscribe({
       next: (qr) => {
@@ -269,5 +276,20 @@ isCurrentCategoryInvalid(): boolean {
     });
 
     return errorMessages;
+  }
+
+  // =================== CMS Content Loading ===================
+  private loadCMSContent(): void {
+    this.cmsService
+      .getSectionStrings('nafath_verification_screen', 'ar')
+      .subscribe({
+        next: (content) => {
+          this.cmsContent = content;
+        },
+        error: (err) => {
+          console.error('Error loading CMS content:', err);
+          this.cmsContent = {};
+        },
+      });
   }
 }

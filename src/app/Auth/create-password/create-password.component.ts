@@ -1,7 +1,8 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../Shared/Services/AuthService/auth-service';
+import { CMSService } from '../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-create-password',
@@ -10,7 +11,7 @@ import { AuthService } from '../../Shared/Services/AuthService/auth-service';
   templateUrl: './create-password.component.html',
   styleUrls: ['./create-password.component.css'],
 })
-export class CreatePasswordComponent {
+export class CreatePasswordComponent implements OnInit {
   currentPin: string = '';
   readonly maxLength: number = 6;
   dots: number[] = Array(this.maxLength).fill(0);
@@ -20,9 +21,16 @@ export class CreatePasswordComponent {
   flow: 'register' | 'forget' | 'TempPass' = 'register'; 
   userId?: any = 0;
   isTemporaryPassword: boolean = false;
-oldPIN: string = ''; 
+oldPIN: string = '';
 
-  constructor(private router: Router, private auth: AuthService) {
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {}; 
+
+  constructor(
+    private router: Router,
+    private auth: AuthService,
+    private cmsService: CMSService
+  ) {
     const nav = this.router.getCurrentNavigation();
     const state = nav?.extras?.state as { [key: string]: any } | undefined;
 
@@ -33,6 +41,26 @@ oldPIN: string = '';
     this.isTemporaryPassword = state?.['isTemporaryPassword'] ?? false;
     this.oldPIN = state?.['oldPIN'] ?? '';
 
+  }
+
+  ngOnInit(): void {
+    // Load CMS content for create password screen
+    this.loadCMSContent();
+  }
+
+  // =================== CMS Content Loading ===================
+  private loadCMSContent(): void {
+    this.cmsService
+      .getSectionStrings('create_password_screen', 'ar')
+      .subscribe({
+        next: (content) => {
+          this.cmsContent = content;
+        },
+        error: (err) => {
+          console.error('Error loading CMS content:', err);
+          this.cmsContent = {};
+        },
+      });
   }
 
   addDigit(digit: string): void {

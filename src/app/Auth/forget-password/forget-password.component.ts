@@ -3,6 +3,7 @@ import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../Shared/Services/AuthService/auth-service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CMSService } from '../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-forget-password',
@@ -16,10 +17,31 @@ export class ForgetPasswordComponent implements OnInit {
 
   @ViewChild('phoneInput') phoneInputRef!: ElementRef<HTMLInputElement>;
 
-  constructor(private authService: AuthService, private router: Router) {}
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private cmsService: CMSService
+  ) {}
 
   ngOnInit(): void {
+    this.loadCMSContent(); // Load CMS content
     setTimeout(() => this.phoneInputRef?.nativeElement.focus(), 0);
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('reset_password_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+      },
+      error: (err) => {
+        console.error('Error loading Reset Password screen CMS content:', err);
+      },
+    });
   }
 
   handleSubmit(event: Event): void {
@@ -53,13 +75,13 @@ export class ForgetPasswordComponent implements OnInit {
             },
           });
         } else {
-          alert(res.message || 'فشل إرسال الرمز');
+          alert(res.message || this.cmsContent['reset_password_send_error'] || 'فشل إرسال الرمز');
         }
       },
       error: (err) => {
         this.isLoading = false;
         console.error(err);
-        alert('حصل خطأ في الاتصال بالسيرفر');
+        alert(this.cmsContent['reset_password_server_error'] || 'حصل خطأ في الاتصال بالسيرفر');
       },
     });
   }

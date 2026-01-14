@@ -4,11 +4,11 @@
       <button class="back-btn" type="button" (click)="onBack()">
         <div class="back-icon"></div>
       </button>
-      <h1 class="page-title">تسجيل دخول</h1>
+      <h1 class="page-title">{{ cmsContent['login_title'] || 'تسجيل دخول' }}</h1>
       <button class="download-btn" type="button" (click)="onDownloadApp()">
         <img src="icons/download.svg" />
 
-        <span>حمل التطبيق</span>
+        <span>{{ cmsContent['login_download_app'] || 'حمل التطبيق' }}</span>
       </button>
     </div>
   </header>
@@ -20,13 +20,13 @@
       (ngSubmit)="onSubmit(loginForm)"
     >
       <div class="input-group">
-        <label class="input-label">رقم الجوال</label>
+        <label class="input-label">{{ cmsContent['login_mobile_label'] || 'رقم الجوال' }}</label>
         <div class="phone-input-container">
           <input
             type="tel"
             name="phone"
             class="phone-input"
-            placeholder="ادخل رقم الجوال"
+            placeholder="{{ cmsContent['login_mobile_placeholder'] || 'ادخل رقم الجوال' }}"
             [(ngModel)]="phoneNumber"
             required
             #phoneCtrl="ngModel"
@@ -47,7 +47,7 @@
           class="error-msg"
           *ngIf="phoneCtrl.errors?.['required'] && phoneCtrl.touched"
         >
-          رقم الجوال مطلوب
+          {{ cmsContent['login_mobile_error'] || 'رقم الجوال مطلوب' }}
 
           <img src="icons/warn.svg" />
         </small>
@@ -56,12 +56,12 @@
       </div>
 
       <div class="input-group">
-        <label class="input-label">الرقم السري</label>
+        <label class="input-label">{{ cmsContent['login_password_label'] || 'الرقم السري' }}</label>
         <input
           type="password"
           name="password"
           class="password-input"
-          placeholder="ادخل الرقم السري"
+          placeholder="{{ cmsContent['login_password_placeholder'] || 'ادخل الرقم السري' }}"
           [(ngModel)]="password"
           required
           minlength="6"
@@ -74,14 +74,14 @@
           class="error-msg"
           *ngIf="passwordCtrl.errors?.['required'] && passwordCtrl.touched"
         >
-          الرقم السري مطلوب
+          {{ cmsContent['login_password_error'] || 'الرقم السري مطلوب' }}
           <img src="icons/warn.svg" />
         </small>
         <small
           class="error-msg"
           *ngIf="passwordCtrl.errors?.['minlength'] && passwordCtrl.touched"
         >
-          تأكد أن الرقم السري لا يقل عن 6 أحرف
+          {{ cmsContent['login_password_minlength_error'] || 'تأكد أن الرقم السري لا يقل عن 6 أحرف' }}
           <img src="icons/warn.svg" />
         </small>
 
@@ -90,17 +90,17 @@
         }}</small>
 
         <a (click)="onForgotPassword()" class="forgot-password"
-          >نسيت كلمه المرور؟</a
+          >{{ cmsContent['login_forgot_password'] || 'نسيت كلمه المرور؟' }}</a
         >
       </div>
 
       <button type="submit" class="continue-btn" [disabled]="loginForm.invalid">
-        متابعه
+        {{ cmsContent['login_continue_button'] || 'متابعه' }}
       </button>
 
       <div class="signup-text">
-        لا تمتلك حساب؟
-        <a (click)="onSignup()" class="signup-link">إنشاء حساب</a>
+        {{ cmsContent['login_no_account'] || 'لا تمتلك حساب؟' }}
+        <a (click)="onSignup()" class="signup-link">{{ cmsContent['login_create_account'] || 'إنشاء حساب' }}</a>
       </div>
     </form>
   </main>
@@ -110,6 +110,6 @@
 <div *ngIf="showPopup" class="popup-overlay">
   <div class="popup-box">
     <p>{{ popupMessage }}</p>
-    <button class="popup-btn" (click)="closePopup()">اغلاق</button>
+    <button class="popup-btn" (click)="closePopup()">{{ cmsContent['login_popup_close'] || 'اغلاق' }}</button>
   </div>
 </div>

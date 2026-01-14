@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { WebSocketService } from '../../../Shared/Services/WebSocketService/web-socket-service';
 import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
 import { QRCodeComponent } from 'angularx-qrcode';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-coupon-approval',
@@ -32,16 +33,23 @@ export class CouponApprovalComponent implements OnInit {
   transactionStatus: number = 0;
   showErrorPopup: boolean = false;
   errorMessage: string = '';
+
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
   // =================== Constructor ===================
   constructor(
     private router: Router,
     private loan: LoanService,
     private webSocket: WebSocketService,
-    private auth: AuthService
+    private auth: AuthService,
+    private cmsService: CMSService
   ) {}
 
   // =================== Lifecycle Hooks ===================
   ngOnInit(): void {
+    this.loadCMSContent(); // Load CMS content
     this.getCouponData();
     if (this.auth.getFromSession('trxId')) {
       this.getNotifications();
@@ -51,6 +59,18 @@ export class CouponApprovalComponent implements OnInit {
     } else {
       this.WebSocketConnection();
     }
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('coupon_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+      },
+      error: (err) => {
+        console.error('Error loading Coupon Approval screen CMS content:', err);
+      },
+    });
   }
 
   // =================== Navigation Methods ===================
