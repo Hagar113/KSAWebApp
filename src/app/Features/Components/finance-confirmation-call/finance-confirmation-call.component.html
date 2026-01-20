@@ -5,11 +5,11 @@
       <button class="back-btn" type="button" (click)="onBack()">
         <div class="back-icon"></div>
       </button>
-      <h1 class="page-title">طلب تقسيط</h1>
+      <h1 class="page-title">{{ cmsContent["financeCall_header"] }}</h1>
       <button class="download-btn" type="button" (click)="onDownloadApp()">
         <img src="icons/download.svg" />
 
-        <span>حمل التطبيق</span>
+        <span>{{ cmsContent["financeCall_DownloadApp"] }}</span>
       </button>
     </div>
   </header>
@@ -19,21 +19,21 @@
     <div class="content-wrapper">
       <!-- Phone Circle -->
 
-      <img src="images/Phone.svg" />
+      <img [src]="cmsContent['financeCall_img'] || 'images/Phone.svg'" />
 
       <!-- Main Message -->
-      <div class="main-message">سيتم الاتصال بك لتأكيد طلب التمويل</div>
+      <div class="main-message">{{ cmsContent["financeCall_msg"] }}</div>
 
       <!-- Timer Section -->
       <div class="timer-section">
-        <div class="timer-label">الوقت المتبقى للمكالمة</div>
+        <div class="timer-label">{{ cmsContent["financeCall_time"] }}</div>
         <div class="timer-value">{{ timerValue }}</div>
       </div>
 
       <!-- Action Button -->
       <div class="action-section">
-        <button class="reconnect-btn">
-          <span class="reconnect-text">إعادة الاتصال</span>
+        <button class="reconnect-btn" (click)="onReconnect()">
+          <span class="reconnect-text">{{ cmsContent["financeCall_recall"] }}</span>
         </button>
       </div>
     </div>

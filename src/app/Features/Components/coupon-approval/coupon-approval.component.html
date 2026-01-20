@@ -69,7 +69,7 @@
             <div data-layer="Frame 1984079093" class="Frame1984079093">
               <div data-layer="Frame 1984079093" class="Frame1984079093">
                 <div Fra84079093 data-layer="رقم الشراء" class="delivery-code">
-                  {{ cmsContent['coupon_purchase_number_label'] || 'رقم الشراء' }}
+                  {{ cmsContent['Coupon_PurchaseNumber'] }}
                 </div>
                 <div data-layer="Frame 1984079091" class="Frame1984079091">
                   <div data-layer="Frame 1984079092" class="Frame1984079092">
@@ -206,17 +206,7 @@
                       font-weight: 700;
                       word-wrap: break-word;
                     "
-                    >{{ cmsContent['coupon_note_label'] || 'ملحوظة' }}</span
-                  ><span
-                    style="
-                      color: #0f434b;
-                      font-size: 14px;
-                      font-family: Tajawal;
-                      font-weight: 500;
-                      word-wrap: break-word;
-                    "
-                  >
-                    : {{ cmsContent['coupon_note_text'] || 'في حالة عدم تحديث الصفحة بعد إعطاء الكاشير رمز الـ QR، يُرجى الضغط على زر التحديث' }}
+                    >{{ cmsContent['Coupon_note'] }}
                   </span>
                 </div>
               </div>
@@ -226,7 +216,7 @@
       </div>
     </div>
     <!-- <button class="continue-button" (click)="goToInstallmentPlans()">
-          {{ cmsContent['coupon_continue_button'] || 'الاستمرار' }}
+          {{ cmsContent['Coupon_continue'] || 'الاستمرار' }}
         </button> -->
 
     <div
@@ -276,7 +266,7 @@
             word-wrap: break-word;
           "
         >
-          {{ cmsContent['coupon_continue_button'] || 'الاستمرار' }}
+          {{ cmsContent['Coupon_continue']  }}
         </div>
       </div>
 
@@ -305,7 +295,7 @@
             word-wrap: break-word;
           "
         >
-          {{ cmsContent['coupon_refresh_button'] || 'تحديث الصفحة' }}
+          {{ cmsContent['Coupon_refresh']  }}
         </div>
         <div
           data-svg-wrapper
@@ -360,8 +350,8 @@
           </div>
 
           <div class="popup-text">
-            <h3>{{ cmsContent['coupon_qr_title'] || 'رمز كود الشراء' }}</h3>
-            <p>{{ cmsContent['coupon_qr_message'] || 'برجاء إظهار رمز كود الشراء للكاشير' }}</p>
+            <h3>{{ cmsContent['PurchaseNumber']  }}</h3>
+            <p>{{ cmsContent['PurchaseNumber_msg'] }}</p>
           </div>
 
           <button
@@ -369,7 +359,7 @@
             type="button"
             (click)="showPopup = false"
           >
-            {{ cmsContent['coupon_close_button'] || 'إغلاق' }}
+            {{ cmsContent['PurchaseNumber_close'] }}
           </button>
         </div>
       </div>
@@ -418,12 +408,12 @@
           </div>
 
           <div class="popup-text">
-            <h3>{{ cmsContent['coupon_error_title'] || 'خطأ' }}</h3>
+            <h3>{{ cmsContent['Coupon_fail'] }}</h3>
             <p>{{ errorMessage }}</p>
           </div>
 
           <button class="popup-button" type="button" (click)="erroContinue()">
-            {{ cmsContent['coupon_close_button'] || 'إغلاق' }}
+            {{ cmsContent['Coupon_fail_close']  }}
           </button>
         </div>
       </div>

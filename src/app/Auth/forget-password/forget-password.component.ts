@@ -14,6 +14,8 @@ import { CMSService } from '../../Shared/Services/CMSService/cms.service';
 export class ForgetPasswordComponent implements OnInit {
   phoneNumber: string = '';
   isLoading: boolean = false;
+  showPopup: boolean = false;
+  popupMessage: string = '';
 
   @ViewChild('phoneInput') phoneInputRef!: ElementRef<HTMLInputElement>;
 
@@ -75,13 +77,17 @@ export class ForgetPasswordComponent implements OnInit {
             },
           });
         } else {
-          alert(res.message || this.cmsContent['reset_password_send_error'] || 'فشل إرسال الرمز');
+          // Show error message from backend in popup
+          const errorMsg = res.message || this.cmsContent['reset_password_send_error'] || 'فشل إرسال الرمز';
+          this.showPopupMessage(errorMsg);
         }
       },
       error: (err) => {
         this.isLoading = false;
         console.error(err);
-        alert(this.cmsContent['reset_password_server_error'] || 'حصل خطأ في الاتصال بالسيرفر');
+        // Show backend error message in popup
+        const errorMsg = err.error?.message || this.cmsContent['reset_password_server_error'] || 'حصل خطأ في الاتصال بالسيرفر';
+        this.showPopupMessage(errorMsg);
       },
     });
   }
@@ -92,6 +98,18 @@ export class ForgetPasswordComponent implements OnInit {
   onBack() {
     this.router.navigate(['/login']);
   }
+
+  // =================== Popup Methods ===================
+  showPopupMessage(message: string): void {
+    this.popupMessage = message;
+    this.showPopup = true;
+  }
+
+  closePopup(): void {
+    this.showPopup = false;
+    this.popupMessage = '';
+  }
+
   // ---------- Private Helpers ----------
   isPhoneValid(): boolean {
     return /^[0-9]{9}$/.test(this.phoneNumber.trim());

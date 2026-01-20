@@ -1,9 +1,10 @@
 import { CommonModule, NgIf } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { IGetCustomerTrx } from '../../../Shared/Models/iget-customer-trx';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-purchases',
@@ -11,15 +12,24 @@ import { IGetCustomerTrx } from '../../../Shared/Models/iget-customer-trx';
   templateUrl: './purchases.component.html',
   styleUrl: './purchases.component.css',
 })
-export class PurchasesComponent {
+export class PurchasesComponent implements OnInit {
   // =================== Constructor ===================
-  constructor(private router: Router, private loan: LoanService) {}
+  constructor(
+    private router: Router,
+    private loan: LoanService,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   // =================== Properties ===================
   showFilterPopup = false;
   showStatusPopup: boolean = false;
 
   purchases: any[] = [];
+
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
 
   // =================== Lifecycle Hooks ===================
 
@@ -32,10 +42,31 @@ export class PurchasesComponent {
   }
 
   ngOnInit() {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for my purchases screen
+    this.loadCMSContent();
+
     if (this.showFilterPopup) {
       document.body.style.overflow = 'hidden';
     }
     this.getTransactions();
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('my_purchases_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading My Purchases screen CMS content:', err);
+        // Fallback to empty object - component will use default strings
+        this.cmsContent = {};
+      },
+    });
   }
 
   ngOnDestroy() {
@@ -93,5 +124,9 @@ export class PurchasesComponent {
 
   goToMenu() {
     this.router.navigate(['/HomePage']);
+  }
+
+  onDownloadApp(): void {
+    // Handle download app action
   }
 }

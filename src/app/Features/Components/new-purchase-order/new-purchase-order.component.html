@@ -10,26 +10,26 @@
           width="66px"
           height="5px"
         />
-        <p class="popup-title">طلب شراء جديد</p>
+        <p class="popup-title">{{ cmsContent["successfully_paid_title"] }}</p>
 
         <div class="group-input col">
           <label class="input-label" style="text-align: start"
-            >المبلغ المطلوب</label
+            >{{ cmsContent["successfully_paid_amount_label"] }}</label
           >
           <input
             type="number"
             formControlName="requiredAmount"
             class="custom-input"
-            placeholder="أدخل المبلغ المطلوب"
+            [placeholder]="cmsContent['successfully_paid_amount_input_placeholder']"
           />
         </div>
 
-        @if(purchaseForm.get('requiredAmount')?.invalid &&
+        <!-- @if(purchaseForm.get('requiredAmount')?.invalid &&
         purchaseForm.get('requiredAmount')?.touched){
         <div style="text-align: start; color: red">
           برجاء ادخال المبلغ المطلوب
         </div>
-        }
+        } -->
 
         <button
           class="submit-btn"
@@ -37,7 +37,7 @@
           type="submit"
           [disabled]="purchaseForm.invalid"
         >
-          ارسال طلب
+          {{ cmsContent["successfully_paid_send_request_button"] }}
         </button>
       </form>
     </div>

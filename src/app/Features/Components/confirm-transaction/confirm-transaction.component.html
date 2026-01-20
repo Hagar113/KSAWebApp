@@ -5,7 +5,7 @@
       <button class="back-btn" type="button" (click)="onBack()">
         <div class="back-icon"></div>
       </button>
-      <h1 class="page-title">طلب تقسيط</h1>
+      <h1 class="page-title">{{ cmsContent["confirmRrquest_header"] }}</h1>
       <button class="download-btn" type="button" (click)="onDownloadApp()">
         <svg
           width="16"
@@ -20,7 +20,7 @@
           />
         </svg>
 
-        <span>حمل التطبيق</span>
+        <span>{{ cmsContent["confirmRrquest_downloadApp"] }}</span>
       </button>
     </div>
   </header>
@@ -30,65 +30,64 @@
     <!-- Summary Card -->
     <div class="summary-card">
       <div class="logo-section">
-        <img src="images/AmanLogo.svg" alt="Aman Logo" class="logo" />
+        <img [src]="cmsContent['confirmRrquest_header'] || 'images/AmanLogo.svg'" alt="Aman Logo" class="logo" />
       </div>
       <div class="divider"></div>
 
       <div class="detail-row">
         <span class="detail-value">{{ currentDate | date : "dd/MM/yyy" }}</span>
 
-        <span class="detail-label">تاريخ الطلب</span>
+        <span class="detail-label">{{ cmsContent["confirmRrquest_date"] }}</span>
       </div>
 
       <div class="detail-row">
         <span class="detail-value">{{ currentDate | date : "hh:mm a" }}</span>
 
-        <span class="detail-label">التوقيت</span>
+        <span class="detail-label">{{ cmsContent["confirmRrquest_time"] }}</span>
       </div>
 
       <div class="detail-row">
         <div class="detail-value">
-                              <img src="icons/vector.svg"  />
+          <img src="icons/vector.svg" />
 
           <span>{{ totalMonthly | number }}</span>
-          
         </div>
-        <span class="detail-label">القسط الشهري</span>
+        <span class="detail-label">{{ cmsContent["confirmRrquest_installment"] }}</span>
       </div>
 
       <div class="detail-row">
         <div class="detail-value">
-                              <img src="icons/vector.svg"  />
+          <img src="icons/vector.svg" />
 
           <span>{{ installmentLimit | number }}</span>
         </div>
-        <span class="detail-label">الحد الائتماني للتقسيط</span>
+        <span class="detail-label">{{ cmsContent["confirmRrquest_limit"] }}</span>
       </div>
 
       <div class="detail-row">
         <div class="detail-value">
-                              <img src="icons/vector.svg"  />
+          <img src="icons/vector.svg" />
 
           <span>{{ totalDownPayment || 0 | number }}</span>
         </div>
-        <span class="detail-label">الدفعة المقدمة</span>
+        <span class="detail-label">{{ cmsContent["confirmRrquest_downpayment"] }}</span>
       </div>
 
       <div class="divider"></div>
 
       <div class="detail-row">
         <div class="detail-value">
-                                        <img src="icons/vector.svg"  />
+          <img src="icons/vector.svg" />
 
           <span>{{ installmentAmount | number }}</span>
         </div>
-        <span class="detail-label">المبلغ المطلوب</span>
+        <span class="detail-label">{{ cmsContent["confirmRrquest_amount"] }}</span>
       </div>
     </div>
   </main>
 
   <!-- Bottom Section -->
   <div class="bottom-section">
-    <button class="next-btn" (click)="onNext()">التالي</button>
+    <button class="next-btn" (click)="onNext()">{{ cmsContent["confirmRrquest_btn"] }}</button>
   </div>
 </div>

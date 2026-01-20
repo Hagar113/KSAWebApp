@@ -83,15 +83,27 @@ popupType: 'nafath' | 'expired' | 'wrong' = 'nafath';
 
   // =================== CMS Content Loading ===================
   private loadCMSContent(): void {
+    // Load main OTP screen content
     this.cmsService
       .getSectionStrings('otp_screen', 'ar')
       .subscribe({
         next: (content) => {
-          this.cmsContent = content;
+          this.cmsContent = { ...this.cmsContent, ...content };
         },
         error: (err) => {
-          console.error('Error loading CMS content:', err);
-          this.cmsContent = {};
+          console.error('Error loading otp_screen CMS content:', err);
+        },
+      });
+
+    // Load expired popup content
+    this.cmsService
+      .getSectionStrings('otp_expired_popup', 'ar')
+      .subscribe({
+        next: (content) => {
+          this.cmsContent = { ...this.cmsContent, ...content };
+        },
+        error: (err) => {
+          console.error('Error loading otp_expired_popup CMS content:', err);
         },
       });
   }

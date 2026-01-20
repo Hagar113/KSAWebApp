@@ -1,7 +1,7 @@
 <div class="main-container">
   <div class="content-wrapper">
     <div class="header">
-      <h1 class="main-title">تم الطلب بنجاح، برجاء إمضاء العقد</h1>
+      <h1 class="main-title">{{ cmsContent["SignContract_msg"] }}</h1>
     </div>
 
     <div class="document-overlay">
@@ -11,8 +11,8 @@
     </div>
 
     <div class="buttons-container">
-      <button class="btn btn-accept" (click)="handleAccept()">نعم</button>
-      <button class="btn btn-reject" (click)="handleReject()">لا</button>
+      <button class="btn btn-accept" (click)="handleAccept()">{{ cmsContent["SignContract_yup"] }}</button>
+      <button class="btn btn-reject" (click)="handleReject()">{{ cmsContent["SignContract_no"] }}</button>
     </div>
   </div>
 </div>
@@ -26,18 +26,18 @@
 <div class="popup-container" [class.show]="showNafathPopup">
   <div class="popup-bar"></div>
   <div class="popup-content">
-    <h3 class="popup-title">رمز نفاذ للتحقق</h3>
-    <p class="popup-desc">الرجاء فتح تطبيق نفاذ وتأكيد الطلب بالرقم أدناه</p>
+    <h3 class="popup-title">{{ cmsContent["nafath_verification_code_label"] }}</h3>
+    <p class="popup-desc">{{ cmsContent["nafath_success_text"] }}</p>
     <div class="popup-code-box">
       <span>70</span>
     </div>
-    <p class="popup-desc">الرجاء فتح تطبيق نفاذ</p>
+    <p class="popup-desc">{{ cmsContent["nafath_amount_box"] }}</p>
     <p class="timer-text">{{ nafathTimer }}</p>
     <button class="action-button" (click)="resendReceipt()">
-      <span class="button-text">الذهاب الي تطبيق نفاذ</span>
+      <span class="button-text">{{ cmsContent["nafath_cta_button"] }}</span>
     </button>
     <button class="return-button" (click)="resendReceipt()">
-      <span class="button-return">اعادة الارسال</span>
+      <span class="button-return">{{ cmsContent["nafath_resend_button"] }}</span>
     </button>
   </div>
 </div>
@@ -48,17 +48,17 @@
     <div class="illustration-container">
       <div class="paperwork-bg">
         <div class="paperwork-icon">
-          <img src="images/Signature.svg" />
+          <img [src]="cmsContent['sign_img'] || 'images/Signature.svg'" />
         </div>
       </div>
     </div>
     <div class="header">
       <div class="text-container">
-        <div class="main-text">برجاء امضاء سند الامر</div>
+        <div class="main-text">{{ cmsContent["sign_msg"] }}</div>
       </div>
     </div>
   </div>
   <button class="action-button" (click)="resendReceipt()">
-    <span class="button-text">إعادة إرسال السند</span>
+    <span class="button-text">{{ cmsContent["sign_btn"] }}</span>
   </button>
 </div>

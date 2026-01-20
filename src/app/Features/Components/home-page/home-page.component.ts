@@ -6,6 +6,7 @@ import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { UploadBankStatementComponent } from '../upload-bank-statement/upload-bank-statement.component';
 import { NewPurchaseOrderComponent } from '../new-purchase-order/new-purchase-order.component';
 import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-home-page',
@@ -32,15 +33,41 @@ export class HomePageComponent implements OnInit {
   /** UI State */
   showSuccessPopup = false;
 
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
   constructor(
     private router: Router,
     private cdr: ChangeDetectorRef,
     private loanService: LoanService,
-    private auth: AuthService
+    private auth: AuthService,
+    private cmsService: CMSService
   ) {}
 
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for main menu screen
+    this.loadCMSContent();
+
     this.getCoupon();
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('main_menu_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Main Menu screen CMS content:', err);
+        // Fallback to empty object - component will use default strings
+        this.cmsContent = {};
+      },
+    });
   }
 
   /** Fetch Coupon from API */

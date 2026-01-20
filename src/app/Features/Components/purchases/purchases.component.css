@@ -291,7 +291,7 @@ body {
   background: white;
   overflow: hidden;
   border-bottom: 1px #efefef solid;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   gap: 8px;
   display: inline-flex;
@@ -717,4 +717,38 @@ body.popup-open {
 .inactive {
   background-color: #fce4e4;
   color: #b20000;
+}
+
+.download-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 10px;
+  background: #24abc0;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  height: 32px;
+  min-width: 140px;
+}
+
+.download-btn:hover {
+  background: #1e9ab0;
+  transform: translateY(-1px);
+}
+
+.download-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.download-btn span {
+  font-family: "Tajawal";
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 17px;
+  color: #ffffff;
 }

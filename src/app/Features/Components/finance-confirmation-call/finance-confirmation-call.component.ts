@@ -1,5 +1,6 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-finance-confirmation-call',
@@ -12,7 +13,16 @@ export class FinanceConfirmationCallComponent implements OnInit, OnDestroy {
   private intervalId: any;
   private timeoutId: any;
   transactionId!: number;
-  constructor(private router: Router) {
+
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
+  constructor(
+    private router: Router,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
+  ) {
     const navigation = this.router.getCurrentNavigation();
     const transaction = navigation?.extras?.state?.['transactionId'];
     this.transactionId = transaction;
@@ -22,6 +32,12 @@ export class FinanceConfirmationCallComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for financial call screen
+    this.loadCMSContent();
+
     this.startTimer();
 
     this.timeoutId = setTimeout(() => {
@@ -31,6 +47,21 @@ export class FinanceConfirmationCallComponent implements OnInit, OnDestroy {
         },
       });
     }, 5000);
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('financial_call_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Financial Call screen CMS content:', err);
+        // Fallback to empty object - component will use default strings
+        this.cmsContent = {};
+      },
+    });
   }
 
   ngOnDestroy(): void {

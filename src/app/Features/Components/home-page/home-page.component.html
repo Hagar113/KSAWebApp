@@ -1,21 +1,24 @@
 <div class="menu-container">
   <header class="header">
     <div class="header-actions">
-      <h1 class="page-title">الرئيسية</h1>
+      <h1 class="page-title">{{ cmsContent["menu_title"] }}</h1>
       <button class="download-btn" type="button" (click)="onDownloadApp()">
         <img src="icons/download.svg" />
 
-        <span>حمل التطبيق</span>
+        <span>{{ cmsContent["menu_download_text"] }}</span>
       </button>
     </div>
   </header>
 
   <div class="content">
     <!-- White user with purchase number -->
-    <img src="images/home.svg" (click)="goToPage()" />
+    <img
+      [src]="cmsContent['menu_image'] || 'images/home.svg'"
+      (click)="goToPage()"
+    />
 
     <div *ngIf="customerStatus === 1" class="purchase-section">
-      <label class="purchase-label">رقم الشراء</label>
+      <label class="purchase-label">{{ cmsContent["menu_voutcher"] }}</label>
       <div class="input-container">
         <input
           type="text"
@@ -36,81 +39,92 @@
       <div class="outer-frame">
         <div class="content-frame">
           <div class="button-container" (click)="createNewPurchaseOrder()">
-            <div class="button-text">ارسال طلب</div>
+            <div class="button-text">
+              {{ cmsContent["menu_cta_sendRequest"]||' ارسال طلب' }}
+            </div>
           </div>
           <div class="text-frame">
-            <div class="secondary-text">طلب شراء جديد</div>
+            <div class="secondary-text">
+              {{ cmsContent["menu_cta_new"]||'طلب شراء جديد' }}
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    @if(showNewPurchaseOrderPopup){
-    <div class="popup-overlay-end">
-      <app-new-purchase-order
-        *ngIf="showNewPurchaseOrderPopup"
-        (closed)="onNewPuschaseOrderPopupClosed()"
-        (success)="getCoupon()"
-      >
-      </app-new-purchase-order>
-    </div>
+    @if (showNewPurchaseOrderPopup) {
+      <div class="popup-overlay-end">
+        <app-new-purchase-order
+          *ngIf="showNewPurchaseOrderPopup"
+          (closed)="onNewPuschaseOrderPopupClosed()"
+          (success)="getCoupon()"
+        >
+        </app-new-purchase-order>
+      </div>
     }
     <!-- Gray user warning -->
-    @if(customerStatus == 3){
-    <div class="warning-container">
-      <div class="content-frame">
-        <div class="main-content">
-          <button class="complete-button" (click)="completeDocs()">
-            <span class="button-text">استكمال</span>
-          </button>
+    @if (customerStatus == 3) {
+      <div class="warning-container">
+        <div class="content-frame">
+          <div class="main-content">
+            <button class="complete-button" (click)="completeDocs()">
+              <span class="button-text">{{ cmsContent["menu_btn"] }}</span>
+            </button>
 
-          <div class="warning-text">
-            برجاء استكمال الاوراق المطلوبة للحصول موافقة طلب الشراء
-          </div>
+            <div class="warning-text">
+              برجاء استكمال الاوراق المطلوبة للحصول موافقة طلب الشراء
+            </div>
 
-          <div class="info-icon">
-            <img src="icons/warning.svg" />
+            <div class="info-icon">
+              <img src="icons/warning.svg" />
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    } @if(showUploadBankStatementPopup){
-    <div class="popup-overlay-end">
-      <app-upload-bank-statement
-        (closed)="onUploadBankStatementPopupClosed()"
-      ></app-upload-bank-statement>
-    </div>
+    }
+    @if (showUploadBankStatementPopup) {
+      <div class="popup-overlay-end">
+        <app-upload-bank-statement
+          (closed)="onUploadBankStatementPopupClosed()"
+        ></app-upload-bank-statement>
+      </div>
     }
 
     <!-- Services Section -->
     <div class="services-section">
-      <h2 class="services-title">خدماتى</h2>
+      <h2 class="services-title">{{ cmsContent["menu_service"] }}</h2>
 
       <div class="service-card" (click)="handleServiceClick('transfer')">
         <div class="service-content">
           <img src="icons/Arrow.svg" />
-          <span class="service-text">المشتريات</span>
+          <span class="service-text">{{
+            cmsContent["menu_service_text_1"]
+          }}</span>
         </div>
       </div>
 
       <div class="service-card" (click)="handleServiceClick('documents')">
         <div class="service-content">
           <img src="icons/installmentVector.svg" />
-          <span class="service-text">اقساطي</span>
+          <span class="service-text">{{
+            cmsContent["menu_service_card_2"]
+          }}</span>
         </div>
       </div>
 
       <div class="service-card" (click)="handleServiceClick('calculator')">
         <div class="service-content">
           <img src="icons/calculator.svg" />
-          <span class="service-text">احسب قسطك</span>
+          <span class="service-text">{{
+            cmsContent["menu_service_text_3"]
+          }}</span>
         </div>
       </div>
     </div>
 
     <!-- Logout -->
     <button class="logout-btn" (click)="handleLogout()">
-      <span class="logout-text">تسجيل خروج</span>
+      <span class="logout-text">{{ cmsContent["menu_logout_text"] }}</span>
     </button>
   </div>
 </div>

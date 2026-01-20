@@ -3,6 +3,7 @@
     <div class="top-spacer"></div>
 
     <div class="center-content">
+      <!-- <img *ngIf="cmsContent['ReciveProduct_img']" [src]="cmsContent['ReciveProduct_img']" class="success-icon" alt="Success" /> -->
       <svg
         width="259"
         height="258"
@@ -40,11 +41,13 @@
       </svg>
 
       <div class="success-text">
-        تمت عملية الشراء , برجاء التوجه لمنفذ البيع لاستلام المنتج
+        {{ cmsContent["ReciveProduct_txt"] }}
       </div>
 
       <div data-layer="Frame 1984079093" class="Frame1984079093">
-        <div class="Frame093" data-layer="رمز الاستلام">رمز الاستلام</div>
+        <div class="Frame093" data-layer="رمز الاستلام">
+          {{ cmsContent["ReciveProduct_label"] }}
+        </div>
         <div data-layer="Frame 1984079091" class="Frame1984079091">
           <div
             data-svg-wrapper
@@ -145,7 +148,9 @@
     </div>
 
     <div class="bottom-section">
-      <button class="done-button" (click)="finishProcess()">تم</button>
+      <button class="done-button" (click)="finishProcess()">
+        {{ cmsContent["ReciveProduct_btn"] }}
+      </button>
     </div>
   </div>
 </div>

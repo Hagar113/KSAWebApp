@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { SelectedChoice } from '../Installments/InstallmentModel/installment';
 import { CommonModule } from '@angular/common';
@@ -7,6 +7,7 @@ import {
   SelectedPlan,
 } from '../../../Shared/Models/isubmitplans';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-confirm-transaction',
@@ -25,10 +26,19 @@ export class ConfirmTransactionComponent implements OnInit {
   installmentAmount!: number;
   currentDate = new Date();
   plans: any = [];
+
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
   //#endregion
 
   //#region Constructor & OnInit
-  constructor(private router: Router, private loan: LoanService) {
+  constructor(
+    private router: Router,
+    private loan: LoanService,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
+  ) {
     const navigation = this.router.getCurrentNavigation();
     const choices = navigation?.extras?.state?.['choices'];
     const trasaction = navigation?.extras?.state?.['transactionId'];
@@ -43,6 +53,12 @@ export class ConfirmTransactionComponent implements OnInit {
     this.plans = plans;
   }
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for confirm transaction screen
+    this.loadCMSContent();
+
     console.log('Choiced Plans', this.choicedPlans);
     console.log('Transaction Id', this.transactionId);
     this.totalMonthly = Math.round(
@@ -61,6 +77,21 @@ export class ConfirmTransactionComponent implements OnInit {
         return a + b.installmentAmount;
       }, 0)
     );
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('confirm_transaction_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Confirm Transaction screen CMS content:', err);
+        // Fallback to empty object - component will use default strings
+        this.cmsContent = {};
+      },
+    });
   }
   //#endregion
 

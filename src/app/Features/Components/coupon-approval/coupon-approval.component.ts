@@ -49,7 +49,12 @@ export class CouponApprovalComponent implements OnInit {
 
   // =================== Lifecycle Hooks ===================
   ngOnInit(): void {
-    this.loadCMSContent(); // Load CMS content
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for coupon approval screen
+    this.loadCMSContent();
+    
     this.getCouponData();
     if (this.auth.getFromSession('trxId')) {
       this.getNotifications();
@@ -63,12 +68,33 @@ export class CouponApprovalComponent implements OnInit {
 
   // =================== CMS Methods ===================
   private loadCMSContent(): void {
+    // Load main coupon screen content
     this.cmsService.getSectionStrings('coupon_screen', this.currentLang).subscribe({
       next: (strings) => {
-        this.cmsContent = strings;
+        this.cmsContent = { ...this.cmsContent, ...strings };
       },
       error: (err) => {
-        console.error('Error loading Coupon Approval screen CMS content:', err);
+        console.error('Error loading coupon_screen CMS content:', err);
+      },
+    });
+
+    // Load QR popup screen content
+    this.cmsService.getSectionStrings('coupon_qr_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = { ...this.cmsContent, ...strings };
+      },
+      error: (err) => {
+        console.error('Error loading coupon_qr_screen CMS content:', err);
+      },
+    });
+
+    // Load error popup content
+    this.cmsService.getSectionStrings('coupon_fail_popup', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = { ...this.cmsContent, ...strings };
+      },
+      error: (err) => {
+        console.error('Error loading coupon_fail_popup CMS content:', err);
       },
     });
   }

@@ -5,7 +5,7 @@
       <svg
         class="back-icon"
         fill="none"
-  stroke=#333333 
+        stroke="#333333"
         viewBox="0 0 24 24"
         width="18"
         height="18"
@@ -19,7 +19,7 @@
       </svg>
     </button>
 
-    <h1 class="title">{{ cmsContent['otp_title'] || 'إنشاء رمز سري جديد' }}</h1>
+    <h1 class="title">{{ cmsContent["otp_title"] }}</h1>
   </div>
 
   <!-- Main Content -->
@@ -70,7 +70,7 @@
     <ng-container *ngIf="popupState === 'loading'">
       <!-- Drag Handle -->
       <div class="popup-handle"></div>
-      
+
       <!-- Loading Spinner -->
       <div class="loading-spinner-container">
         <img
@@ -102,7 +102,7 @@
 
       <!-- Loading Text -->
       <div class="loading-text">
-        {{ loadingPopupContent['processing_text'] || 'جاري تنفيذ طلبك' }}
+        {{ loadingPopupContent["processing_text"] }}
       </div>
     </ng-container>
 
@@ -177,7 +177,9 @@
           font-weight: 700;
         "
       >
-        {{ failPopupContent['request_checking_error_text'] || 'خطا في انشاء الرمز' }}
+        {{
+          failPopupContent["request_checking_error_text"] 
+        }}
       </div>
 
       <button
@@ -196,7 +198,7 @@
           width: 80%;
         "
       >
-        {{ failPopupContent['request_checking_retry_text'] || 'حاول مرة اخري' }}
+        {{ failPopupContent["request_checking_retry_text"] }}
       </button>
     </ng-container>
   </div>

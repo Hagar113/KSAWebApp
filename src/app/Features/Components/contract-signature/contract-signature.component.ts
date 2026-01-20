@@ -1,6 +1,7 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { Router } from '@angular/router';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-contract-signature',
@@ -14,7 +15,17 @@ export class ContractSignatureComponent implements OnInit, OnDestroy {
   transactionId!: number;
   private timerInterval: any;
   transactionStatus!: number;
-  constructor(private loan: LoanService, private router: Router) {
+
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
+  constructor(
+    private loan: LoanService,
+    private router: Router,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
+  ) {
     const navigation = this.router.getCurrentNavigation();
     const transaction = navigation?.extras?.state?.['transactionId'];
     const transactionStatus = navigation?.extras?.state?.['transactionStatus'];
@@ -25,12 +36,54 @@ export class ContractSignatureComponent implements OnInit, OnDestroy {
     }
   }
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for contract signature popup
+    this.loadCMSContent();
+
     if (this.transactionStatus && this.transactionStatus == 8) {
       this.showSuccessPopup = true;
       setTimeout(() => {
         this.activateTransaction();
       }, 5000);
     }
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    // Load contract signature popup content
+    this.cmsService.getSectionStrings('contract_signature_popup', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = { ...this.cmsContent, ...strings };
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Contract Signature popup CMS content:', err);
+      },
+    });
+
+    // Load Nafath verification screen content
+    this.cmsService.getSectionStrings('nafath_verification_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = { ...this.cmsContent, ...strings };
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Nafath Verification screen CMS content:', err);
+      },
+    });
+
+    // Load Imdaa screen content
+    this.cmsService.getSectionStrings('imdaa_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = { ...this.cmsContent, ...strings };
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Imdaa screen CMS content:', err);
+      },
+    });
   }
 
   handleAccept() {

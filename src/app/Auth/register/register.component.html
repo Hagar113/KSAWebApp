@@ -3,12 +3,12 @@
   <body>
     <div class="Registration">
       <div class="header-actions">
-        <div class="title">{{ cmsContent['registration_title'] || 'طلب تقسيط' }}</div>
+        <div class="title">{{ cmsContent['registration_title']  }}</div>
 
         <button class="download-btn" type="button" (click)="onDownloadApp()">
           <img src="icons/download.svg" />
 
-          <span>{{ cmsContent['registration_download_app'] || 'حمل التطبيق' }}</span>
+          <span>{{ cmsContent['registration_download_app']  }}</span>
         </button>
       </div>
 
@@ -16,13 +16,13 @@
         <form [formGroup]="form" (ngSubmit)="onSubmit()" class="Frame213">
           <div class="Frame215">
             <div class="field-group">
-              <div class="field-label">{{ cmsContent['registration_national_id_label'] || 'رقم الهوية' }}</div>
+              <div class="field-label">{{ cmsContent['registration_national_id_label'] }}</div>
               <div class="input-container">
                 <div class="input-field">
                   <input
                     type="text"
                     class="input-text"
-                    [placeholder]="cmsContent['registration_national_id_placeholder'] || 'ادخل رقم الهوية'"
+                    [placeholder]="cmsContent['registration_national_id_placeholder'] "
                     formControlName="nationalId"
                   />
                 </div>
@@ -34,12 +34,12 @@
                   (nationalId?.dirty || nationalId?.touched)
                 "
               >
-                {{ cmsContent['registration_national_id_error'] || 'تأكد من إدخال رقم هوية صحيح' }}
+                {{ cmsContent['registration_national_id_error']  }}
               </div>
             </div>
 
             <div class="field-group">
-              <div class="field-label">{{ cmsContent['registration_mobile_label'] || 'رقم الجوال' }}</div>
+              <div class="field-label">{{ cmsContent['registration_mobile_label']  }}</div>
               <div class="input-container">
                 <div
                   data-layer="Frame 212"
@@ -75,14 +75,14 @@
                       word-wrap: break-word;
                     "
                   >
-                    {{ cmsContent['registration_mobile_country_code'] || '+966' }}
+                    {{ cmsContent['registration_mobile_country_code']  }}
                   </div>
                 </div>
                 <div class="input-field">
                   <input
                     type="text"
                     class="input-text"
-                    [placeholder]="cmsContent['registration_mobile_placeholder'] || 'ادخل رقم الجوال'"
+                    [placeholder]="cmsContent['registration_mobile_placeholder'] "
                     formControlName="phone"
                   />
                 </div>
@@ -91,12 +91,12 @@
                 class="erorr"
                 *ngIf="phone?.invalid && (phone?.dirty || phone?.touched)"
               >
-                {{ cmsContent['registration_mobile_error'] || 'تأكد من إدخال رقم جوال صحيح' }}
+                {{ cmsContent['registration_mobile_error'] }}
               </div>
             </div>
 
             <div class="field-group">
-              <div class="field-label">{{ cmsContent['registration_birth_date_label'] || 'تاريخ الميلاد' }}</div>
+              <div class="field-label">{{ cmsContent['registration_birth_date_label']  }}</div>
               <div class="input-container">
                 <div class="input-field">
                   <input
@@ -110,18 +110,18 @@
                 class="erorr"
                 *ngIf="birthdate?.errors?.['ageInvalid'] && birthdate?.touched"
               >
-                {{ cmsContent['registration_birth_date_age_error'] || 'يجب أن يتخطي السن 21 عام' }}
+                {{ cmsContent['registration_birth_date_age_error'] }}
               </div>
             </div>
 
             <div class="field-group" *ngIf="!source">
-              <div class="field-label">{{ cmsContent['registration_requested_amount_label'] || 'المبلغ المطلوب' }}</div>
+              <div class="field-label">{{ cmsContent['registration_requested_amount_label']  }}</div>
               <div class="input-container">
                 <div class="input-field">
                   <input
                     type="text"
                     class="input-text"
-                    [placeholder]="cmsContent['registration_requested_amount_default'] || 'أدخل المبلغ المطلوب'"
+                    [placeholder]="cmsContent['registration_requested_amount_default']"
                     formControlName="amount"
                   />
                 </div>
@@ -130,7 +130,7 @@
 
             <div class="field-group">
               <div class="terms-text">
-                <span class="terms-link" (click)="goToTerms()">{{ cmsContent['registration_terms_text'] || 'بمتابعتك، أنت توافق على سياسة الشروط و الاحكام.' }}</span>
+                <span class="terms-link" (click)="goToTerms()">{{ cmsContent['registration_terms_text']  }}</span>
               </div>
             </div>
 
@@ -139,11 +139,11 @@
               [disabled]="form.invalid"
               class="custom-submit-button"
             >
-              <div class="submit-button-text">{{ cmsContent['registration_continue_button'] || 'متابعة' }}</div>
+              <div class="submit-button-text">{{ cmsContent['registration_continue_button'] }}</div>
             </button>
             <div class="signup-text">
-              {{ cmsContent['registration_login_qst'] || 'تمتلك حساب؟' }}
-              <a (click)="onLogin()" class="signup-link">{{ cmsContent['registration_login_redirect'] || 'تسجيل دخول' }}</a>
+              {{ cmsContent['registration_login_qst']  }}
+              <a (click)="onLogin()" class="signup-link">{{ cmsContent['registration_login_redirect'] }}</a>
             </div>
           </div>
         </form>

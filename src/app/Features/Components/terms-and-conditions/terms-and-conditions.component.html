@@ -19,7 +19,7 @@
               </svg>
             </div>
             <div class="Frame306">
-              <div class="title">الشروط و الاحكام</div>
+              <div class="title">{{ cmsContent['terms_title']  }}</div>
             </div>
           </div>
         </div>
@@ -187,20 +187,13 @@
                 </svg>
               </div>
               <div class="data-consent-title">
-                بيان الموافقة على مشاركة البيانات مع شركة سمة
+                {{ cmsContent['terms_consent_section_title']  }}
               </div>
             </div>
 
             <div class="content-box">
               <div class="consent-text">
-                أقرّ أنا الموقع أدناه بموافقتي على تزويد شركة أمان بأي معلومات
-                قد تطلبها لأغراض إنشاء و/أو مراجعة و/أو إدارة حساباتي والتسهيلات
-                المقدمة لي لديها، وأفوضها بالحصول على وجمع أي معلومات تراها
-                ضرورية أو بحاجة لها بخصوصي أو بخصوص حساباتي وتسهيلاتي لديها، من
-                الشركة السعودية للمعلومات الائتمانية (سمة)، والإفصاح عن هذه
-                المعلومات ومشاركتها (بما في ذلك تجميع البيانات) مع الشركة
-                المذكورة (سمة) وفقًا لاتفاقية العضوية ومدونة السلوك المعتمدة، أو
-                مع أي جهة أخرى معتمدة من البنك المركزي السعودي (ساما).
+                {{ cmsContent['terms_consent_full_text'] }}
               </div>
             </div>
             <div class="Frame367">
@@ -215,7 +208,7 @@
                 </div>
                 <div class="TextAndSupportingText">
                   <label for="privacyTerms" class="Text">
-                    لقد قرأت ووافقت على سياسة الخصوصية وشروط وأحكام امان
+                    {{ cmsContent['terms_checkbox_item_1']  }}
                   </label>
                 </div>
               </div>
@@ -231,7 +224,7 @@
                 </div>
                 <div class="TextAndSupportingText">
                   <label for="thirdParty" class="Text">
-                    أقر أن اسمح امان للتمويل بطلب بياناتي من قبل طرف ثالث
+                    {{ cmsContent['terms_checkbox_item_2'] }}
                   </label>
                 </div>
               </div>
@@ -247,8 +240,7 @@
                 </div>
                 <div class="TextAndSupportingText">
                   <label for="financialRecords" class="Text">
-                    أوافق بالوصول إلى السجلات المالية الخاصة بي لفحص السجلات
-                    الائتمانية
+                    {{ cmsContent['terms_checkbox_item_3'] }}
                   </label>
                 </div>
               </div>
@@ -264,7 +256,7 @@
                   />
                 </div>
                 <div class="TextAndSupportingText">
-                  <label for="selectAll" class="Text"> أوافق على الجميع </label>
+                  <label for="selectAll" class="Text">{{ cmsContent['terms_checkbox_item_5']  }}</label>
                 </div>
               </div>
 
@@ -274,7 +266,7 @@
                 (click)="goToRegister()"
                 [disabled]="!allChecked"
               >
-                <span class="continue-text">متابعة</span>
+                <span class="continue-text">{{ cmsContent['terms_continue_button']  }}</span>
               </button>
             </div>
           </div>

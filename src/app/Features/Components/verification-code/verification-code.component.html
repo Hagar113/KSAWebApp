@@ -15,9 +15,9 @@
       </svg>
     </div>
     <div class="header-text">
-      <h2>{{ cmsContent['otp_title'] || 'ادخل رمز التفعيل' }}</h2>
+      <h2>{{ cmsContent['otp_title'] }}</h2>
       <p>
-        {{ cmsContent['otp_subtitle'] || 'ادخل رمز التفعيل الذي تم ارساله الي' }}
+        {{ cmsContent['otp_subtitle']  }}
         <span> +{{ maskedPhoneNumber(phoneNumber) }} </span>
       </p>
     </div>
@@ -39,8 +39,7 @@
 
     <div class="resend-otp">
       <div class="timer-wrapper" *ngIf="resendDisabled && popupType !== 'wrong'">
-        <span class="tst">سيتم إرسال الرمز بعد  {{ formatTime(resendTimer) }} .</span>
-        <!-- <span class="timer-text">{{ formatTime(resendTimer) }}</span> -->
+        <span class="tst">{{ cmsContent['otp_time']||'سيتم ارسال الرمز بعد' }} {{ formatTime(resendTimer) }}.</span>
       </div>
 
       <p
@@ -49,13 +48,13 @@
         [class.active]="!resendDisabled || popupType === 'wrong'"
         (click)="(!resendDisabled || popupType === 'wrong') && reSendOtp()"
       >
-        {{ cmsContent['otp_resend_button'] || 'إعادة إرسال الرمز' }}
+        {{ cmsContent['otp_resend_button']  }}
       </p>
     </div>
 
     <div class="continue">
       <button type="button" [disabled]="disable" (click)="verifyOtp()">
-        {{ cmsContent['otp_continue_button'] || 'متابعه' }}
+        {{ cmsContent['otp_continue_button']  }}
       </button>
     </div>
   </div>
@@ -84,14 +83,14 @@
     </div>
 
     <!-- Heading -->
-    <h3 class="popup-title">{{ cmsContent['success_screen_title'] || 'انتهت صلاحية رمز التحقق' }}</h3>
+    <h3 class="popup-title">{{ cmsContent['success_screen_title']}}</h3>
     
     <!-- Description -->
-    <p class="popup-description">{{ cmsContent['success_screen_subtitle'] || 'تأكد من إدخال رمز التحقق قبل إنتهاء الوقت المحدد' }}</p>
+    <p class="popup-description">{{ cmsContent['success_screen_subtitle']  }}</p>
 
     <!-- Resend button -->
     <button class="popup-resend-button" type="button" (click)="handleResendFromPopup()">
-      {{ cmsContent['success_screen_resend_button'] || 'إعادة إرسال رمز التحقق' }}
+      {{ cmsContent['success_screen_resend_button']  }}
     </button>
   </div>
 </div>

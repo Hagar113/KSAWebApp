@@ -3,6 +3,7 @@ import { Router, RouterModule } from '@angular/router';
 import { RegisterDataService } from '../../../Shared/Services/RegisterDataService/register-data.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-terms-and-conditions',
@@ -20,13 +21,27 @@ export class TermsAndConditionsComponent implements OnInit {
   thirdParty: boolean = true;
   financialRecords: boolean = true;
 
-  constructor(private router: Router, private savedData: RegisterDataService) {
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
+  constructor(
+    private router: Router,
+    private savedData: RegisterDataService,
+    private cmsService: CMSService
+  ) {
     const navigation = this.router.getCurrentNavigation();
     const routes = navigation?.extras?.state?.['route'];
     this.routed = routes;
   }
 
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for terms and conditions screen
+    this.loadCMSContent();
+
     console.log(this.savedData.getRegisterData());
     if (
       Object.keys(this.savedData.getRegisterData()).length == 0 &&
@@ -34,6 +49,20 @@ export class TermsAndConditionsComponent implements OnInit {
     ) {
       this.goBack();
     }
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('terms_and_conditions_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+      },
+      error: (err) => {
+        console.error('Error loading Terms and Conditions screen CMS content:', err);
+        // Fallback to empty object - component will use default strings from template
+        this.cmsContent = {};
+      },
+    });
   }
 
   // Getter to check if all are checked
