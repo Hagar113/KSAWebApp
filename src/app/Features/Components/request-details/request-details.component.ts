@@ -1,9 +1,10 @@
 import { CommonModule, NgClass, NgFor, NgIf } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-request-details',
@@ -35,12 +36,19 @@ export class RequestDetailsComponent implements OnInit {
 
   showAll: boolean = false;
   maxVisible = 2;
+
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
   // =================== Constructor ===================
   constructor(
     private router: Router,
     private route: ActivatedRoute,
     private loan: LoanService,
-    private auth: AuthService
+    private auth: AuthService,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
   ) {
     this.route.queryParams.subscribe((params) => {
       console.log(params['id']);
@@ -52,8 +60,29 @@ export class RequestDetailsComponent implements OnInit {
     this.productImage = image;
   }
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for request details screen
+    this.loadCMSContent();
+
     this.getRequestDetails();
   }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('request_details_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Request Details screen CMS content:', err);
+        this.cmsContent = {};
+      },
+    });
+  }
+  //#endregion
 
   // =================== Getters ===================
 

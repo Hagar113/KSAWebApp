@@ -17,7 +17,7 @@
             />
           </svg>
         </div>
-        <div class="title">اقساطي</div>
+        <div class="title">{{ cmsContent["myInstallment_header"] }}</div>
         <!-- <div class="notification-icon">
           <svg
             width="24"
@@ -45,7 +45,7 @@
             [class.inactive]="selectedTab !== 'installments'"
             (click)="selectedTab = 'installments'"
           >
-            الاقساط المطلوبة
+            {{ cmsContent["rejected_request_installment_plans_label"] }}
           </div>
 
           <div
@@ -54,7 +54,7 @@
             [class.inactive]="selectedTab !== 'early'"
             (click)="selectedTab = 'early'"
           >
-            الدفع المبكر
+            {{ cmsContent["myInstallment_earlySettlement"] }}
           </div>
         </div>
 
@@ -69,7 +69,7 @@
               (change)="toggleSelectAll()"
               class="custom-checkbox"
             />
-            <div class="select-all-text">اختر الكل</div>
+            <div class="select-all-text">{{ cmsContent["myInstallment_all"] }}</div>
           </div> -->
 
           <!-- Installment Cards -->
@@ -114,7 +114,7 @@
                   (click)="goToPaymentPage(item)"
                   *ngIf="item.status == 1"
                 >
-                  دفع
+                  {{ cmsContent["myInstallment_pay"] }}
                 </button>
                 <button
                   class="finished-button"
@@ -156,7 +156,7 @@
                 [disabled]="!selectedTransaction"
                 (click)="earlyPayment()"
               >
-                دفع
+                {{ cmsContent["myInstallment_pay"] }}
               </button>
             </div>
           </ng-container>

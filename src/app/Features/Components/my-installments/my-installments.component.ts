@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { IGetCustomerTrx } from '../../../Shared/Models/iget-customer-trx';
 import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-my-installments',
@@ -12,12 +13,14 @@ import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
   templateUrl: './my-installments.component.html',
   styleUrl: './my-installments.component.css',
 })
-export class MyInstallmentsComponent {
+export class MyInstallmentsComponent implements OnInit {
   // =================== Constructor ===================
   constructor(
     private router: Router,
     private loan: LoanService,
-    private auth: AuthService
+    private auth: AuthService,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
   ) {}
   purchases: any[] = [];
   // =================== Properties ===================
@@ -28,9 +31,18 @@ export class MyInstallmentsComponent {
 
   installments: any[] = [];
 
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
   // =================== Lifecycle Hooks ===================
 
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for my installment screen
+    this.loadCMSContent();
+
     this.getDeposits();
     this.getTransaction();
     // this.installments = [
@@ -60,6 +72,21 @@ export class MyInstallmentsComponent {
     //   },
     // ];
   }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('my_installment_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading My Installment screen CMS content:', err);
+        this.cmsContent = {};
+      },
+    });
+  }
+  //#endregion
 
   // =================== Event Handlers ===================
 

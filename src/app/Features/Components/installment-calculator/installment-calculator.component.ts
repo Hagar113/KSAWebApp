@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { InstallmentPlans } from '../../../Shared/Models/installment-plan';
 import { ApiResponse } from '../../../Shared/Models/api-response';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-installment-calculator',
@@ -13,17 +14,46 @@ import { ApiResponse } from '../../../Shared/Models/api-response';
   templateUrl: './installment-calculator.component.html',
   styleUrls: ['./installment-calculator.component.css']
 })
-export class InstallmentCalculatorComponent {
+export class InstallmentCalculatorComponent implements OnInit {
   productPrice: number | null = null;
   loading = false;
 
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
   constructor(
     private loanService: LoanService,
-    private router: Router
+    private router: Router,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
   ) {}
 
+  ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for calculate installment screen
+    this.loadCMSContent();
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('calculate_installment_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Calculate Installment screen CMS content:', err);
+        this.cmsContent = {};
+      },
+    });
+  }
+  //#endregion
+
   onBack(): void {
-  this.router.navigate(['/HomePage']);
+    this.router.navigate(['/HomePage']);
   }
 
   onDownloadApp(): void {

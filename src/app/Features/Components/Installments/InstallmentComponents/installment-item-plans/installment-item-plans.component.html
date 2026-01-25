@@ -7,13 +7,13 @@
           <div class="back-icon"></div>
         </button>
         <div class="header-bottom">
-          <h1 class="page-title">خطط التقسيط</h1>
-          <p class="page-subtitle">اختر خطة التقسيط التي تناسبك</p>
+          <h1 class="page-title">{{ cmsContent["plans_title"] }}</h1>
+          <p class="page-subtitle">{{ cmsContent["plans_subtitle"] }}</p>
         </div>
 
         <button class="download-btn" type="button" (click)="onDownloadApp()">
           <img src="icons/download.svg" />
-          <span>حمل التطبيق</span>
+          <span>{{ cmsContent["plans_download_app"] }}</span>
         </button>
       </div>
 
@@ -26,7 +26,7 @@
   <!-- per item -->
   <ng-container *ngIf="response.items.length === 1; else multipleItems">
     <div class="down-payment-itemsection">
-      <label class="section-label">الدفعة المقدمة</label>
+      <label class="section-label">{{ cmsContent["plans_down_payment_label"] }}</label>
       <div class="input-container">
         <div class="input-wrapper">
           <img src="icons/vector.svg" class="currency-icon" />
@@ -53,7 +53,7 @@
       <div class="info-text" *ngIf="!validationMessage">
         <div class="info-tex">
           <img src="icons/i.svg" />
-          <span class="info-label">يمكن زيادة الدفعة المقدمة</span>
+          <span class="info-label">{{ cmsContent["plans_down_payment_hint"] }}</span>
         </div>
       </div>
     </div>
@@ -66,7 +66,7 @@
             response.items[0].installmentAmount
           }}</span>
         </div>
-        <span class="info-label">المبلغ المراد تقسيطه</span>
+        <span class="info-label">{{ cmsContent["plans_product_price_label"] }}</span>
       </div>
 
       <div class="info-row">
@@ -74,12 +74,12 @@
           <img src="icons/vector.svg" class="currency-icon" />
           <span class="price-value">{{ response.limit }}</span>
         </div>
-        <span class="info-label">الحد الائتماني للتقسيط</span>
+        <span class="info-label">{{ cmsContent["plans_credit_limit_label"] }}</span>
       </div>
     </div>
 
     <div class="plans-sectionItem">
-      <label class="plans-labelItem">خطط التقسيط</label>
+      <label class="plans-labelItem">{{ cmsContent["plans_title"] }}</label>
       <div class="card-container scrollable-plans">
         <div
           *ngFor="let plan of response.items[0].plans"
@@ -98,12 +98,12 @@
             <div class="payment-details">
               <div class="details-row">
                 <div class="months-column">
-                  <span class="label-text">عدد الأشهر</span>
+                  <span class="label-text">{{ cmsContent["plan_months_count_label"] }}</span>
                   <span class="months-text">{{ plan.months }}</span>
                 </div>
                 <div class="divider-line"></div>
                 <div class="payment-column">
-                  <span class="label-text">القسط الشهري</span>
+                  <span class="label-text">{{ cmsContent["plan_monthly_installment_label"] }}</span>
                   <div class="payment-amount">
                     <span class="amount-text">{{
                       plan.monthlyPaid.toFixed(2)
@@ -123,7 +123,7 @@
           [disabled]="!isItemSelected(0)"
           (click)="continue()"
         >
-          متابعة
+          {{ cmsContent["plans_continue_cta"] }}
         </button>
       </div>
     </div>
@@ -154,7 +154,7 @@
       </div>
 
       <div class="down-payment-section">
-        <label class="section-label"> الدفعة المقدمة </label>
+        <label class="section-label">{{ cmsContent["plans_down_payment_label"] }}</label>
         <div class="input-container">
           <div class="input-wrapper">
             <img src="icons/vector.svg" class="currency-icon" />
@@ -181,12 +181,12 @@
         <div class="info-text" *ngIf="!validationMessage">
           <div class="info-tex">
             <img src="icons/i.svg" />
-            <span class="info-label">يمكن زيادة الدفعة المقدمة</span>
+            <span class="info-label">{{ cmsContent["plans_down_payment_hint"] }}</span>
           </div>
         </div>
 
         <div class="installment-amount">
-          <label class="amountlabel">المبلغ المراد تقسيطه</label>
+          <label class="amountlabel">{{ cmsContent["plans_product_price_label"] }}</label>
           <div class="amoun">
             <span>{{
               response.items[currentIndex].installmentAmount | number
@@ -197,7 +197,7 @@
       </div>
 
       <div class="plans-section">
-        <label class="plans-label">خطط التقسيط</label>
+        <label class="plans-label">{{ cmsContent["plans_title"] }}</label>
         <div class="card-container">
           <div
             *ngFor="let plan of response.items[currentIndex].plans"
@@ -216,12 +216,12 @@
               <div class="payment-details">
                 <div class="details-row">
                   <div class="months-column">
-                    <span class="label-text">عدد الأشهر</span>
+                    <span class="label-text">{{ cmsContent["plan_months_count_label"] }}</span>
                     <span class="months-text">{{ plan.months }}</span>
                   </div>
                   <div class="divider-line"></div>
                   <div class="payment-column">
-                    <span class="label-text">القسط الشهري</span>
+                    <span class="label-text">{{ cmsContent["plan_monthly_installment_label"] }}</span>
                     <div class="payment-amount">
                       <span class="amount-text">{{
                         plan.monthlyPaid.toFixed(2)
@@ -246,7 +246,7 @@
         "
         (click)="nextItem()"
       >
-        {{ currentIndex < response.items.length - 1 ? "متابعة" : "متابعة" }}
+        {{ cmsContent["plans_continue_cta"] }}
       </button>
     </div>
   </ng-template>

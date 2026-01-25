@@ -5,11 +5,11 @@
       <button class="back-btn" type="button" (click)="onBack()">
         <div class="back-icon"></div>
       </button>
-      <h1 class="page-title">طلب تقسيط</h1>
+      <h1 class="page-title">{{ cmsContent["down_payment_header_text"]  }}</h1>
       <button class="download-btn" type="button" (click)="onDownloadApp()">
         <img src="icons/download.svg" />
 
-        <span>حمل التطبيق</span>
+        <span>{{ cmsContent["down_payment_download_app"]  }}</span>
       </button>
     </div>
   </header>
@@ -19,7 +19,7 @@
     <!-- Order Summary Card -->
     <div class="order-summary">
       <div class="summary-content">
-        <img src="images/AmanLogo.svg" class="logo" />
+        <img [src]="cmsContent['down_payment_header_logo'] " class="logo" />
 
         <div class="divider"></div>
 
@@ -29,17 +29,17 @@
 
             {{ totalDownPayment | number }}
           </div>
-          <div class="info-label">الدفعة المقدمة</div>
+          <div class="info-label">{{ cmsContent["down_paymentt_down_payment"] }}</div>
         </div>
 
         <div class="info-row">
           <div class="info-value">{{ currentDate | date : "dd/MM/yyy" }}</div>
-          <div class="info-label">تاريخ الطلب</div>
+          <div class="info-label">{{ cmsContent["down_payment_request_date"] }}</div>
         </div>
 
         <div class="info-row">
           <div class="info-value">{{ currentDate | date : "hh:mm a" }}</div>
-          <div class="info-label">التوقيت</div>
+          <div class="info-label">{{ cmsContent["down_payment_time"] }}</div>
         </div>
 
         <div class="divider"></div>
@@ -49,14 +49,14 @@
             <img src="icons/vector.svg" class="currency-icon" />
             {{ totalDownPayment | number }}
           </div>
-          <div class="info-label">المبلغ المطلوب</div>
+          <div class="info-label">{{ cmsContent["down_payment_credit_limit"]  }}</div>
         </div>
       </div>
     </div>
 
     <!-- Payment Methods -->
     <div class="payment-section">
-      <div class="section-title">اختر كيفية الدفع</div>
+      <div class="section-title">{{ cmsContent["down_payment_payment_method"] }}</div>
 
       <!-- Credit Card Option -->
       <div
@@ -69,11 +69,11 @@
           [class.selected]="selectedMethod === 'card'"
         ></div>
         <div class="payment-info">
-          <div class="card-number">123 123 123 1232</div>
+          <div class="card-number">{{ cmsContent["down_payment_card_number"] }}</div>
           <div class="payment-logos">
-            <img src="images/visa.svg" />
+            <img [src]="cmsContent['down_payment_payment_img_1'] " />
 
-            <img src="images/credit.svg" />
+            <img [src]="cmsContent['down_payment_payment_img_2'] " />
           </div>
         </div>
       </div>
@@ -89,16 +89,16 @@
           [class.selected]="selectedMethod === 'apple'"
         ></div>
         <div class="payment-info">
-          <div class="card-number">Apple Pay</div>
+          <div class="card-number">{{ cmsContent["down_payment_apple_pay"]}}</div>
           <div class="payment-logos">
-            <img src="images/pay.svg" />
+            <img [src]="cmsContent['down_payment_payment_img_3'] " />
           </div>
         </div>
       </div>
 
       <!-- Add Card Button -->
       <a  class="add-card-btn">
-        <span>إضافة بطاقة أخرى</span>
+        <span>{{ cmsContent["down_payment_add_new_card"] }}</span>
 
         <img src="icons/plus-icon.svg" class="plus-icon" />
       </a>
@@ -112,7 +112,7 @@
       [class.active]="selectedMethod"
       (click)="processPayment()"
     >
-      دفع
+      {{ cmsContent["down_payment_pay_cta"]}}
     </button>
   </div>
 </div>

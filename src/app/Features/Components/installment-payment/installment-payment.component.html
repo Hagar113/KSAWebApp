@@ -77,7 +77,7 @@
             <img src="icons/vector.svg" alt="" />
             {{ price - couponamount | number : "1.2-2" }}
           </div>
-          <div class="amount">المبلغ المطلوب</div>
+          <div class="amount">{{ cmsContent["EarlySettlement_Amount"] }}</div>
         </div>
       </div>
       <div class="Frame333" *ngIf="installment && !source">
@@ -96,7 +96,7 @@
         <div class="Frame424"></div>
 
         <div class="Frame421">
-          <div class="prudact">اسم المنتج</div>
+          <div class="prudact">{{ cmsContent["EarlySettlement_3"] }}</div>
           <div class="deposit-items">
             <div class="deposit-item" *ngFor="let item of installment.items">
               {{ item.itemName }}
@@ -109,14 +109,14 @@
           <div class="hh102024">
             {{ installmentDueDate | date : "dd/MM/yyyy" }}
           </div>
-          <div class="date">تاريخ القسط المستحق</div>
+          <div class="date">{{ cmsContent["EarlySettlement_4"] }}</div>
         </div>
 
         <div class="Frame425" *ngIf="depositDetails">
           <div class="ttt102024">
             {{ installmentDueDate | date : "dd/MM/yyyy" }}
           </div>
-          <div class="hhgfs">تاريخ القسط المدفوع</div>
+          <div class="hhgfs">{{ cmsContent["EarlySettlement_5"] }}</div>
         </div>
 
         <div class="Frame427" *ngIf="depositDetails"></div>
@@ -126,12 +126,12 @@
             <img src="icons/vector.svg" alt="" />
             {{ amount | number : "1.2-2" }}
           </div>
-          <div class="amount">المبلغ المطلوب</div>
+          <div class="amount">{{ cmsContent["EarlySettlement_Amount"] }}</div>
         </div>
       </div>
     </div>
     <div data-layer="Frame 406" class="Frame406">
-      <div class="mmm" data-layer="اختر كيفية الدفع">اختر كيفية الدفع</div>
+      <div class="mmm" data-layer="اختر كيفية الدفع">{{ cmsContent["EarlySettlement_PaymentMethod"] }}</div>
       <div
         data-layer="Frame 215"
         class="Frame215"
@@ -175,7 +175,7 @@
           <div data-layer="Frame 321" class="Frame321">
             <div data-layer="Frame 317" class="Frame317">
               <div data-layer="123 123 123 1232" class="uuu1231231232">
-                123 123 123 1232
+                {{ cmsContent["EarlySettlement_pay1"] }}
               </div>
             </div>
           </div>
@@ -297,7 +297,7 @@
         <div data-layer="Frame 320" class="Frame320">
           <div data-layer="Frame 321" class="Frame321">
             <div data-layer="Frame 317" class="Frame317">
-              <div data-layer="Apple Pay" class="ApplePay">Apple Pay</div>
+              <div data-layer="Apple Pay" class="ApplePay">{{ cmsContent["EarlySettlement_pay2"] }}</div>
             </div>
           </div>
         </div>
@@ -336,7 +336,7 @@
       </div>
       <div data-layer="Frame 351" data-property-1="Default" class="Frame351">
         <div class="add" data-layer="إضافة بطاقة أخرى">
-          إضافة بطاقة أخرى<br />
+          {{ cmsContent["EarlySettlement_AddCard"] }}<br />
         </div>
         <div
           data-svg-wrapper
@@ -366,7 +366,7 @@
       class="Frame75"
       [ngClass]="disabled ? 'disable' : 'active'"
     >
-      <div class="paymenttyu" data-layer="دفع" (click)="pay()">دفع</div>
+      <div class="paymenttyu" data-layer="دفع" (click)="pay()">{{ cmsContent["EarlySettlement_payBtn"] }}</div>
     </div>
   </div>
 </div>

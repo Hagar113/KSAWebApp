@@ -41,6 +41,7 @@ export class PurchaseAndPickupSuccessComponent implements OnInit {
 
   // =================== CMS Methods ===================
   private loadCMSContent(): void {
+    // Load main screen content
     this.cmsService.getSectionStrings('delivery_code_screen', this.currentLang).subscribe({
       next: (strings) => {
         this.cmsContent = strings;
@@ -48,8 +49,18 @@ export class PurchaseAndPickupSuccessComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error loading Delivery Code screen CMS content:', err);
-        // Fallback to empty object - component will use default strings
         this.cmsContent = {};
+      },
+    });
+
+    // Load popup content
+    this.cmsService.getSectionStrings('delivery_code_qr_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = { ...this.cmsContent, ...strings };
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Delivery Code QR screen CMS content:', err);
       },
     });
   }

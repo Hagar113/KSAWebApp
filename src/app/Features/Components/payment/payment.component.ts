@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { SelectedChoice } from '../Installments/InstallmentModel/installment';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
@@ -7,6 +7,7 @@ import {
   Isubmitplans,
   SelectedPlan,
 } from '../../../Shared/Models/isubmitplans';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-payment',
@@ -23,10 +24,18 @@ export class PaymentComponent implements OnInit {
   transactionId!: number;
   selectedMethod: string | null = 'card'; // default selected
 
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
   //#endregion
 
   //#region Constructor
-  constructor(private router: Router, private loan: LoanService) {
+  constructor(
+    private router: Router,
+    private loan: LoanService,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
+  ) {
     const navigation = this.router.getCurrentNavigation();
     const choices = navigation?.extras?.state?.['choices'];
     const transaction = navigation?.extras?.state?.['transactionId'];
@@ -37,11 +46,33 @@ export class PaymentComponent implements OnInit {
 
   //#region OnInit
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for down payment screen
+    this.loadCMSContent();
+
     this.totalDownPayment = Math.round(
       this.choicedPlans.reduce(function (a: number, b: any) {
         return a + b.downPayment;
       }, 0)
     );
+  }
+  //#endregion
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('down_payment_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Down Payment screen CMS content:', err);
+        this.cmsContent = {};
+        this.cdr.detectChanges();
+      },
+    });
   }
   //#endregion
 

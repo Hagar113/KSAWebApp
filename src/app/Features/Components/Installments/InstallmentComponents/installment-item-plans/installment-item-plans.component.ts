@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   TransactionResponse,
@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoanService } from '../../../../../Shared/Services/LoanService/loan-service';
 import { IRecalculateOptions } from '../../../../../Shared/Models/i-recalculate-options';
+import { CMSService } from '../../../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-installment-item-plans',
@@ -26,9 +27,18 @@ export class InstallmentItemPlansComponent implements OnInit {
 
   creditLimit: number = 0;
   remainingDBR: number = 0; // Remaining DBR
+
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
   //#endregion
 
-  constructor(private router: Router, private loan: LoanService) {
+  constructor(
+    private router: Router,
+    private loan: LoanService,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
+  ) {
     const navigation = this.router.getCurrentNavigation();
     const plans = navigation?.extras?.state?.['plans'];
     const choices = navigation?.extras?.state?.['choices'];
@@ -44,6 +54,12 @@ export class InstallmentItemPlansComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for Plans Selection screen
+    this.loadCMSContent();
+
     this.response.items.forEach((item, i) => {
       const existingChoice = this.selectedChoices.find(
         (c) => c.itemIndex === i
@@ -58,6 +74,21 @@ export class InstallmentItemPlansComponent implements OnInit {
 
     this.creditLimit = this.response.limit;
     this.remainingDBR = this.response.dbr;
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('Plans_Selection_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Plans Selection screen CMS content:', err);
+        // Fallback to empty object - component will use default strings
+        this.cmsContent = {};
+      },
+    });
   }
 
   // -------------------------------

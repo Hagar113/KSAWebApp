@@ -14,7 +14,7 @@
             />
           </svg>
         </div>
-        <h1 class="ReqDetail">تفاصيل الطلب</h1>
+        <h1 class="ReqDetail">{{ cmsContent["TransactionDetails_header"] }}</h1>
       </div>
 
       <div class="content">
@@ -52,14 +52,14 @@
 
           <div class="progress-info">
             <div class="info-item">
-              <div class="info-label">المبلغ المتبقي</div>
+              <div class="info-label">{{ cmsContent["TransactionDetails_RemainingAmount"] }}</div>
               <div class="info-value">
                 <img src="icons/vector.svg" alt="" />
                 {{ remainingAmount.toFixed(2) }}
               </div>
             </div>
             <div class="info-item">
-              <div class="info-label">من</div>
+              <div class="info-label">{{ cmsContent["TransactionDetails_From"] }}</div>
               <div class="info-value">
                 <img src="icons/vector.svg" alt="" />
                 {{ totalAmount }}
@@ -68,7 +68,7 @@
           </div>
         </div>
         <div class="early-settlement">
-          <button (click)="earlyPayment()">السداد المبكر</button>
+          <button (click)="earlyPayment()">{{ cmsContent["TransactionDetails_earlySettlement"] }}</button>
         </div>
         <div class="details-card">
           <img
@@ -84,7 +84,7 @@
           <div class="divider"></div>
 
           <div class="detail-row detail-items">
-            <div class="detail-label">اسم المنتج</div>
+            <div class="detail-label">{{ cmsContent["TransactionDetails_productName"] }}</div>
 
             <div class="deposit-items">
               <div class="deposit-item" *ngFor="let item of product.items">
@@ -94,7 +94,7 @@
           </div>
 
           <div class="detail-row">
-            <div class="detail-label">تاريخ الشراء</div>
+            <div class="detail-label">{{ cmsContent["TransactionDetails_date"] }}</div>
 
             <div class="detail-value">
               {{ formatDateToDMY(product.createDate) }}
@@ -102,7 +102,7 @@
           </div>
 
           <div class="detail-row">
-            <div class="detail-label">خطة التقسيط</div>
+            <div class="detail-label">{{ cmsContent["TransactionDetails_installmentPlan"] }}</div>
 
             <div class="detail-value">{{ product.plan }}</div>
           </div>
@@ -110,7 +110,7 @@
           <div class="divider"></div>
 
           <div class="detail-row">
-            <div class="detail-label">الفائدة</div>
+            <div class="detail-label">{{ cmsContent["TransactionDetails_Interest"] }}</div>
 
             <div class="detail-value" style="direction: ltr">
               {{ product.interestRate.toFixed(2) | number : "1.0-2" }}%
@@ -118,7 +118,7 @@
           </div>
 
           <div class="detail-row">
-            <div class="detail-label">إجمالي المبلغ المنتج</div>
+            <div class="detail-label">{{ cmsContent["TransactionDetails_ProductAmount"] }}</div>
 
             <div class="detail-value" style="direction: ltr">
               <img src="icons/vector.svg" alt="" />
@@ -127,13 +127,13 @@
           </div>
 
           <div class="detail-row">
-            <div class="detail-label">الرقم المرجعي</div>
+            <div class="detail-label">{{ cmsContent["TransactionDetails_Refernce"] }}</div>
 
             <div class="detail-value">{{ product.transactionId }}</div>
           </div>
 
           <div class="detail-row">
-            <div class="detail-label">الحالة</div>
+            <div class="detail-label">{{ cmsContent["TransactionDetails_status"] }}</div>
 
             <div class="status-badge">
               {{ product.transactionStatus == 4 ? "نشط" : "مكتمل" }}
@@ -160,7 +160,7 @@
     'badge-payable': installment.status === 1
   }"
 >
-  {{ installment.status == 1 ? "دفع" : "انتهي" }}
+  {{ installment.status == 1 ? cmsContent["TransactionDetails_pay"] : "انتهي" }}
 </div>
 
             </div>

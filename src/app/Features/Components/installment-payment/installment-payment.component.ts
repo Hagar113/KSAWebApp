@@ -1,8 +1,9 @@
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoanService } from '../../../Shared/Services/LoanService/loan-service';
 import { ISubmitWebTransaction } from '../../../Shared/Models/isubmit-web-transaction';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-installment-payment',
@@ -36,7 +37,17 @@ export class InstallmentPaymentComponent implements OnInit {
   successMessage: string = '';
   trxId: any;
   depositSource: any;
-  constructor(private router: Router, private loan: LoanService) {
+
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
+  constructor(
+    private router: Router,
+    private loan: LoanService,
+    private cmsService: CMSService,
+    private cdr: ChangeDetectorRef
+  ) {
     const navigation = this.router.getCurrentNavigation();
     const deposit = navigation?.extras?.state?.['deposit'];
     const transaction = navigation?.extras?.state?.['transaction'];
@@ -47,12 +58,18 @@ export class InstallmentPaymentComponent implements OnInit {
     this.trxId = transactionId;
   }
   ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for early settlement screen
+    this.loadCMSContent();
+
     if (!this.source) {
       if (!this.depositDetails && (!this.transaction)) {
         this.title = 'طريقه الدفع';
         this.router.navigate(['/MyInstallment']);
       } else if (this.transaction) {
-        this.title = 'الدفع المبكر';
+        this.title = this.cmsContent['EarlySettlement_1'] || 'الدفع المبكر';
         this.loan
           .getEarlySettlementAmount(this.transaction.id ?? this.trxId)
           .subscribe({
@@ -75,6 +92,21 @@ export class InstallmentPaymentComponent implements OnInit {
       }
     }
   }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('early_settlement_screen', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading Early Settlement screen CMS content:', err);
+        this.cmsContent = {};
+      },
+    });
+  }
+  //#endregion
   ngAfterViewInit() {
     setTimeout(() => {
       this.enableMouseDragScrolling();

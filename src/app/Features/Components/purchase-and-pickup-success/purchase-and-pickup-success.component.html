@@ -187,8 +187,8 @@
           </div>
 
           <div class="popup-text">
-            <h3>رمز كود الشراء</h3>
-            <p>برجاء إظهار رمز كود الشراء للكاشير</p>
+            <h3>{{ cmsContent["Recive_qrcode"] }}</h3>
+            <p>{{ cmsContent["Recive_msg"] }}</p>
           </div>
 
           <button
@@ -196,7 +196,7 @@
             type="button"
             (click)="showPopup = false"
           >
-            إغلاق
+            {{ cmsContent["Recive_close"] }}
           </button>
         </div>
       </div>
