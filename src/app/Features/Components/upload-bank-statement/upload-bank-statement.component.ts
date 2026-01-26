@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
+import { CMSService } from '../../../Shared/Services/CMSService/cms.service';
 
 @Component({
   selector: 'app-upload-bank-statement',
@@ -8,14 +9,45 @@ import { AuthService } from '../../../Shared/Services/AuthService/auth-service';
   templateUrl: './upload-bank-statement.component.html',
   styleUrl: './upload-bank-statement.component.css',
 })
-export class UploadBankStatementComponent {
+export class UploadBankStatementComponent implements OnInit {
   uploadImageUrl: string = '';
   bankStatementUploaded: boolean = false;
   selectedFile: File | null = null;
 
+  // =================== CMS Content Properties ===================
+  cmsContent: Record<string, string> = {};
+  currentLang: 'ar' | 'en' = 'ar';
+
   @Output() closed = new EventEmitter<void>();
   @Output() uploaded = new EventEmitter<void>();
-  constructor(private http: HttpClient, private auth: AuthService) {}
+  
+  constructor(
+    private http: HttpClient,
+    private auth: AuthService,
+    private cmsService: CMSService
+  ) {}
+
+  ngOnInit(): void {
+    // Set language to Arabic
+    this.currentLang = 'ar';
+
+    // Load CMS content for account statement popup screen
+    this.loadCMSContent();
+  }
+
+  // =================== CMS Methods ===================
+  private loadCMSContent(): void {
+    this.cmsService.getSectionStrings('account_statement_popup', this.currentLang).subscribe({
+      next: (strings) => {
+        this.cmsContent = strings;
+      },
+      error: (err) => {
+        console.error('Error loading Account Statement popup CMS content:', err);
+        // Fallback to empty object - component will use default strings from template
+        this.cmsContent = {};
+      },
+    });
+  }
 
   onFileSelected(event: Event): void {
     this.bankStatementUploaded = false;

@@ -1,101 +1,3 @@
-<!-- <div class="container-fluid bg-color py-4" dir="rtl">
-    <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-6 text-center">
-            <div class="row" (click)="close()" style="cursor: pointer; margin-bottom: 10px;">
-                <img src="assets/icons/close.png" alt="Camera" width="355px" height="26px" />
-            </div>
-            <img src="assets/upload-bank-statement.png" alt="upload bank statement" class="placeholder-image mb-4 mt-3">
-            <p class="h5 mb-4 text-center fw-bold">البيانات غير كافية, يرجى إرفاق كشف حساب بنكى</p>
-
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center p-2  border-0"
-                        (click)="fileInputBankStatement.click()" style="cursor: pointer;">
-                        <span class="green-text">كشف حساب</span>
-
-                        <input type="file" accept="image/*" hidden #fileInputBankStatement
-                            (change)="onFileSelected($event)" />
-
-                        <img src="assets/icons/upload.png" alt="upload" width="19.5px" height="17.25px" />
-                    </div>
-                    @if(bankStatementUploaded){
-                    <ng-container>
-                        <div class="d-flex justify-content-start w-100">
-                            <img [src]="uploadImageUrl" class="uploaded-id-image" />
-                        </div>
-                    </ng-container>
-                    }
-                </div>
-            </div>
-            <button class="submit-btn" style="margin-right: auto;" (click)="close()">إغلاق</button>
-        </div>
-    </div>
-</div> -->
-
-<!-- 
-<div class="popup-container" dir="rtl">
-  <div class="popup-content">
-    <div class="col-12 col-md-8 col-lg-6 text-center auto-margin">
-      <div
-        class="row"
-        (click)="close()"
-        style="cursor: pointer; margin-bottom: 10px"
-      >
-        <img src="icons/close.png" alt="close" width="355px" height="26px" />
-      </div>
-
-      <img
-        src="images/upload-bank-statement.png"
-        alt="upload bank statement"
-        class="placeholder-image mb-4 mt-3"
-      />
-      <p class="popup-title" style="margin-bottom: 10px">
-        البيانات غير كافية, يرجى إرفاق كشف حساب بنكى
-      </p>
-
-      <div class="card mb-3">
-        <div class="card-body">
-          <div
-            class="d-flex auto-margin"
-            (click)="fileInputBankStatement.click()"
-            style="cursor: pointer"
-          >
-            <div class="upload-area">
-              <span class="green-text" style="margin-top: 10px">كشف حساب</span>
-              <img
-                src="icons/upload.png"
-                alt="upload"
-                width="19.5px"
-                height="17.25px"
-              />
-            </div>
-
-            <input
-              type="file"
-              accept="image/*"
-              hidden
-              #fileInputBankStatement
-              (change)="onFileSelected($event)"
-            />
-          </div>
-          @if(bankStatementUploaded){
-          <div class="d-flex justify-content-start w-100auto-margin">
-            <img [src]="uploadImageUrl" class="uploaded-id-image" />
-          </div>
-          }
-        </div>
-      </div>
-      <button
-        class="submit-btn"
-        style="margin-right: auto; cursor: pointer"
-        (click)="close()"
-      >
-        إغلاق
-      </button>
-    </div>
-  </div>
-</div> -->
-
 <div class="container-fluid">
   <div class="pop-up">
     <div class="content">
@@ -111,8 +13,13 @@
         </div>
       </div>
       <div class="upload-content">
-        <img src="images/uploaddoc.svg" alt="Image" />
-        <p>البيانات غير كافية, يرجى إرفاق كشف حساب بنكى</p>
+        <img
+          [src]="
+            cmsContent['Account Statement_image'] || 'images/uploaddoc.svg'
+          "
+          alt="Image"
+        />
+        <p>{{ cmsContent["Account Statement_Warn"] }}</p>
         <div class="upload-box">
           <img
             src="icons/upload.png"
@@ -126,12 +33,14 @@
             #fileInputBankStatement
             (change)="onFileSelected($event)"
           />
-          <p>كشف حساب</p>
+          <p>{{ cmsContent["Account Statement_Account"] }}</p>
         </div>
       </div>
     </div>
     <div class="button">
-      <button (click)="uploadFile()">إرسال</button>
+      <button (click)="uploadFile()">
+        {{ cmsContent["Account Statement_close"] }}
+      </button>
     </div>
   </div>
 </div>
