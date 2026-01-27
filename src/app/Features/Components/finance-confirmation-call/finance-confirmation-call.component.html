@@ -19,7 +19,7 @@
     <div class="content-wrapper">
       <!-- Phone Circle -->
 
-      <img [src]="cmsContent['financeCall_img'] || 'images/Phone.svg'" />
+      <img *ngIf="cmsContent['financeCall_img']" [src]="cmsContent['financeCall_img']" alt="Phone Call Illustration" class="phone-image" />
 
       <!-- Main Message -->
       <div class="main-message">{{ cmsContent["financeCall_msg"] }}</div>

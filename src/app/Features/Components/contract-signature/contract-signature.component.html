@@ -48,7 +48,7 @@
     <div class="illustration-container">
       <div class="paperwork-bg">
         <div class="paperwork-icon">
-          <img [src]="cmsContent['sign_img'] || 'images/Signature.svg'" />
+          <img *ngIf="cmsContent['sign_img']" [src]="cmsContent['sign_img']" />
         </div>
       </div>
     </div>

@@ -3,13 +3,14 @@
   <header class="header">
     <div class="header-actions">
       <button class="back-btn" type="button" (click)="onBack()">
-        <div class="back-icon"></div>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.9722 9.59692L7.34717 15.2219C7.18866 15.3804 6.97367 15.4695 6.74951 15.4695C6.52535 15.4695 6.31036 15.3804 6.15185 15.2219C5.99335 15.0634 5.9043 14.8484 5.9043 14.6243C5.9043 14.4001 5.99335 14.1851 6.15185 14.0266L11.1799 8.99997L6.15326 3.97192C6.07478 3.89344 6.01252 3.80026 5.97004 3.69772C5.92757 3.59517 5.9057 3.48526 5.9057 3.37427C5.9057 3.26327 5.92757 3.15336 5.97004 3.05082C6.01252 2.94827 6.07478 2.8551 6.15326 2.77661C6.23175 2.69812 6.32492 2.63587 6.42747 2.59339C6.53001 2.55091 6.63992 2.52905 6.75092 2.52905C6.86191 2.52905 6.97182 2.55091 7.07437 2.59339C7.17691 2.63587 7.27009 2.69812 7.34857 2.77661L12.9736 8.40161C13.0521 8.48009 13.1144 8.57331 13.1569 8.67592C13.1994 8.77853 13.2212 8.88851 13.221 8.99956C13.2209 9.11061 13.1989 9.22054 13.1561 9.32305C13.1134 9.42556 13.0509 9.51863 12.9722 9.59692Z" fill="#333333"/>
+        </svg>
       </button>
-      <h1 class="page-title">{{ cmsContent["down_payment_header_text"]  }}</h1>
+      <h1 class="page-title">{{ cmsContent["down_payment_header_text"] }}</h1>
       <button class="download-btn" type="button" (click)="onDownloadApp()">
         <img src="icons/download.svg" />
-
-        <span>{{ cmsContent["down_payment_download_app"]  }}</span>
+        <span>{{ cmsContent["down_payment_download_app"] }}</span>
       </button>
     </div>
   </header>
@@ -19,17 +20,16 @@
     <!-- Order Summary Card -->
     <div class="order-summary">
       <div class="summary-content">
-        <img [src]="cmsContent['down_payment_header_logo'] " class="logo" />
+        <img *ngIf="cmsContent['down_payment_logo']" [src]="cmsContent['down_payment_logo']" class="logo" />
 
         <div class="divider"></div>
 
         <div class="info-row">
           <div class="info-value">
-            <img src="icons/vector.svg" class="currency-icon" />
-
+            <span class="currency-symbol">ر.س</span>
             {{ totalDownPayment | number }}
           </div>
-          <div class="info-label">{{ cmsContent["down_paymentt_down_payment"] }}</div>
+          <div class="info-label">{{ cmsContent["down_payment_down_payment"] }}</div>
         </div>
 
         <div class="info-row">
@@ -46,10 +46,10 @@
 
         <div class="info-row">
           <div class="info-value">
-            <img src="icons/vector.svg" class="currency-icon" />
+            <span class="currency-symbol">ر.س</span>
             {{ totalDownPayment | number }}
           </div>
-          <div class="info-label">{{ cmsContent["down_payment_credit_limit"]  }}</div>
+          <div class="info-label">{{ cmsContent["down_payment_credit_limit"] }}</div>
         </div>
       </div>
     </div>
@@ -71,9 +71,24 @@
         <div class="payment-info">
           <div class="card-number">{{ cmsContent["down_payment_card_number"] }}</div>
           <div class="payment-logos">
-            <img [src]="cmsContent['down_payment_payment_img_1'] " />
-
-            <img [src]="cmsContent['down_payment_payment_img_2'] " />
+<svg width="32" height="12" viewBox="0 0 32 12" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="32" height="12" fill="url(#pattern0_579_7679)"/>
+<defs>
+<pattern id="pattern0_579_7679" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_579_7679" transform="matrix(0.0104167 0 0 0.0277778 0 -0.833333)"/>
+</pattern>
+<image id="image0_579_7679" width="96" height="96" preserveAspectRatio="none" xlink:href="data:image/png;base64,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"/>
+</defs>
+</svg>
+<svg width="40" height="13" viewBox="0 0 40 13" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="40" height="12.796" fill="url(#pattern0_579_7678)"/>
+<defs>
+<pattern id="pattern0_579_7678" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_579_7678" transform="matrix(0.0084184 0 0 0.0263158 -0.00510408 0)"/>
+</pattern>
+<image id="image0_579_7678" width="120" height="38" preserveAspectRatio="none" xlink:href="data:image/png;base64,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"/>
+</defs>
+</svg>
           </div>
         </div>
       </div>
@@ -89,18 +104,27 @@
           [class.selected]="selectedMethod === 'apple'"
         ></div>
         <div class="payment-info">
-          <div class="card-number">{{ cmsContent["down_payment_apple_pay"]}}</div>
+          <div class="card-number">{{ cmsContent["down_payment_apple_pay"] }}</div>
           <div class="payment-logos">
-            <img [src]="cmsContent['down_payment_payment_img_3'] " />
+<svg width="60" height="22" viewBox="0 0 60 22" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="60" height="22" fill="url(#pattern0_579_7686)"/>
+<defs>
+<pattern id="pattern0_579_7686" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_579_7686" transform="matrix(0.00555556 0 0 0.0151515 0 -0.181818)"/>
+</pattern>
+<image id="image0_579_7686" width="180" height="90" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAABaCAYAAAARg3zAAAAKQklEQVR4Ae3Be0yV9ePA8ffzOQ+HDgwQVtLkEhctGqNJ03Iy1CZNFLCa0BzOacEm5S2LtoMtA4cjqKz0a5d1QTNXGZCDiq1aDOgGrU2MWZsFAcviLGAEAedwLt/v88fz+zEHSnIZ5zmf10vx/A+SZBACSTIQgSQZiECSDEQgSQYikCQDEUiSgQgkyUAEkmQgAkkyEIEkGYhAkgxEIEkGIpAkA1HxMiUlJVRVVdHe3o40dxYtWsS6desoLS0lMTERb6HiJcbGxggLC2N0dBSN2WwmKioKIQTS7FAUBbfbzfDwMH/++Sfnzp3j3LlzvPbaa+zatQtvoOIF3G43FosFTWBgIG1tbcTHxyPNrZycHKqrqykoKODOO+9k5cqVLHQCL9Dc3Iyut7eX+Ph4pLn34YcfUlpaimbt2rU4nU4WOoEXeOSRR9DU1NQQGBiINH8OHjyIZmxsjI6ODhY6gRf46aef0KxYsQJp/uXn5+PxeOjo6GChE3iRgIAApPkXHR2Npqenh4VOsMC53W50fn5+SPMvJCQEjcPhYKETSJKBCCTJQASSZCACSTIQgSQZiECSDEQgSQYikCQDEUiSgQik/3P69GkyMjLo6+tD8k4qEiMjIyQkJNDT04MmKCiIaxkcHMTtdnM1fn5+BAQEIIRAmh8qEunp6fT09KCJiYnBbDZzLVlZWbS2tnI1iqJgMpnIyMjggw8+QJp7Kj7uyy+/pLm5GV1tbS3TMT4+jt1uZzrOnj1LVVUVhYWFlJeXI80dFR9ntVrRPfvssyQlJfFvhYSEEBcXh8PhQKMoCqOjo/z666/o3G43FRUV3HrrreTl5SHNDRUfFx4eTmJiIt988w3BwcFcjwceeIDKykomU1xcTGlpKS6XC01+fj4bN25kyZIlSLNPxUfU19djtVq5dOkSaWlpvPzyy8TGxlJXV4fm22+/JS8vj87OTjSbNm3inXfeITAwkGux2+1Mpbi4mNTUVNLS0tC9/vrrlJSUIM0+FYO7fPkyq1evpqurC11dXR11dXVER0cTGRnJzz//TH9/PxPV1NRQU1PDjh07OHnyJDOxfv167rrrLlpbW9FUVFRQUlLCVMbGxhgcHGTRokX4+/sjTZ+KgTkcDuLi4rDb7Uymu7ub7u5urubUqVNs2bKFrKwsZmLdunW0traiGRsbw+VyYTKZ0FVVVXH8+HGampq4UlZWFlarldWrV6N76623yM/Px2Qy4XK5+OWXX4iPj2cqycnJtLW1IYRACMHo6CgmkwmjERiUx+MhIiICu93OTLz99ttkZWUxU35+fkzkdDrRZWdnk5OTQ1NTE5Opq6sjJSWFV199FV1eXh6qquJyudB88cUXTGVsbIyuri48Hg8ul4uKigpMJhNGJDCowcFBBgYGmImlS5fy0EMPMRuGhoaYyN/fH01paSnV1dXoFEXh4MGDvPjii6xZs4aJdu/ezeXLl9FlZ2ej2717N1Ox2WwMDAyg279/P0alYlCNjY24XC5m4sKFC8yWM2fOoIuMjEQzPDzM008/je7RRx/lxIkT6B577DG6u7uJiYnB4/Hg8XjIzMzkhx9+QFEUcnNzef/999G4XC4GBgYIDQ3lSs899xy6lJQUFEXBqAQG9cknnzATixcvxmKxMBsef/xx+vr60D3//PNoLl26RFRUFFFRUcTGxnLixAmuFB0dTXl5Obre3l7cbjearKwsJjpz5gyT+c9//oPuvvvuw8hUDMpmszETZrOZ6XI4HNhsNlwuFxpFURgfH+e3335j3759nD9/Hl1QUBD3338/muTkZLq7u7mW1NRUdE6nk4mKioooKytDU19fz549e5iovb2diZ588kmMTMWgwsLCmIne3l6mq7q6murqaqbDZrPh7+/PdNntdgYHB5nKtm3bKCsrQ/Ppp59ypc8++wxddnY2RqdiUHfffTeVlZVcr/Hxcerr69m4cSOzITw8nO+++44bbriByWzbto22tjaGhoYYHh5mZGQEh8OB2+3mam6//XYmamho4J577kF35MgRdLm5uRidikGlpaUxU5s2bcLpdGIymbiaG2+8keTkZEZHR9GZTCaCgoKIj48nIyODe++9l8m88MILFBYWcr2EEBw5coSnnnoKjdVqpaWlBc3Q0BD9/f3oMjMzMToVg1qyZAlBQUEMDQ0xEwEBAVy8eJH4+HimkpmZSWVlJf9WQ0MDhYWF6GJiYti1axcbNmwgNDSUm266icDAQNra2li+fDlTsVqtHDp0CJfLRUdHB7qXXnoJ3datW/Hz88PoBAZlsVgICwtjphwOB0uXLuVq7HY712P//v3okpKS6OzsxGq1kpycTExMDIGBgWiGhoa4GiEEy5YtQ/PXX3/xxx9/oGlubkZXXl6OLxAYWFNTE7MhPT2dufDjjz+iO3DgAFP56KOPuJb8/Hx0Bw4cQNPQ0IAmKCiIm2++GV8gMLDo6GiSkpKYqcOHDzPXbDYbk3G5XBw9epRreeKJJ9BVV1fT2NiI0+lEk5aWhtlsxhcIDK6uro6ZyMnJYeXKlcyFzZs3o7NarbS0tKDzeDy0tLSgqiohISFMx+bNm9G43W62b9+O7t1338VXqBjcLbfcwrFjx9i3bx//lsVi4dSpU8yVkpISamtr0a1atYorKYrCxYsXiYiI4Fq2bt1KbW0tbrebnp4eNLfddhsBAQH4CoEP2Lt3L3l5eUwmISGBqXR1dWGxWJiMoijoFEXheixfvpyPP/6Yq2lvbyc8PJzpePDBB7nS+vXr8SUqPuLNN99kxYoVfP7550RERJCbm8uqVavQ/f3337zyyitcuHCByMhIioqKCA0NZSq5ubmkp6fjdDpJSEjgemVkZNDf38/x48f5+uuvsdlsREZGsnbtWgoLC9G4XC6eeeYZhBCYzWYURWEyJpOJ7du3c/r0aXRlZWX4EhUfUlBQQEFBAZMJDg7GarUyXXv27GG2hIaGcujQIaZiMpkoLi5mOt577z10SUlJBAcH40sEkmE0NTXhdDrR7d27F18jkAzh999/JyMjg4l27tyJr1GRvJqiKEymsbERPz8/fI1AMpyjR4+yZs0afJGK5NXCwsLQJCYmsnPnTh5++GF8mYrk1fr6+pD+n0CSDEQgSQYikCQDEUiSgQgkyUAEkmQgAkkyEMECJ4RANz4+jjT/BgcH0ZjNZhY6gRcZGRlBmn89PT1ooqKiWOgEXuCOO+5A8/333yPNvzfeeANFUYiLi2OhE3iBY8eOodmyZQvDw8NI8+fw4cNoLBYLcXFxLHQCL5CamoouPDyc9vZ2pLm3YcMGiouL0Xz11VeoqspCp3j+By/gdDoJCQlhZGQEXWxsLEIIpNmjKAr9/f309/ejO3nyJDt27MAbqHgJVVX5559/KCsr4+zZs5w/f57Ozk6kubF48WJSUlIoLy9n2bJleAsVL1NUVERRURGSNBmBJBmIQJIMRCBJBiKQJAMRSJKBCCTJQASSZCACSTIQgSQZiECSDEQgSQYikCQD+S+dHkaBeiyK/gAAAABJRU5ErkJggg=="/>
+</defs>
+</svg>
           </div>
         </div>
       </div>
 
       <!-- Add Card Button -->
-      <a  class="add-card-btn">
+      <a class="add-card-btn">
         <span>{{ cmsContent["down_payment_add_new_card"] }}</span>
-
-        <img src="icons/plus-icon.svg" class="plus-icon" />
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3V15M3 9H15" stroke="#24ABC0" stroke-width="2" stroke-linecap="round"/>
+        </svg>
       </a>
     </div>
   </div>
@@ -112,7 +136,7 @@
       [class.active]="selectedMethod"
       (click)="processPayment()"
     >
-      {{ cmsContent["down_payment_pay_cta"]}}
+      {{ cmsContent["down_payment_pay_cta"] }}
     </button>
   </div>
 </div>

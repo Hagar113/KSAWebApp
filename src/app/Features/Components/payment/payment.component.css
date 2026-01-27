@@ -14,34 +14,54 @@ body {
 .container {
   display: flex;
   flex-direction: column;
-  align-items: center;
   width: 393px;
-  height: 852px;
+  min-height: 852px;
   margin: 0 auto;
   background: #fbfbfb;
-  border-radius: 20px;
   position: relative;
 }
+
+/* Header */
 .header {
   background: #ffffff;
   border-bottom: 1px solid #efefef;
   padding: 48px 24px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  width: 100%;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   width: 100%;
-  gap: 8px;
-  justify-content: flex-start;
-  gap: 12px;
   direction: rtl;
+}
 
-  flex-direction: row;
+.back-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.back-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.page-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: #0f434b;
+  text-align: center;
+  flex: 1;
+  margin: 0;
+  direction: ltr;
 }
 
 .download-btn {
@@ -51,74 +71,44 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  text-decoration: none;
   color: #ffffff;
   font-weight: 700;
   font-size: 14px;
   border: none;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.download-icon {
+.download-btn img {
   width: 18px;
   height: 18px;
-  background: #ffffff;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 16l-6-6h4V4h4v6h4l-6 6zm-6 4h12v2H6v-2z'/%3E%3C/svg%3E")
-    center/contain no-repeat;
 }
 
-.back-btn {
-  background: #ffffff;
-  border: 1px solid #efefef;
-  border-radius: 100px;
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+.download-btn span {
+  color: #ffffff;
 }
 
-.back-icon {
-  width: 18px;
-  height: 18px;
-  background: #333333;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12l-4.58 4.59z'/%3E%3C/svg%3E")
-    center/contain no-repeat;
-}
-
-.page-title {
-  font-weight: 700;
-  font-size: 20px;
-  color: #0f434b;
-  margin-top: 16px;
-  text-align: right;
-  line-height: 1;
-  margin: 0;
-}
-
+/* Main Content */
 .main-content {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 24px 24px 0px;
+  padding: 24px;
   gap: 24px;
   width: 100%;
-  height: 647px;
+  flex: 1;
   overflow-y: auto;
 }
 
+/* Order Summary Card */
 .order-summary {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
   padding: 24px;
   gap: 16px;
   width: 100%;
   background: #ffffff;
-  box-shadow: 0px 0px 2px rgba(219, 219, 219, 0.25);
   border-radius: 12px;
+  box-shadow: 0px 0px 2px rgba(219, 219, 219, 0.25);
 }
 
 .summary-content {
@@ -128,27 +118,12 @@ body {
   gap: 16px;
 }
 
-.logo-section {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 16px;
-}
-
 .logo {
-  width: 80px;
-  height: auto;
-}
-
-.logo::after {
-  content: "";
-  position: absolute;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 20px;
-  background: #00abc4;
-  border-radius: 2px;
+  width: auto;
+  height: 50px;
+  margin: 0 auto 16px;
+  object-fit: contain;
+  display: block;
 }
 
 .divider {
@@ -162,19 +137,34 @@ body {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  font-size: 16px;
+  direction: ltr;
 }
 
 .info-label {
   color: #697b7e;
   font-weight: 500;
+  font-size: 16px;
+  text-align: right;
 }
 
 .info-value {
   color: #0f434b;
   font-weight: 500;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-align: left;
+  direction: ltr;
 }
 
+.currency-symbol {
+  font-size: 16px;
+  font-weight: 500;
+  color: #0f434b;
+}
+
+/* Payment Section */
 .payment-section {
   display: flex;
   flex-direction: column;
@@ -183,10 +173,11 @@ body {
 }
 
 .section-title {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   text-align: right;
   color: #0f434b;
+  margin-bottom: 0;
 }
 
 .payment-option {
@@ -198,28 +189,42 @@ body {
   box-shadow: 0px 0px 4px rgba(219, 219, 219, 0.25);
   border-radius: 8px;
   cursor: pointer;
-  justify-content: space-between; /* يوزع: info يمين / radio شمال */
-  flex-direction: row; /* الطبيعي */
+  transition: all 0.2s ease;
+  direction: ltr;
+}
+
+.payment-option:hover {
+  box-shadow: 0px 2px 8px rgba(219, 219, 219, 0.4);
+}
+
+.payment-option.selected {
+  border: 1px solid #24abc0;
 }
 
 .radio-btn {
-  width: 18px;
-  height: 18px;
-  border: 1px solid #24abc0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #24abc0;
   border-radius: 50%;
   position: relative;
+  flex-shrink: 0;
 }
+
 .radio-btn.selected {
-  border: none;
+  border-color: #24abc0;
+  background: #24abc0;
 }
 
 .radio-btn.selected::after {
   content: "";
-  width: 100%;
-  height: 100%;
-  background: #24abc0;
-  border-radius: 50%;
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 50%;
 }
 
 .payment-info {
@@ -227,24 +232,27 @@ body {
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  gap: 16px;
 }
 
 .card-number {
   font-size: 16px;
   font-weight: 500;
   color: #0f434b;
+  flex: 1;
 }
 
 .payment-logos {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 
-.payment-logo {
-  width: 32px;
-  height: 20px;
-  background: #ddd;
-  border-radius: 4px;
+.payment-logos img {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+  max-width: 50px;
 }
 
 .add-card-btn {
@@ -257,30 +265,44 @@ body {
   font-size: 16px;
   cursor: pointer;
   text-decoration: none;
+  padding: 8px 0;
+  direction: ltr;
 }
 
+.add-card-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Footer */
 .footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0px 24px 48px;
+  padding: 24px;
   width: 100%;
-  margin-top: auto;
+  background: #fbfbfb;
+  border-top: 1px solid #efefef;
 }
 
 .pay-btn {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 16px 0px;
+  padding: 16px 0;
   width: 100%;
   background: #24abc0;
-  opacity: 0.5;
   border-radius: 8px;
   color: #ffffff;
   font-weight: 700;
   font-size: 16px;
   border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pay-btn:not(.active) {
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -289,15 +311,13 @@ body {
   cursor: pointer;
 }
 
-.download-icon,
-.back-icon,
-.plus-icon {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
+.pay-btn.active:hover {
+  background: #1e9ab0;
 }
 
-.currency-icon {
-  width: 16px;
-  height: 16px;
+/* Responsive adjustments */
+@media (max-width: 393px) {
+  .container {
+    width: 100%;
+  }
 }

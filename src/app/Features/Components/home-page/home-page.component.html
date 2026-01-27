@@ -11,11 +11,23 @@
   </header>
 
   <div class="content">
-    <!-- White user with purchase number -->
-    <img
-      [src]="cmsContent['menu_image'] || 'images/home.svg'"
-      (click)="goToPage()"
-    />
+    <!-- Promotional Banner -->
+    <div class="hero-card" *ngIf="cmsContent['menu_image'] || cmsContent['menu_text'] || cmsContent['menu_cta_button']" (click)="goToPage()">
+      <img
+        *ngIf="cmsContent['menu_image']"
+        class="hero-illustration"
+        [src]="cmsContent['menu_image']"
+        alt="Installment Banner"
+      />
+      <div class="hero-content">
+        <div class="hero-text" *ngIf="cmsContent['menu_text']">
+          {{ cmsContent['menu_text'] }}
+        </div>
+        <button class="hero-btn" *ngIf="cmsContent['menu_cta_button']" type="button">
+          <span class="hero-btn-text">{{ cmsContent['menu_cta_button'] }}</span>
+        </button>
+      </div>
+    </div>
 
     <div *ngIf="customerStatus === 1" class="purchase-section">
       <label class="purchase-label">{{ cmsContent["menu_voutcher"] }}</label>
@@ -40,12 +52,12 @@
         <div class="content-frame">
           <div class="button-container" (click)="createNewPurchaseOrder()">
             <div class="button-text">
-              {{ cmsContent["menu_cta_sendRequest"]||' ارسال طلب' }}
+              {{ cmsContent["menu_cta_sendRequest"] }}
             </div>
           </div>
           <div class="text-frame">
             <div class="secondary-text">
-              {{ cmsContent["menu_cta_new"]||'طلب شراء جديد' }}
+              {{ cmsContent["menu_cta_new"]}}
             </div>
           </div>
         </div>

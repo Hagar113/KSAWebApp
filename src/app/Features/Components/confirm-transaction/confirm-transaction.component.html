@@ -30,7 +30,7 @@
     <!-- Summary Card -->
     <div class="summary-card">
       <div class="logo-section">
-        <img [src]="cmsContent['confirmRrquest_header'] || 'images/AmanLogo.svg'" alt="Aman Logo" class="logo" />
+        <img *ngIf="cmsContent['confirmRrquest_logo']" [src]="cmsContent['confirmRrquest_logo']" alt="Aman Logo" class="logo" />
       </div>
       <div class="divider"></div>
 

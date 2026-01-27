@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Tajawal', Arial, sans-serif;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+}
+
+.how-to-installment-container {
+  max-width: 393px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  min-height: 100vh;
+  padding: 0;
+  direction: rtl;
+}
+
+/* Header Section */
+.header-section {
+  background-color: #ffffff;
+  padding: 16px 20px;
+  border-bottom: 1px solid #efefef;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  direction: rtl;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.back-button:hover {
+  background-color: #f5f5f5;
+}
+
+.back-button svg {
+  display: block;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f434b;
+  margin: 0;
+  flex: 1;
+  text-align: right;
+}
+
+/* Section Container */
+.section-container {
+  padding: 24px 20px;
+  background-color: #ffffff;
+}
+
+.section-container:first-of-type {
+  padding-top: 24px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f434b;
+  margin-bottom: 20px;
+  text-align: right;
+  padding: 0;
+}
+
+/* Content Card */
+.content-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #efefef;
+}
+
+/* Images Row */
+.images-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 0;
+}
+
+.image-item {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.image-item img {
+  width: 100%;
+  max-width: 100px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Steps List */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  direction: rtl;
+}
+
+.step-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.step-text {
+  font-size: 16px;
+  font-weight: 400;
+  color: #3c3c3c;
+  line-height: 1.5;
+  flex: 1;
+  text-align: right;
+}
+
+/* Section Divider */
+.section-divider {
+  height: 1px;
+  background-color: #e5e7eb;
+  margin: 0 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .how-to-installment-container {
+    max-width: 100%;
+  }
+
+  .images-row {
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .image-item img {
+    max-width: 80px;
+  }
+
+  .section-container {
+    padding: 20px 16px;
+  }
+
+  .content-card {
+    padding: 16px;
+  }
+}
+

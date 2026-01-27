@@ -14,9 +14,8 @@
       </div>
       <div class="upload-content">
         <img
-          [src]="
-            cmsContent['Account Statement_image'] || 'images/uploaddoc.svg'
-          "
+          *ngIf="cmsContent['Account_Statement_image']"
+          [src]="cmsContent['Account_Statement_image']"
           alt="Image"
         />
         <p>{{ cmsContent["Account Statement_Warn"] }}</p>
