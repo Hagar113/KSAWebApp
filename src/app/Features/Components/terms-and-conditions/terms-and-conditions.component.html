@@ -18,8 +18,9 @@
                 />
               </svg>
             </div>
+
             <div class="Frame306">
-              <div class="title">{{ cmsContent['terms_title']  }}</div>
+              <div class="title">{{ cmsContent["terms_title"] }}</div>
             </div>
           </div>
         </div>
@@ -28,146 +29,15 @@
       <div class="Frame302">
         <div class="Frame213">
           <div
-            data-layer="Frame 210"
-            class="Frame210"
-            style="
-              align-self: stretch;
-              padding: 16px;
-              background: white;
-              border-radius: 8px;
-              outline: 1px #efefef solid;
-              outline-offset: -1px;
-              justify-content: center;
-              align-items: center;
-              gap: 4px;
-              display: inline-flex;
-            "
+            class="terms-logo-wrapper"
+            *ngIf="cmsContent['terms_header_logo']"
           >
-            <div
-              data-layer="undraw_security_on_re_e491 2"
-              class="UndrawSecurityOnReE4912"
-              style="
-                width: 150px;
-                height: 106.95px;
-                position: relative;
-                overflow: hidden;
-              "
-            >
-              <div
-                data-svg-wrapper
-                data-layer="Vector"
-                class="Vector"
-                style="left: 69.5px; top: 47px; position: absolute"
-              >
-                <svg
-                  width="7"
-                  height="13"
-                  viewBox="0 0 7 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M6.92246 12.0499L6.76727 12.0826C5.27248 4.98096 0.0525486 0.165131 0 0.117321L0.106713 0C0.159631 0.0481204 5.41681 4.8967 6.92246 12.0499Z"
-                    fill="white"
-                  />
-                </svg>
-              </div>
-              <div
-                data-svg-wrapper
-                data-layer="Vector"
-                class="Vector"
-                style="left: 68.5px; top: 45px; position: absolute"
-              >
-                <svg
-                  width="10"
-                  height="17"
-                  viewBox="0 0 10 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M0.151189 16.8194L0 16.6602C7.28313 9.74352 9.16854 0.0966309 9.18673 0L9.40245 0.0405748C9.38417 0.137865 7.4872 9.85244 0.151189 16.8194Z"
-                    fill="white"
-                  />
-                </svg>
-              </div>
-              <div
-                data-svg-wrapper
-                data-layer="Vector"
-                class="Vector"
-                style="left: 38.5px; top: 16px; position: absolute"
-              >
-                <svg
-                  width="71"
-                  height="75"
-                  viewBox="0 0 71 75"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M35.2663 74.3378C34.1145 74.3339 32.9677 74.1856 31.8528 73.8962L31.633 73.8354L31.4292 73.7333C24.0595 70.0383 17.8421 65.1576 12.9496 59.2269C8.89967 54.2888 5.74217 48.682 3.61906 42.6587C1.08016 35.4474 -0.141302 27.8383 0.0129881 20.1946C0.0161014 20.0342 0.0187362 19.9103 0.0187362 19.825C0.0187362 16.1093 2.0812 12.8491 5.27308 11.5192C7.716 10.5013 29.8965 1.39087 31.4991 0.732613C34.5172 -0.77966 37.737 0.482569 38.2523 0.7033C39.408 1.17583 59.9125 9.56243 64.3435 11.6724C68.9101 13.8469 70.1286 17.7535 70.1286 19.7189C70.1286 28.6171 68.5875 36.9331 65.5481 44.4361C63.0936 50.5092 59.6146 56.1158 55.2629 61.0117C46.8668 70.4603 38.4684 73.8099 38.3874 73.8394C37.3837 74.1848 36.3277 74.3534 35.2663 74.3378ZM33.2913 69.4456C34.0194 69.6088 35.6958 69.8537 36.7884 69.4551C38.1764 68.9489 45.2057 65.3038 51.7743 57.9118C60.8499 47.6985 65.4549 34.8596 65.4616 19.7517C65.4454 19.4456 65.2281 17.2626 62.3371 15.886C57.992 13.8169 36.6793 5.10215 36.4645 5.01432L36.4056 4.98935C35.959 4.80219 34.5376 4.40796 33.5578 4.92141L33.3616 5.01287C33.124 5.11044 9.57915 14.7808 7.06808 15.8271C5.31151 16.559 4.68565 18.3722 4.68565 19.825C4.68565 19.9311 4.68291 20.0856 4.67903 20.2852C4.47834 30.6226 6.87048 56.0598 33.2913 69.4456Z"
-                    fill="#3F3D56"
-                  />
-                </svg>
-              </div>
-              <div
-                data-svg-wrapper
-                data-layer="Vector"
-                class="Vector"
-                style="left: 40.5px; top: 18px; position: absolute"
-              >
-                <svg
-                  width="66"
-                  height="70"
-                  viewBox="0 0 66 70"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M30.1445 0.518302C30.1445 0.518302 6.38564 10.2764 3.84005 11.3371C1.29445 12.3977 0.021658 14.9433 0.021658 17.4889C0.021658 20.0345 -1.88753 53.2511 30.1445 69.3112C30.1445 69.3112 33.0517 70.1156 35.2574 69.3112C37.4631 68.5068 65.4646 54.9303 65.4646 17.3828C65.4646 17.3828 65.4646 13.5645 61.0098 11.4431C56.555 9.32181 35.0169 0.518302 35.0169 0.518302C35.0169 0.518302 32.3719 -0.648427 30.1445 0.518302Z"
-                    fill="#24ABC0"
-                  />
-                </svg>
-              </div>
-              <div
-                data-svg-wrapper
-                data-layer="Vector"
-                class="Vector"
-                style="left: 61.5px; top: 27px; position: absolute"
-              >
-                <svg
-                  width="24"
-                  height="53"
-                  viewBox="0 0 24 53"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    opacity="0.1"
-                    d="M23.7603 0V52.056C23.7603 52.056 -0.210734 40.5173 0.00139971 10.1824L23.7603 0Z"
-                    fill="black"
-                  />
-                </svg>
-              </div>
-              <div
-                data-svg-wrapper
-                data-layer="Vector"
-                class="Vector"
-                style="left: 61.5px; top: 43px; position: absolute"
-              >
-                <svg
-                  width="25"
-                  height="22"
-                  viewBox="0 0 25 22"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M7.63597 21.5168L0 11.6986L4.44064 8.24483L8.05627 12.8935L20.2704 -0.000244141L24.3549 3.86957L7.63597 21.5168Z"
-                    fill="white"
-                  />
-                </svg>
-              </div>
+            <div class="terms-logo-container">
+              <img
+                [src]="cmsContent['terms_header_logo']"
+                alt="Logo"
+                class="terms-logo-img"
+              />
             </div>
           </div>
           <div class="Frame338">
@@ -187,13 +57,13 @@
                 </svg>
               </div>
               <div class="data-consent-title">
-                {{ cmsContent['terms_consent_section_title']  }}
+                {{ cmsContent["terms_consent_section_title"] }}
               </div>
             </div>
 
             <div class="content-box">
               <div class="consent-text">
-                {{ cmsContent['terms_consent_full_text'] }}
+                {{ cmsContent["terms_consent_full_text"] }}
               </div>
             </div>
             <div class="Frame367">
@@ -208,7 +78,7 @@
                 </div>
                 <div class="TextAndSupportingText">
                   <label for="privacyTerms" class="Text">
-                    {{ cmsContent['terms_checkbox_item_1']  }}
+                    {{ cmsContent["terms_checkbox_item_1"] }}
                   </label>
                 </div>
               </div>
@@ -224,7 +94,7 @@
                 </div>
                 <div class="TextAndSupportingText">
                   <label for="thirdParty" class="Text">
-                    {{ cmsContent['terms_checkbox_item_2'] }}
+                    {{ cmsContent["terms_checkbox_item_2"] }}
                   </label>
                 </div>
               </div>
@@ -240,7 +110,7 @@
                 </div>
                 <div class="TextAndSupportingText">
                   <label for="financialRecords" class="Text">
-                    {{ cmsContent['terms_checkbox_item_3'] }}
+                    {{ cmsContent["terms_checkbox_item_3"] }}
                   </label>
                 </div>
               </div>
@@ -256,7 +126,9 @@
                   />
                 </div>
                 <div class="TextAndSupportingText">
-                  <label for="selectAll" class="Text">{{ cmsContent['terms_checkbox_item_5']  }}</label>
+                  <label for="selectAll" class="Text">{{
+                    cmsContent["terms_checkbox_item_5"]
+                  }}</label>
                 </div>
               </div>
 
@@ -266,7 +138,9 @@
                 (click)="goToRegister()"
                 [disabled]="!allChecked"
               >
-                <span class="continue-text">{{ cmsContent['terms_continue_button']  }}</span>
+                <span class="continue-text">{{
+                  cmsContent["terms_continue_button"]
+                }}</span>
               </button>
             </div>
           </div>

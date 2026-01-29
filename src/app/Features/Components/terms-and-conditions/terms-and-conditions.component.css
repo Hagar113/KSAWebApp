@@ -109,6 +109,34 @@
         display: flex;
       }
 
+      .terms-logo-wrapper {
+        align-self: stretch;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px 0;
+      }
+
+      .terms-logo-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+       background: #ffffff;
+        border-radius: 8px;
+        outline: 1px #efefef solid;
+        outline-offset: -1px;
+          width: 100%;
+
+      }
+
+      .terms-logo-img {
+        width: 120px;
+        height: 90px;
+        object-fit: contain;
+        display: block;
+      }
+
       .Frame210 {
         align-self: stretch;
         padding: 16px;
