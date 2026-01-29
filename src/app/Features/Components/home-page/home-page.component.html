@@ -11,20 +11,31 @@
   </header>
 
   <div class="content">
-    <!-- Promotional Banner -->
-    <div class="hero-card" *ngIf="cmsContent['menu_image'] || cmsContent['menu_text'] || cmsContent['menu_cta_button']" (click)="goToPage()">
-      <img
-        *ngIf="cmsContent['menu_image']"
-        class="hero-illustration"
-        [src]="cmsContent['menu_image']"
-        alt="Installment Banner"
-      />
+    <!-- Promotional Banner: image from backend, text and button overlaid -->
+    <div
+      class="hero-card"
+      *ngIf="
+        cmsContent['menu_image'] ||
+        cmsContent['menu_text'] ||
+        cmsContent['menu_cta_button']
+      "
+      [style.backgroundImage]="
+        cmsContent['menu_image']
+          ? 'url(' + cmsContent['menu_image'] + ')'
+          : null
+      "
+      (click)="goToPage()"
+    >
       <div class="hero-content">
         <div class="hero-text" *ngIf="cmsContent['menu_text']">
-          {{ cmsContent['menu_text'] }}
+          {{ cmsContent["menu_text"] }}
         </div>
-        <button class="hero-btn" *ngIf="cmsContent['menu_cta_button']" type="button">
-          <span class="hero-btn-text">{{ cmsContent['menu_cta_button'] }}</span>
+        <button
+          class="hero-btn"
+          *ngIf="cmsContent['menu_cta_button']"
+          type="button"
+        >
+          <span class="hero-btn-text">{{ cmsContent["menu_cta_button"] }}</span>
         </button>
       </div>
     </div>
@@ -57,7 +68,7 @@
           </div>
           <div class="text-frame">
             <div class="secondary-text">
-              {{ cmsContent["menu_cta_new"]}}
+              {{ cmsContent["menu_cta_new"] }}
             </div>
           </div>
         </div>
